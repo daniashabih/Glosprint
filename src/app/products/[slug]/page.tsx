@@ -124,7 +124,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     {product.categoryName}
                   </span>
                   {product.isFeatured && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FAF8F3] bg-[#B8734E] px-2.5 py-1 rounded-xs flex items-center gap-1 shadow-xs">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-[#B8734E] px-2.5 py-1 rounded-xs flex items-center gap-1 shadow-xs">
                       <Sparkles className="w-2.5 h-2.5" />
                       <span>Featured Product</span>
                     </span>
@@ -186,7 +186,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
                 <Link
                   href={`/request-a-quote?product=${encodeURIComponent(product.name)}&category=${product.categoryId}`}
-                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] px-6 py-4 rounded-xs text-xs font-bold uppercase tracking-widest transition-colors shadow-md"
+                  className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white px-6 py-4 rounded-xs text-xs font-bold uppercase tracking-widest transition-colors shadow-md"
                 >
                   <span>Request a Custom Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -196,7 +196,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-[#14243A] px-5 py-4 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white px-5 py-4 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>WhatsApp Specs</span>
@@ -276,7 +276,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <Link
                 href="/products"
-                className="text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#C98A63] transition-colors inline-flex items-center gap-1"
+                className="text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#9A5C3C] transition-colors inline-flex items-center gap-1"
               >
                 <span>View Full Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -47,7 +47,7 @@ export default function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-[#B8734E] hover:text-[#C98A63] hover:underline transition-colors flex items-center gap-1"
+                  className="text-sm font-medium text-[#B8734E] hover:text-[#9A5C3C] hover:underline transition-colors flex items-center gap-1"
                 >
                   <span>Chat on WhatsApp</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -76,7 +76,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#B8734E] shrink-0" />
-                <a href={`mailto:${companyInfo.email}`} className="text-[#B8734E] hover:text-[#C98A63] hover:underline transition-colors">
+                <a href={`mailto:${companyInfo.email}`} className="text-[#B8734E] hover:text-[#9A5C3C] hover:underline transition-colors">
                   {companyInfo.email}
                 </a>
               </div>
@@ -144,7 +144,7 @@ export default function Footer() {
             <div className="mt-6 pt-4 border-t border-[#DED8CE]">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#C98A63] hover:underline transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#9A5C3C] hover:underline transition-colors"
               >
                 <span>Interactive Quote Estimator</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

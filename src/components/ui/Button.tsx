@@ -30,11 +30,11 @@ export default function Button({
 
   const variantClasses = {
     primary:
-      "bg-[#B8734E] text-[#FAF8F3] hover:bg-[#C98A63] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
+      "bg-[#14243A] text-white hover:bg-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
     secondary:
       "bg-[#FFFFFF] text-[#14243A] hover:bg-[#EEEAE2] border border-[#DED8CE] hover:border-[#B8734E] hover:text-[#B8734E] shadow-xs transition-colors",
     gold:
-      "bg-[#B8734E] text-[#FAF8F3] hover:bg-[#C98A63] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
+      "bg-[#14243A] text-white hover:bg-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
     outline:
       "bg-transparent text-[#14243A] hover:text-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] hover:bg-[#FFFFFF] transition-colors",
     ghost:

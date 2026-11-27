@@ -114,7 +114,7 @@ export default function CatalogView() {
             {(selectedCategory !== "all" || searchQuery) && (
               <button
                 onClick={handleClearFilters}
-                className="text-[#B8734E] hover:text-[#C98A63] hover:underline font-medium text-xs ml-2 cursor-pointer"
+                className="text-[#B8734E] hover:text-[#9A5C3C] hover:underline font-medium text-xs ml-2 cursor-pointer"
               >
                 Reset filters
               </button>
@@ -128,7 +128,7 @@ export default function CatalogView() {
             onClick={() => handleCategorySelect("all")}
             className={`px-3.5 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider shrink-0 transition-all cursor-pointer ${
               selectedCategory === "all"
-                ? "bg-[#B8734E] text-[#FAF8F3] font-bold border border-[#B8734E] shadow-sm"
+                ? "bg-[#B8734E] text-white font-bold border border-[#B8734E] shadow-sm"
                 : "bg-[#FFFFFF] border border-[#DED8CE] text-[#626B75] hover:bg-[#EEEAE2] hover:border-[#B8734E]/60 hover:text-[#B8734E]"
             }`}
           >
@@ -143,7 +143,7 @@ export default function CatalogView() {
                 onClick={() => handleCategorySelect(cat.id)}
                 className={`px-3.5 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider shrink-0 transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#B8734E] text-[#FAF8F3] font-bold border border-[#B8734E] shadow-sm"
+                    ? "bg-[#B8734E] text-white font-bold border border-[#B8734E] shadow-sm"
                     : "bg-[#FFFFFF] border border-[#DED8CE] text-[#626B75] hover:bg-[#EEEAE2] hover:border-[#B8734E]/60 hover:text-[#B8734E]"
                 }`}
               >
@@ -183,7 +183,7 @@ export default function CatalogView() {
           </p>
           <button
             onClick={handleClearFilters}
-            className="px-5 py-2.5 bg-[#B8734E] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-colors cursor-pointer"
+            className="px-5 py-2.5 bg-[#14243A] text-white text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-colors cursor-pointer"
           >
             Show All 66 Products
           </button>

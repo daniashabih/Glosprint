@@ -25,7 +25,7 @@ export default function FeaturedProducts() {
         <div className="mt-14 text-center">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] text-xs font-bold uppercase tracking-widest rounded-xs transition-colors shadow-md"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-widest rounded-xs transition-colors shadow-md"
           >
             <span>Explore All 66 Catalog Products</span>
             <ArrowRight className="w-4 h-4" />

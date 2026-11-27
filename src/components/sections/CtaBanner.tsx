@@ -13,7 +13,7 @@ export default function CtaBanner() {
       <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-[#B8734E]/10 blur-3xl pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-[#FFFFFF] border border-[#B8734E]/40 text-[#C98A63] text-xs font-semibold uppercase tracking-[0.25em] shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-[#FFFFFF] border border-[#B8734E]/40 text-[#B8734E] text-xs font-semibold uppercase tracking-[0.25em] shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-[#B8734E]" />
           <span>Elevate Your Brand Today</span>
         </div>

@@ -18,7 +18,7 @@ export default function Hero() {
           {/* Left Column: Headlines & Action */}
           <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
             {/* Prestige Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-[#FFFFFF] border border-[#B8734E]/40 text-[#C98A63] text-xs font-semibold uppercase tracking-[0.2em] shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-[#FFFFFF] border border-[#B8734E]/40 text-[#B8734E] text-xs font-semibold uppercase tracking-[0.2em] shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#B8734E]" />
               <span>Premium Printing Solutions &amp; Creative Branding</span>
             </div>

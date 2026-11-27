@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center bg-[#FAF8F3] px-4 py-20">
       <div className="max-w-md mx-auto text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFFFFF] border border-[#B8734E]/40 text-[#C98A63] text-xs font-semibold uppercase tracking-wider rounded-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFFFFF] border border-[#B8734E]/40 text-[#B8734E] text-xs font-semibold uppercase tracking-wider rounded-xs">
           <Sparkles className="w-3.5 h-3.5 text-[#B8734E]" />
           <span>Page Not Located</span>
         </div>

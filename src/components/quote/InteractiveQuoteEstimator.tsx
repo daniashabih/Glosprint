@@ -200,7 +200,7 @@ export default function InteractiveQuoteEstimator() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-[#14243A] text-xs font-semibold uppercase tracking-wider px-4 py-3 rounded-xs transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-semibold uppercase tracking-wider px-4 py-3 rounded-xs transition-colors shadow-xs"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Fast WhatsApp Quote</span>
@@ -248,7 +248,7 @@ export default function InteractiveQuoteEstimator() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-[#14243A] px-6 py-3 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white px-6 py-3 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Send via WhatsApp</span>
@@ -265,7 +265,7 @@ export default function InteractiveQuoteEstimator() {
 
             <a
               href={mailtoUrl}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] px-5 py-3 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white px-5 py-3 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <span>Email Request</span>
             </a>
@@ -274,7 +274,7 @@ export default function InteractiveQuoteEstimator() {
           <button
             type="button"
             onClick={() => setIsSubmitted(false)}
-            className="text-xs text-[#B8734E] hover:text-[#C98A63] hover:underline pt-4 block mx-auto cursor-pointer"
+            className="text-xs text-[#B8734E] hover:text-[#9A5C3C] hover:underline pt-4 block mx-auto cursor-pointer"
           >
             ← Modify Specifications or Configure Another Product
           </button>
@@ -291,7 +291,7 @@ export default function InteractiveQuoteEstimator() {
             <div className="space-y-3">
               <label className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#14243A]">
                 <span className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">1</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">1</span>
                   Select Product Category
                 </span>
                 <span className="text-[#626B75] font-light normal-case">Step 1 of 10</span>
@@ -328,7 +328,7 @@ export default function InteractiveQuoteEstimator() {
             <div className="space-y-3">
               <label className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#14243A]">
                 <span className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">2</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">2</span>
                   Select Specific Product
                 </span>
                 <span className="text-[#626B75] font-light normal-case">Step 2 of 10</span>
@@ -358,7 +358,7 @@ export default function InteractiveQuoteEstimator() {
               {/* Step 3: Material */}
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">3</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">3</span>
                   Paper / Substrate Material
                 </label>
                 <select
@@ -377,7 +377,7 @@ export default function InteractiveQuoteEstimator() {
               {/* Step 4: Size */}
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">4</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">4</span>
                   Dimensions & Format
                 </label>
                 <select
@@ -399,7 +399,7 @@ export default function InteractiveQuoteEstimator() {
               {/* Step 5: Printing Type */}
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">5</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">5</span>
                   Printing Color Mode
                 </label>
                 <select
@@ -417,7 +417,7 @@ export default function InteractiveQuoteEstimator() {
               {/* Step 6: Finishing */}
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">6</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">6</span>
                   Luxury Finishing / Coating
                 </label>
                 <select
@@ -439,7 +439,7 @@ export default function InteractiveQuoteEstimator() {
               {/* Step 7: Quantity */}
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">7</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">7</span>
                   Quantity (Units / Pieces)
                 </label>
                 <div className="space-y-2">
@@ -458,7 +458,7 @@ export default function InteractiveQuoteEstimator() {
                         onClick={() => handleInputChange("quantity", q.toString())}
                         className={`px-2.5 py-1 text-[10px] font-semibold border rounded-xs transition-colors cursor-pointer ${
                           formState.quantity === q.toString()
-                            ? "bg-[#B8734E] text-[#FAF8F3] border-[#B8734E]"
+                            ? "bg-[#B8734E] text-white border-[#B8734E]"
                             : "bg-[#EEEAE2] text-[#626B75] border-[#DED8CE] hover:border-[#B8734E] hover:text-[#B8734E]"
                         }`}
                       >
@@ -478,7 +478,7 @@ export default function InteractiveQuoteEstimator() {
               {/* Step 8: Delivery Requirements */}
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">8</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">8</span>
                   Required Delivery Timeline
                 </label>
                 <div className="relative">
@@ -500,7 +500,7 @@ export default function InteractiveQuoteEstimator() {
             <div className="space-y-3">
               <label className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#14243A]">
                 <span className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">9</span>
+                  <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">9</span>
                   Upload Artwork File (Optional)
                 </span>
                 <span className="text-[10px] text-[#626B75] font-light normal-case">
@@ -552,7 +552,7 @@ export default function InteractiveQuoteEstimator() {
             {/* Step 10: Customer Contact & Submit */}
             <div className="space-y-4 pt-4 border-t border-[#DED8CE]">
               <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14243A]">
-                <span className="w-5 h-5 rounded-full bg-[#B8734E] text-[#FAF8F3] font-bold text-[10px] flex items-center justify-center font-mono">10</span>
+                <span className="w-5 h-5 rounded-full bg-[#B8734E] text-white font-bold text-[10px] flex items-center justify-center font-mono">10</span>
                 Your Contact Information
               </label>
 
@@ -620,7 +620,7 @@ export default function InteractiveQuoteEstimator() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] py-3.5 px-6 rounded-xs text-xs font-bold uppercase tracking-widest transition-colors shadow-md cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white py-3.5 px-6 rounded-xs text-xs font-bold uppercase tracking-widest transition-colors shadow-md cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Generate Quotation Draft</span>
@@ -725,7 +725,7 @@ export default function InteractiveQuoteEstimator() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-[#14243A] py-3 px-4 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white py-3 px-4 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Send Specs on WhatsApp</span>

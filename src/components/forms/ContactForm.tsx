@@ -237,7 +237,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={handleSubmitWhatsApp}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#14243A] text-[#14243A] text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer shadow-xs"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#14243A] text-white text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer shadow-xs"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Send via WhatsApp</span>
@@ -246,7 +246,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={handleSubmitMailto}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#B8734E] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-all cursor-pointer border border-[#B8734E] shadow-xs"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#14243A] text-white text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer border border-[#B8734E] shadow-xs"
           >
             <Mail className="w-4 h-4" />
             <span>Send via Email</span>

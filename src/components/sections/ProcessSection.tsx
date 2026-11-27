@@ -20,7 +20,7 @@ export default function ProcessSection() {
               >
                 {/* Step Number Display */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl font-light font-serif text-[#B8734E] group-hover:text-[#C98A63] transition-colors">
+                  <span className="text-3xl font-light font-serif text-[#B8734E] group-hover:text-[#9A5C3C] transition-colors">
                     {step.step}
                   </span>
                   <div className="w-8 h-px bg-[#B8734E]/40" />

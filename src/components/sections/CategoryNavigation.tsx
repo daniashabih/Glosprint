@@ -92,7 +92,7 @@ export default function CategoryNavigation() {
             <div>
               <Link
                 href="/products"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider rounded-xs transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors shadow-sm"
               >
                 <Layers className="w-4 h-4" />
                 <span>View Full Catalog</span>

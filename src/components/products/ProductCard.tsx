@@ -32,7 +32,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             {product.categoryName.split("&")[0].trim()}
           </span>
           {product.isFeatured && (
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-[#B8734E] text-[#FAF8F3] px-2 py-1 rounded-xs shadow-xs flex items-center gap-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-[#B8734E] text-white px-2 py-1 rounded-xs shadow-xs flex items-center gap-1">
               <Sparkles className="w-2.5 h-2.5" />
               <span>Featured</span>
             </span>
@@ -89,7 +89,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           </Link>
           <Link
             href={`/request-quote?product=${encodeURIComponent(product.name)}&category=${product.categoryId}`}
-            className="inline-flex items-center justify-center px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FAF8F3] bg-[#B8734E] hover:bg-[#C98A63] transition-colors rounded-xs shadow-xs"
+            className="inline-flex items-center justify-center px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#14243A] hover:bg-[#B8734E] transition-colors rounded-xs shadow-xs"
             title="Request a Custom Quote"
           >
             Quote

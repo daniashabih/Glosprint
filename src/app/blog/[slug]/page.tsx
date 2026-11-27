@@ -84,7 +84,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           />
 
           <div className="mt-8 space-y-6">
-            <span className="inline-block px-3 py-1 bg-[#FFFFFF] border border-[#B8734E]/40 text-[#C98A63] text-xs font-semibold uppercase tracking-wider rounded-xs">
+            <span className="inline-block px-3 py-1 bg-[#FFFFFF] border border-[#B8734E]/40 text-[#B8734E] text-xs font-semibold uppercase tracking-wider rounded-xs">
               {post.category}
             </span>
 
@@ -239,7 +239,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
               <Link
                 href="/products"
-                className="text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#C98A63] transition-colors"
+                className="text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#9A5C3C] transition-colors"
               >
                 Browse All Products →
               </Link>

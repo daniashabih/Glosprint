@@ -56,7 +56,7 @@ export default function ShowcasesSection() {
             <div className="pt-2 flex items-center gap-4">
               <Link
                 href="/products/luxury-foil-business-cards"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#C98A63] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#9A5C3C] transition-colors"
               >
                 <span>View Foil Business Cards</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -122,7 +122,7 @@ export default function ShowcasesSection() {
             <div className="pt-2 flex items-center gap-4">
               <Link
                 href="/products/custom-rigid-boxes"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#C98A63] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#9A5C3C] transition-colors"
               >
                 <span>View Custom Rigid Boxes</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -188,7 +188,7 @@ export default function ShowcasesSection() {
             <div className="pt-2 flex items-center gap-4">
               <Link
                 href="/products/presentation-folders"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#C98A63] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8734E] hover:text-[#9A5C3C] transition-colors"
               >
                 <span>View Presentation Folders</span>
                 <ArrowRight className="w-3.5 h-3.5" />

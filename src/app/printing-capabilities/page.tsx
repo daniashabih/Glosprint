@@ -119,7 +119,7 @@ export default function PrintingCapabilitiesPage() {
                       <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-light text-[#14243A]">
                         {cap.name}
                       </h2>
-                      <p className="text-sm font-medium text-[#C98A63]">
+                      <p className="text-sm font-medium text-[#B8734E]">
                         {cap.tagline}
                       </p>
                     </div>
@@ -179,7 +179,7 @@ export default function PrintingCapabilitiesPage() {
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
                         href={`/request-a-quote?finishing=${encodeURIComponent(cap.name)}`}
-                        className="inline-flex items-center gap-2 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] px-5 py-3 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+                        className="inline-flex items-center gap-2 bg-[#14243A] hover:bg-[#B8734E] text-white px-5 py-3 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
                       >
                         <span>Request a Quote for {cap.name.split("(")[0].trim()}</span>
                         <ArrowRight className="w-3.5 h-3.5" />

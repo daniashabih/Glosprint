@@ -58,7 +58,7 @@ export default function ContactPage() {
               {/* Direct WhatsApp Callout */}
               <div className="p-6 bg-[#FFFFFF] border border-[#DED8CE] rounded-xs space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xs bg-[#14243A] text-[#14243A] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xs bg-[#14243A] text-white flex items-center justify-center shrink-0">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
@@ -75,7 +75,7 @@ export default function ContactPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3 bg-[#14243A] text-[#14243A] text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 bg-[#14243A] text-white text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all"
                 >
                   <span>Chat With Print Consultant</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export default function ContactPage() {
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B8734E] hover:text-[#C98A63] hover:underline pt-1"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B8734E] hover:text-[#9A5C3C] hover:underline pt-1"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Open in Google Maps</span>
@@ -187,9 +187,9 @@ export default function ContactPage() {
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#B8734E] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14243A] text-white text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all shrink-0"
             >
-              <Navigation className="w-4 h-4 text-[#FAF8F3]" />
+              <Navigation className="w-4 h-4 text-white" />
               <span>Get GPS Directions</span>
             </a>
           </div>

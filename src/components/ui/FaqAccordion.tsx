@@ -60,7 +60,7 @@ export default function FaqAccordion({ faqs, allowMultiple = false }: FaqAccordi
               <span
                 className={`w-7 h-7 rounded-xs flex items-center justify-center shrink-0 border transition-all duration-300 ${
                   isOpen
-                    ? "bg-[#B8734E] text-[#FAF8F3] border-[#B8734E] rotate-180 shadow-xs"
+                    ? "bg-[#B8734E] text-white border-[#B8734E] rotate-180 shadow-xs"
                     : "bg-[#EEEAE2] text-[#626B75] border-[#DED8CE]"
                 }`}
               >

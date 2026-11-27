@@ -47,7 +47,7 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat directly on WhatsApp with GLOSPRINT Dubai"
-        className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#14243A] text-[#14243A] rounded-full shadow-lg hover:shadow-xl hover:bg-[#B8734E] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+        className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#14243A] text-white rounded-full shadow-lg hover:shadow-xl hover:bg-[#B8734E] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
       >
         <span className="relative flex h-3 w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFFFFF] opacity-75" />

@@ -142,7 +142,7 @@ export default function HowItWorks() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/request-a-quote"
-              className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider transition-colors rounded-xs shadow-xs"
+              className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-wider transition-colors rounded-xs shadow-xs"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />

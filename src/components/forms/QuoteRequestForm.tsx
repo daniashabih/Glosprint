@@ -335,7 +335,7 @@ export default function QuoteRequestForm() {
             <button
               type="button"
               onClick={handleSubmitWhatsApp}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#14243A] text-[#14243A] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer shadow-xs"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#14243A] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer shadow-xs"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Submit via WhatsApp (Fastest)</span>
@@ -344,7 +344,7 @@ export default function QuoteRequestForm() {
             <button
               type="button"
               onClick={handleSubmitMailto}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#B8734E] text-[#FAF8F3] text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-all cursor-pointer border border-[#B8734E] shadow-xs"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#14243A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer border border-[#B8734E] shadow-xs"
             >
               <Mail className="w-4 h-4" />
               <span>Submit via Email</span>

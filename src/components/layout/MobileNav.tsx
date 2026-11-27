@@ -105,7 +105,7 @@ export default function MobileNav() {
                         <Link
                           href="/products"
                           onClick={() => setIsOpen(false)}
-                          className="block text-xs font-semibold text-[#B8734E] hover:text-[#C98A63] py-1"
+                          className="block text-xs font-semibold text-[#B8734E] hover:text-[#9A5C3C] py-1"
                         >
                           View All Products →
                         </Link>
@@ -148,7 +148,7 @@ export default function MobileNav() {
             <Link
               href="/request-a-quote"
               onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-[#B8734E] text-[#FAF8F3] hover:bg-[#C98A63] transition-colors rounded-xs shadow-md"
+              className="w-full inline-flex items-center justify-center px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-[#14243A] text-white hover:bg-[#B8734E] transition-colors rounded-xs shadow-md"
             >
               Request a Custom Quote
             </Link>
