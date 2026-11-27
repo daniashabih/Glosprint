@@ -66,3 +66,17 @@ Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
 ✓ Compiled in 152ms
+✓ Compiled in 216ms
+ GET / 200 in 970ms (next.js: 5ms, application-code: 965ms)
+ GET / 200 in 598ms (next.js: 4ms, application-code: 594ms)
+✓ Compiled in 62ms
+ GET / 200 in 796ms (next.js: 3ms, application-code: 793ms)
+ GET / 200 in 487ms (next.js: 4ms, application-code: 484ms)
+✓ Compiled in 140ms
+ GET / 200 in 878ms (next.js: 3ms, application-code: 875ms)
+ GET / 200 in 491ms (next.js: 3ms, application-code: 489ms)
+✓ Compiled in 101ms
+ GET / 200 in 843ms (next.js: 4ms, application-code: 839ms)
+ GET / 200 in 498ms (next.js: 3ms, application-code: 495ms)
+✓ Compiled in 117ms
+✓ Compiled in 155ms
