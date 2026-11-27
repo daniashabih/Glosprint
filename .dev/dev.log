@@ -80,3 +80,7 @@ Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
  GET / 200 in 498ms (next.js: 3ms, application-code: 495ms)
 ✓ Compiled in 117ms
 ✓ Compiled in 155ms
+✓ Compiled in 257ms
+ GET / 200 in 818ms (next.js: 39ms, application-code: 779ms)
+ GET / 200 in 383ms (next.js: 3ms, application-code: 380ms)
+ GET / 200 in 933ms (next.js: 1.8ms, application-code: 931ms)
