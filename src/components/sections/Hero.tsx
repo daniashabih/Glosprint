@@ -14,13 +14,13 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-[#FAF8F3] border-b border-[#DED8CE]">
       {/* Soft beige ambient backdrop & decorative shapes */}
       <div className="pointer-events-none absolute -left-40 top-1/4 h-[500px] w-[500px] rounded-full bg-[#EEEAE2] blur-3xl opacity-80" />
-      <div className="pointer-events-none absolute -right-20 top-10 h-[450px] w-[450px] rounded-full bg-[#B8734E]/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-20 top-10 h-[550px] w-[550px] rounded-full bg-[#B8734E]/10 blur-[130px]" />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
           
           {/* LEFT COLUMN: Real Website Content (HTML / CSS) */}
-          <div className="flex flex-col justify-center lg:col-span-6 xl:col-span-6">
+          <div className="flex flex-col justify-center lg:col-span-6 xl:col-span-6 z-10">
             
             {/* Eyebrow & Decorative ink lines */}
             <div className="flex items-center gap-3">
@@ -97,22 +97,22 @@ export default function Hero() {
 
           </div>
 
-          {/* RIGHT COLUMN: Product Photography (Separate image asset showing real stickers) */}
-          <div className="relative lg:col-span-6 xl:col-span-6 flex items-center justify-center">
-            {/* Soft decorative blur & framing detail */}
-            <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#EEEAE2] via-[#FAF8F3] to-[#EEEAE2] blur-xl opacity-70" />
-            
-            <div className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#EEEAE2] bg-white shadow-[0_20px_50px_-15px_rgba(20,36,58,0.12)]">
-              <div className="relative aspect-[1024/682] w-full">
-                <Image
-                  src="/stickers/hero-stickers.jpg"
-                  alt="Custom printed die-cut stickers including mountain rolls, astronaut, coffee time, palm tree, and a hand peeling a sticker"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
-                  className="object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
-                />
-              </div>
+          {/* RIGHT COLUMN: Product Photography (Sized to match Hero height) */}
+          <div className="relative lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end self-stretch">
+            {/* Subtle soft backdrop radial glow */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div className="h-[300px] w-[300px] sm:h-[400px] sm:w-[400px] lg:h-[500px] lg:w-[500px] rounded-full bg-gradient-to-tr from-[#EEEAE2]/80 via-[#FAF8F3] to-[#B8734E]/10 blur-2xl" />
+            </div>
+
+            <div className="relative w-full h-[360px] sm:h-[460px] md:h-[540px] lg:h-[620px] xl:h-[680px] flex items-center justify-center lg:justify-end">
+              <Image
+                src="/stickers/hero-stickers.png"
+                alt="Custom printed die-cut stickers and sticker rolls with hand peeling sticker"
+                fill
+                priority
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
+                className="object-contain object-center lg:object-right drop-shadow-[0_20px_35px_rgba(20,36,58,0.14)] transition-transform duration-500 hover:scale-[1.02]"
+              />
             </div>
           </div>
 
