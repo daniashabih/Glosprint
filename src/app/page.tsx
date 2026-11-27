@@ -1,5 +1,5 @@
 import Hero from "@/components/sections/Hero";
-import CategoryNavigation from "@/components/sections/CategoryNavigation";
+import StickerTypes from "@/components/sections/StickerTypes";
 import FeaturedProducts from "@/components/sections/FeaturedProducts";
 import ShowcasesSection from "@/components/sections/ShowcasesSection";
 import FinishesShowcase from "@/components/sections/FinishesShowcase";
@@ -27,8 +27,8 @@ export default function Home() {
       {/* 1. Premium Printing Hero */}
       <Hero />
 
-      {/* 2. Product Category Navigation */}
-      <CategoryNavigation />
+      {/* 2. Sticker Types */}
+      <StickerTypes />
 
       {/* 3. Popular Printing Products */}
       <FeaturedProducts />
