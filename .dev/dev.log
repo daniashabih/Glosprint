@@ -84,3 +84,22 @@ Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
  GET / 200 in 818ms (next.js: 39ms, application-code: 779ms)
  GET / 200 in 383ms (next.js: 3ms, application-code: 380ms)
  GET / 200 in 933ms (next.js: 1.8ms, application-code: 931ms)
+✓ Compiled in 286ms
+ GET / 200 in 1379ms (next.js: 6ms, application-code: 1373ms)
+ GET / 200 in 1048ms (next.js: 5ms, application-code: 1044ms)
+ GET / 200 in 749ms (next.js: 3ms, application-code: 746ms)
+ GET / 200 in 385ms (next.js: 3ms, application-code: 382ms)
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+✓ Compiled in 169ms
+ GET / 200 in 1128ms (next.js: 141ms, application-code: 987ms)
+ GET / 200 in 537ms (next.js: 5ms, application-code: 532ms)
+[?25h

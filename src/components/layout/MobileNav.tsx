@@ -3,15 +3,16 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, MessageSquare, ArrowRight, ChevronRight, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, MessageSquare, ArrowRight, ChevronRight } from "lucide-react";
 import { headerNav } from "@/data/navigation";
 import { companyInfo } from "@/data/company";
+import { productCategories } from "@/data/categories";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 import Logo from "@/components/ui/Logo";
 
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
   const pathname = usePathname();
 
   // Prevent background scrolling when menu is open
@@ -27,10 +28,6 @@ export default function MobileNav() {
   }, [isOpen]);
 
   const whatsappUrl = createWhatsAppChatUrl();
-
-  const toggleSection = (title: string) => {
-    setExpandedSection(expandedSection === title ? null : title);
-  };
 
   return (
     <div className="lg:hidden flex items-center">
@@ -48,7 +45,7 @@ export default function MobileNav() {
           className="fixed inset-0 z-50 bg-[#14243A]/65 backdrop-blur-xs transition-opacity"
           onClick={() => {
             setIsOpen(false);
-            setExpandedSection(null);
+            setShowCategoryDrawer(false);
           }}
         />
       )}
@@ -67,7 +64,7 @@ export default function MobileNav() {
           <button
             onClick={() => {
               setIsOpen(false);
-              setExpandedSection(null);
+              setShowCategoryDrawer(false);
             }}
             className="p-2 text-[#626B75] hover:text-[#B8734E] transition-colors cursor-pointer shrink-0"
             aria-label="Close Menu"
@@ -86,11 +83,10 @@ export default function MobileNav() {
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               if (item.children) {
-                const isExpanded = expandedSection === item.title;
                 return (
                   <div key={item.href} className="border-b border-[#DED8CE] pb-3">
                     <button
-                      onClick={() => toggleSection(item.title)}
+                      onClick={() => setShowCategoryDrawer(!showCategoryDrawer)}
                       className={`w-full text-base font-semibold py-1 flex items-center justify-between transition-colors cursor-pointer ${
                         isActive
                           ? "text-[#B8734E]"
@@ -100,26 +96,27 @@ export default function MobileNav() {
                       <span>{item.title}</span>
                       <ChevronRight
                         className={`w-4 h-4 text-[#B8734E] transition-transform duration-200 ${
-                          isExpanded ? "rotate-90" : ""
+                          showCategoryDrawer ? "rotate-90" : ""
                         }`}
                       />
                     </button>
-                    {isExpanded && (
+                    {showCategoryDrawer && (
                       <div className="mt-2 pl-3 space-y-2 border-l-2 border-[#B8734E]/40">
-                        {item.children.map((subItem) => (
+                        <Link
+                          href="/products"
+                          onClick={() => setIsOpen(false)}
+                          className="block text-xs font-semibold text-[#B8734E] hover:text-[#9A5C3C] py-1"
+                        >
+                          View All Products →
+                        </Link>
+                        {productCategories.map((cat) => (
                           <Link
-                            key={subItem.href}
-                            href={subItem.href}
-                            onClick={() => {
-                              setIsOpen(false);
-                              setExpandedSection(null);
-                            }}
-                            className="block py-1 text-xs text-[#626B75] hover:text-[#B8734E] transition-colors"
+                            key={cat.id}
+                            href={`/products?category=${cat.id}`}
+                            onClick={() => setIsOpen(false)}
+                            className="block text-xs text-[#626B75] hover:text-[#B8734E] py-1 transition-colors"
                           >
-                            <span className="font-medium text-[#14243A] block">{subItem.title}</span>
-                            {subItem.description && (
-                              <span className="text-[11px] text-[#626B75] block line-clamp-1">{subItem.description}</span>
-                            )}
+                            {cat.name}
                           </Link>
                         ))}
                       </div>
@@ -149,9 +146,9 @@ export default function MobileNav() {
           {/* Direct CTA */}
           <div className="pt-2">
             <Link
-              href="/request-a-quote?service=Custom%20Sticker%20Printing"
+              href="/request-a-quote"
               onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-[#14243A] text-white hover:bg-[#B8734E] transition-colors rounded-full shadow-md"
+              className="w-full inline-flex items-center justify-center px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-[#14243A] text-white hover:bg-[#B8734E] transition-colors rounded-xs shadow-md"
             >
               Request a Custom Quote
             </Link>

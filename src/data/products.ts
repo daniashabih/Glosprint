@@ -719,11 +719,11 @@ export const products: Product[] = [
       "Custom contoured stickers cut precisely to the outline of your logo or custom artwork with easy-peel backing.",
     fullDescription:
       "Die-cut stickers are individually sliced completely through both the vinyl and the backing paper to match the exact silhouette of your artwork. Printed with eco-solvent UV inks on premium vinyl, each sticker has an easy-peel tab edge.",
-    heroImage: "/stickers/hero-stickers.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/hero-stickers.jpg",
-      "/stickers/7.jpg",
-      "/stickers/1.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["50 × 50 mm", "75 × 75 mm", "100 × 100 mm", "Custom Shape & Dimensions"],
     paperMaterials: ["Premium White Vinyl", "Matte Polymeric Film", "Clear Adhesive Film"],
@@ -750,10 +750,10 @@ export const products: Product[] = [
       "Heavy-duty marine-grade adhesive vinyl stickers that endure dishwashers, condensation, oils, and sunlight.",
     fullDescription:
       "Formulated for cold beverage bottles, frozen cosmetics, outdoor vehicles, and humid kitchens. These stickers utilize aggressive industrial acrylic adhesives and marine-grade polymeric films that will not bleed, curl, or unstick when submerged in ice water.",
-    heroImage: "/stickers/6.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/6.jpg",
-      "/stickers/hero-stickers.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["Any custom size from 20mm up to 500mm"],
     paperMaterials: ["Polypropylene (BOPP)", "Waterproof Polymeric Vinyl", "High-Tack Vinyl"],
@@ -778,10 +778,10 @@ export const products: Product[] = [
       "Durable indoor and outdoor vinyl decals with vibrant color fastness for signage, equipment, and walls.",
     fullDescription:
       "Our vinyl stickers deliver outstanding flexibility and adhesive tenacity. Suitable for curved surfaces, glass storefronts, industrial machinery labels, and retail windows. Can be produced as individual pieces or kiss-cut sheets.",
-    heroImage: "/stickers/7.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/7.jpg",
-      "/stickers/1.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["Custom cut to any spec (Sheet or Individual)"],
     paperMaterials: ["3M / Avery Calendered Vinyl", "Cast Vinyl for Curves", "Removable Low-Tack Vinyl"],
@@ -806,10 +806,10 @@ export const products: Product[] = [
       "Ultra-clear film stickers with opaque white ink underprint for a seamless 'no-label' look on glass and plastic.",
     fullDescription:
       "Achieve the coveted direct-to-glass look without the high setup cost of screen printing. Printed on crystal-clear BOPP polyester, we lay down a dense barrier of white ink beneath colored elements, ensuring your graphics remain vivid and opaque against clear or dark containers.",
-    heroImage: "/stickers/2.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/2.jpg",
-      "/stickers/hero-stickers.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["Custom sizes and shapes"],
     paperMaterials: ["Optically Clear Polyester Film", "Clear BOPP Adhesive"],
@@ -834,10 +834,10 @@ export const products: Product[] = [
       "Eye-catching rainbow iridescent vinyl stickers that shift color dynamically with light and viewing angle.",
     fullDescription:
       "Stand out in a sea of standard marketing. Holographic stickers are printed directly onto an iridescent metallic film that reflects a spectrum of rainbow colors. By strategically applying white ink under selective zones, we can make certain parts metallic rainbow while keeping others solid opaque.",
-    heroImage: "/stickers/8.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/8.jpg",
-      "/stickers/4.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["50 × 50 mm", "75 × 75 mm", "Custom Die-Cut Shapes"],
     paperMaterials: ["Iridescent Holographic Vinyl Film"],
@@ -863,10 +863,10 @@ export const products: Product[] = [
       "High-definition retail labels engineered for cosmetics, specialty foods, vitamins, and luxury boxes.",
     fullDescription:
       "Transform store shelves into sales generators. Our custom product labels are produced to exact brand specifications on high-opacity papers, tactile textured stocks, or synthetic waterproof films. Ready for manual application or automated labeling lines.",
-    heroImage: "/stickers/3.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/3.jpg",
-      "/stickers/5.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["Custom dimensions to fit jars, bottles, cartons, and pouches"],
     paperMaterials: ["Matte Coated Paper", "Textured Wine Paper (Fasson)", "Waterproof Polypropylene (BOPP)"],
@@ -892,10 +892,10 @@ export const products: Product[] = [
       "Moisture-proof wrap-around and front/back labels engineered for glass, aluminium, and plastic bottles.",
     fullDescription:
       "Whether labeling olive oil, perfumes, energy beverages, or luxury water, our Bottle Labels resist condensation, refrigeration, and oily handling without slipping or peeling. Available in full wrap-around dimensions or paired front-and-back sets.",
-    heroImage: "/stickers/5.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/5.jpg",
-      "/stickers/3.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["Custom wrap-around or dual front & back"],
     paperMaterials: ["Waterproof White Polypropylene", "Clear Translucent Vinyl", "Textured Estate Wine Stock"],
@@ -920,10 +920,10 @@ export const products: Product[] = [
       "Industrial volume adhesive labels wound onto standard cardboard cores for automated machine applicators.",
     fullDescription:
       "Engineered for high-throughput automated manufacturing lines and manual dispenser guns. Supplied on 25mm, 40mm, or 76mm standard cardboard cores with precise roll rewind direction (wound inside or outside, top-first or bottom-first).",
-    heroImage: "/stickers/5.jpg",
+    heroImage:
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     galleryImages: [
-      "/stickers/5.jpg",
-      "/stickers/hero-stickers.jpg",
+      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80",
     ],
     availableSizes: ["Custom die shapes on continuous rolls"],
     paperMaterials: ["Gloss Art Paper", "Direct Thermal Paper", "White BOPP Synthetic", "Clear BOPP"],

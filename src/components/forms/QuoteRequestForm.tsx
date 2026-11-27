@@ -216,12 +216,6 @@ export default function QuoteRequestForm() {
                     {s.name}
                   </option>
                 ))}
-                <option value="Custom Die-Cut Stickers" className="bg-[#FFFFFF] text-[#14243A]">Custom Die-Cut Stickers</option>
-                <option value="Waterproof Vinyl Stickers" className="bg-[#FFFFFF] text-[#14243A]">Waterproof Vinyl Stickers</option>
-                <option value="Custom Logo Stickers" className="bg-[#FFFFFF] text-[#14243A]">Custom Logo Stickers</option>
-                <option value="Product Packaging Labels" className="bg-[#FFFFFF] text-[#14243A]">Product Packaging Labels</option>
-                <option value="Holographic Stickers" className="bg-[#FFFFFF] text-[#14243A]">Holographic Stickers</option>
-                <option value="Sticker Rolls and Sheets" className="bg-[#FFFFFF] text-[#14243A]">Sticker Rolls and Sheets</option>
                 <option value="Bespoke Luxury Packaging" className="bg-[#FFFFFF] text-[#14243A]">Bespoke Luxury Packaging</option>
                 <option value="Custom Signage & Fabrication" className="bg-[#FFFFFF] text-[#14243A]">Custom Signage & Fabrication</option>
                 <option value="Other / Multi-Item Suite" className="bg-[#FFFFFF] text-[#14243A]">Other / Multi-Item Suite</option>
@@ -274,10 +268,6 @@ export default function QuoteRequestForm() {
               >
                 <option value="450gsm Velvet Soft-Touch Board" className="bg-[#FFFFFF] text-[#14243A]">450gsm Velvet Soft-Touch Board</option>
                 <option value="600gsm Cotton Triplex Board" className="bg-[#FFFFFF] text-[#14243A]">600gsm Cotton Triplex Board</option>
-                <option value="Premium Waterproof Vinyl" className="bg-[#FFFFFF] text-[#14243A]">Premium Waterproof Vinyl (Stickers)</option>
-                <option value="Prismatic Holographic Film" className="bg-[#FFFFFF] text-[#14243A]">Prismatic Holographic Film (Stickers)</option>
-                <option value="Clear Transparent BOPP" className="bg-[#FFFFFF] text-[#14243A]">Clear Transparent BOPP (Stickers)</option>
-                <option value="Continuous Roll Label BOPP" className="bg-[#FFFFFF] text-[#14243A]">Continuous Roll Label BOPP</option>
                 <option value="350gsm Silk Coated Artboard" className="bg-[#FFFFFF] text-[#14243A]">350gsm Silk Coated Artboard</option>
                 <option value="170gsm Silk / Gloss Text" className="bg-[#FFFFFF] text-[#14243A]">170gsm Silk / Gloss Text</option>
                 <option value="Handmade Italian Textured Paper" className="bg-[#FFFFFF] text-[#14243A]">Handmade Italian Textured Paper</option>
