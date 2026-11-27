@@ -12,7 +12,7 @@ const stickerTypes = [
 
 export default function StickerTypes() {
   return (
-    <section className="bg-[#FAF8F3] py-16 md:py-24" id="sticker-types">
+    <section className="bg-[#FAF8F3] pb-14 pt-16 md:pb-20 md:pt-24" id="sticker-types">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="flex items-center justify-center gap-4">
@@ -43,7 +43,7 @@ export default function StickerTypes() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <h3 className="mt-3 font-serif text-sm font-semibold text-[#14243A] transition-colors group-hover:text-[#B8734E] sm:text-base">
+              <h3 className="mt-3 text-sm font-semibold text-[#14243A] transition-colors group-hover:text-[#B8734E] sm:text-base">
                 {type.name}
               </h3>
               <p className="mt-0.5 text-[11px] leading-snug text-[#626B75]">

@@ -19,12 +19,12 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-[1.02fr_0.98fr]">
           {/* Left: Headline & Actions */}
           <div className="flex flex-col justify-center px-4 pb-14 pt-10 sm:px-6 lg:py-20 lg:pl-8 lg:pr-12 xl:pl-16">
-            <div className="max-w-xl">
+            <div className="max-w-[640px]">
               <p className="inline-block border-b border-[#B8734E]/60 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#14243A] sm:text-xs">
                 Premium Sticker Printing Services
               </p>
 
-              <h1 className="mt-7 font-serif text-[2.85rem] font-semibold leading-[1.02] tracking-tight text-[#14243A] sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
+              <h1 className="mt-7 font-serif text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-[#14243A] sm:text-6xl xl:text-[4.4rem]">
                 Custom Stickers
                 <span className="mt-1 block text-[#B8734E]">That Stick</span>
               </h1>
