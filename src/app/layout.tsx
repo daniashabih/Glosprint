@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/logo/glosprint-logo-full.png",
-        width: 1200,
-        height: 630,
+        width: 900,
+        height: 535,
         alt: "GLOSPRINT — Premium Printing & Creative Branding — Dubai, UAE",
       },
     ],

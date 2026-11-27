@@ -1,30 +1,39 @@
 ▲ Next.js 16.4.5 (Turbopack)
 - Local:         http://127.0.0.1:3123
 - Network:       http://127.0.0.1:3123
-✓ Ready in 840ms
-✓ Running next.config.ts took 57ms
+✓ Ready in 1309ms
+✓ Running next.config.ts took 110ms
 
- GET /services 200 in 857ms (next.js: 305ms, application-code: 552ms)
+ GET / 200 in 1118ms (next.js: 3ms, application-code: 1115ms)
+ GET /services 200 in 3.9s (next.js: 428ms, application-code: 3.5s)
+ GET / 200 in 2.7s (next.js: 51ms, application-code: 2.7s)
+ GET / 200 in 1662ms (next.js: 2ms, application-code: 1659ms)
+ GET / 200 in 896ms (next.js: 6ms, application-code: 889ms)
+ GET / 200 in 1747ms (next.js: 2ms, application-code: 1745ms)
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
- GET / 200 in 916ms (next.js: 26ms, application-code: 889ms)
- GET / 200 in 655ms (next.js: 1.7ms, application-code: 653ms)
- GET / 200 in 922ms (next.js: 1.7ms, application-code: 921ms)
- GET / 200 in 483ms (next.js: 1.8ms, application-code: 481ms)
- GET / 200 in 839ms (next.js: 3ms, application-code: 836ms)
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
-⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
-⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
-⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
-⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
- GET / 200 in 782ms (next.js: 2.0ms, application-code: 780ms)
-⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
-[browser] Image with src "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=80" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
-Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+ GET / 200 in 1244ms (next.js: 1.8ms, application-code: 1242ms)
+ GET / 200 in 627ms (next.js: 2ms, application-code: 624ms)
+ GET / 200 in 567ms (next.js: 1.7ms, application-code: 565ms)
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404

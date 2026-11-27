@@ -20,8 +20,8 @@ export default function Logo({
       <Image
         src="/logo/glosprint-logo.png"
         alt="GLOSPRINT — Premium Printing & Creative Branding"
-        width={866}
-        height={288}
+        width={900}
+        height={535}
         priority={priority}
         unoptimized
       />

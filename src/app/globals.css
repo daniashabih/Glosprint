@@ -110,23 +110,23 @@ select option {
 .logo-container img {
   display: block;
   width: auto;
-  height: 65px;
-  max-width: 220px;
+  height: 78px;
+  max-width: 240px;
   object-fit: contain;
   object-position: center;
 }
 
 @media (max-width: 1023px) {
   .logo-container img {
-    height: 58px;
-    max-width: 196px;
+    height: 68px;
+    max-width: 210px;
   }
 }
 
 @media (max-width: 639px) {
   .logo-container img {
-    height: 50px;
-    max-width: 170px;
+    height: 56px;
+    max-width: 172px;
   }
 }
 
