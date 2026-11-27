@@ -3,39 +3,39 @@ import { IndustryItem, ProcessStep, FAQ } from "@/types";
 export const whyChooseGlosprint = [
   {
     icon: "ShieldCheck",
-    title: "Artisan Precision & Quality",
+    title: "Premium Printing Quality",
     description:
-      "Every project undergoes rigorous spectrophotometer color calibration and multi-stage manual inspection before dispatch.",
+      "Every sticker and print job undergoes rigorous spectrophotometer color calibration, high-resolution prepress checks, and micron-level optical cutting for pristine edge clarity.",
   },
   {
-    icon: "Cpu",
-    title: "German & Swiss Press Technology",
+    icon: "Palette",
+    title: "Vibrant Full-Color Printing",
     description:
-      "Powered by Heidelberg multi-color offset presses and Swiss precision digital flatbed cutters for micron-level registration.",
+      "Powered by advanced UV-cured digital presses and Heidelberg technology delivering deep blacks, brilliant saturated pigments, and 100% accurate Pantone color matching.",
   },
   {
     icon: "Sparkles",
-    title: "Mastery of Luxury Embellishments",
+    title: "Custom Shapes and Sizes",
     description:
-      "Unmatched expertise in Champagne Gold hot foil stamping, deep letterpress debossing, 3D spot UV, and hand-gilded edges.",
+      "From intricate die-cut contours to kiss-cut sticker sheets and continuous roll formats, we cut any geometry, logo outline, or custom dimension with zero tooling fees.",
   },
   {
-    icon: "Zap",
-    title: "Express Dubai & UAE Delivery",
+    icon: "Layers",
+    title: "Durable Materials and Finishes",
     description:
-      "Same-day and 24-hour turnaround for emergency exhibition and corporate collateral with door-to-door courier service.",
-  },
-  {
-    icon: "Leaf",
-    title: "FSC Certified & Eco-Conscious",
-    description:
-      "Sustainable forestry papers, chemical-free vegetable soy inks, and recyclable boards aligning with UAE Net Zero visions.",
+      "Engineered with waterproof vinyl, oil-resistant BOPP, rainbow holographic foil, gloss, and soft-touch matte lamination tested to withstand UAE heat and sunlight.",
   },
   {
     icon: "Users",
-    title: "Dedicated Print Consultants",
+    title: "Professional Branding Solutions",
     description:
-      "Work directly with senior print engineers who understand Dubai corporate standards, paper weights, and tactile design.",
+      "Bespoke sticker printing and corporate branding collateral trusted by Dubai's top luxury brands, retail flagships, gourmet hospitality, and corporate agencies.",
+  },
+  {
+    icon: "Zap",
+    title: "Reliable Turnaround",
+    description:
+      "Fast 24 to 48-hour production with express same-day rush dispatch available across Dubai, Abu Dhabi, Sharjah, and doorstep delivery throughout the UAE.",
   },
 ];
 
@@ -90,43 +90,46 @@ export const industriesWeServe: IndustryItem[] = [
   },
 ];
 
-export const printingProcess: ProcessStep[] = [
+export const creativeProcessSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Consultation & Artwork Audit",
-    description: "Personalized review of your design files, bleed parameters, resolution, and color modes.",
+    number: 1,
+    title: "Share Your Design",
+    description: "Upload your artwork, vector logo, or creative illustration.",
     detail:
-      "Submit your artwork or consult with our print specialists. We verify typography, vector paths, color profiles (CMYK / Pantone), and resolution (300+ DPI) to prevent prepress errors.",
+      "Submit your file in AI, PDF, PSD, PNG, or EPS format. Our prepress specialists review cutlines, bleeds, and 300+ DPI resolution to ensure flawless clarity.",
+    iconName: "FileText",
   },
   {
     step: "02",
-    title: "Substrate & Luxury Finish Curation",
-    description: "Choose from world-class European paperboards, foil swatches, and tactile coatings.",
+    number: 2,
+    title: "Choose Material and Finish",
+    description: "Select your ideal substrate, adhesive type, and protective lamination.",
     detail:
-      "Explore tactile swatches in our Al Quoz showroom or receive curations to your Dubai office. Compare cotton weights, soft-touch coatings, and foil shades from Champagne Gold to Mirror Silver.",
+      "Choose from waterproof vinyl, iridescent holographic foil, crystal clear BOPP, or sticker roll formats with high-gloss UV or velvet matte lamination.",
+    iconName: "Layers",
   },
   {
     step: "03",
-    title: "Prepress Proofing & Mockup",
-    description: "Inspect hardcopy digital color proofs or unprinted structural CAD mockups.",
+    number: 3,
+    title: "Approve Your Artwork",
+    description: "Inspect and approve your precision digital die-line proof.",
     detail:
-      "For packaging and custom boxes, we produce white CAD prototypes to test physical fit and feel. For color-critical publications, certified digital GMG proofs ensure exact color reproduction.",
+      "We provide a clear digital mockup displaying your custom cutline border, color representation, and exact millimeter dimensions before anything hits the press.",
+    iconName: "FileCheck",
   },
   {
     step: "04",
-    title: "Precision Press Production",
-    description: "German Heidelberg offset lithography or Swiss digital printing under strict quality controls.",
+    number: 4,
+    title: "We Print and Deliver",
+    description: "High-definition press production with express delivery across the UAE.",
     detail:
-      "Your order enters our climate-controlled press floor. Computerized density scanners ensure consistent ink density across hundreds of thousands of impressions.",
-  },
-  {
-    step: "05",
-    title: "Artisan Finishing & Express Delivery",
-    description: "Foil stamping, die-cutting, hand-assembly, and white-glove delivery across Dubai & the UAE.",
-    detail:
-      "Our post-press craftsmen execute precision stamping, embossing, binding, and hand-assembly. Finished goods are protected in reinforced cartons and delivered straight to your door.",
+      "Printed on German and Swiss calibrated digital cutters, hand-inspected for perfection, and dispatched straight to your doorstep in Dubai, Abu Dhabi, and across the UAE.",
+    iconName: "Truck",
   },
 ];
+
+export const printingProcess: ProcessStep[] = creativeProcessSteps;
 
 export const keyStats = [
   { value: "15+", label: "Print Specialties", sublabel: "Offset, Digital, Packaging & Signage" },

@@ -1,85 +1,114 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Gem, Palette, Play, Zap } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Zap, Scissors, Droplets } from "lucide-react";
 
-const features = [
-  { icon: Gem, label: "Premium Quality" },
-  { icon: Zap, label: "Fast Turnaround" },
-  { icon: Palette, label: "Full Color Printing" },
-  { icon: BadgeCheck, label: "Affordable Prices" },
+const heroPillars = [
+  { icon: Scissors, label: "Precision Die-Cut", sub: "Any custom shape" },
+  { icon: Droplets, label: "100% Waterproof", sub: "Weather & oil proof" },
+  { icon: Sparkles, label: "Vibrant Full Color", sub: "Rich Pantone fidelity" },
+  { icon: Zap, label: "Fast UAE Delivery", sub: "24-48h express turnaround" },
 ];
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#FAF8F3] border-b border-[#DED8CE]">
-      {/* Warm ambient glow */}
-      <div className="pointer-events-none absolute -left-48 top-1/4 h-[520px] w-[520px] rounded-full bg-[#B8734E]/10 blur-[150px]" />
+      {/* Warm luxury ambient glow */}
+      <div className="pointer-events-none absolute -left-48 top-1/4 h-[550px] w-[550px] rounded-full bg-[#B8734E]/10 blur-[150px]" />
+      <div className="pointer-events-none absolute -right-36 top-10 h-[480px] w-[480px] rounded-full bg-[#14243A]/5 blur-[140px]" />
 
-      <div className="relative mx-auto max-w-[1500px]">
-        <div className="grid grid-cols-1 items-stretch lg:grid-cols-[1.02fr_0.98fr]">
-          {/* Left: Headline & Actions */}
-          <div className="flex flex-col justify-center px-4 pb-14 pt-10 sm:px-6 lg:py-20 lg:pl-8 lg:pr-12 xl:pl-16">
-            <div className="max-w-[640px]">
-              <p className="inline-block border-b border-[#B8734E]/60 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#14243A] sm:text-xs">
-                Premium Sticker Printing Services
-              </p>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Headline, Copy & CTAs */}
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center">
+            {/* Small label */}
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#B8734E]/30 bg-[#EEEAE2] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#14243A]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B8734E]" />
+              <span>PREMIUM CUSTOM STICKER PRINTING</span>
+            </div>
 
-              <h1 className="mt-7 font-serif text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-[#14243A] sm:text-6xl xl:text-[4.4rem]">
-                Custom Stickers
-                <span className="mt-1 block text-[#B8734E]">That Stick</span>
-              </h1>
+            {/* Main Heading */}
+            <h1 className="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#14243A] leading-[1.08]">
+              Custom Stickers <br />
+              <span className="font-normal text-[#B8734E]">That Stick.</span>
+            </h1>
 
-              <p className="mt-6 max-w-md text-base leading-relaxed text-[#4F5A66] sm:text-lg">
-                High-quality, waterproof and vibrant stickers for brands, businesses and personal use.
-              </p>
+            {/* Supporting Text */}
+            <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#626B75] font-light max-w-xl">
+              Bring your ideas to life with premium-quality custom stickers. From vibrant die-cut designs to durable waterproof labels, we create stickers that make your brand unforgettable.
+            </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#14243A] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-16px_rgba(20,36,58,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B8734E]"
-                >
-                  <span>Explore Services</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#B8734E]/70 px-7 py-3.5 text-sm font-semibold text-[#14243A] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B8734E] hover:text-[#B8734E]"
-                >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#B8734E]/70">
-                    <Play className="h-2.5 w-2.5 fill-current" />
-                  </span>
-                  <span>View Portfolio</span>
-                </Link>
-              </div>
+            {/* CTA Buttons */}
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <Link
+                href="/services/sticker-printing"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#14243A] px-7 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-[0_14px_30px_-16px_rgba(20,36,58,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B8734E]"
+              >
+                <span>Explore Sticker Services</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/request-a-quote?service=Custom%20Sticker%20Printing"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#B8734E] bg-white/70 px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#14243A] backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B8734E] hover:bg-[#EEEAE2] hover:text-[#B8734E]"
+              >
+                <span>Request a Custom Quote</span>
+              </Link>
+            </div>
 
-              {/* Quality Highlights */}
-              <div className="mt-10 grid grid-cols-2 gap-y-6 border-t border-[#DED8CE] pt-7 sm:grid-cols-4 sm:divide-x sm:divide-[#DED8CE]">
-                {features.map((feature) => (
-                  <div
-                    key={feature.label}
-                    className="flex items-center gap-2.5 sm:justify-center sm:px-3 lg:justify-start lg:px-0 lg:first:pl-0 lg:not-first:pl-4"
-                  >
-                    <feature.icon className="h-5 w-5 shrink-0 text-[#14243A]" strokeWidth={1.5} />
-                    <span className="text-xs font-medium leading-snug text-[#14243A]">
-                      {feature.label}
+            {/* Feature Highlights Grid */}
+            <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#DED8CE] pt-7 sm:grid-cols-4">
+              {heroPillars.map((item) => (
+                <div key={item.label} className="flex flex-col space-y-1">
+                  <div className="flex items-center gap-2">
+                    <item.icon className="h-4 w-4 text-[#B8734E] shrink-0" strokeWidth={1.8} />
+                    <span className="text-xs font-semibold text-[#14243A] leading-tight">
+                      {item.label}
                     </span>
                   </div>
-                ))}
-              </div>
+                  <span className="text-[11px] text-[#626B75] leading-snug">
+                    {item.sub}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right: Sticker Photography */}
-          <div className="relative min-h-[320px] overflow-hidden sm:min-h-[440px] lg:min-h-[640px] lg:rounded-l-[2.5rem]">
-            <Image
-              src="/stickers/6.jpg"
-              alt="Glosprint custom printed vinyl stickers applied to bottles, packaging and laptops"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF8F3]/25 via-transparent to-transparent lg:from-[#FAF8F3]/40" />
+          {/* Right Column: Hero Product Photograph */}
+          <div className="lg:col-span-6 xl:col-span-6">
+            <div className="relative mx-auto max-w-[580px] lg:max-w-none">
+              {/* Decorative Frame Glow */}
+              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#B8734E]/20 via-[#14243A]/10 to-transparent blur-xl opacity-70" />
+
+              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#DED8CE] bg-white shadow-2xl">
+                {/* Large high-quality product photograph */}
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    src="/stickers/hero-stickers.jpg"
+                    alt="Premium custom stickers collection featuring mountain and sunrise roll labels, astronaut die-cut sticker, palm tree decal, Coffee Time sticker, and a hand peeling a sticker"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14243A]/40 via-transparent to-transparent opacity-60" />
+                </div>
+
+                {/* Floating Bottom Badge / Caption */}
+                <div className="p-4 sm:p-5 bg-white border-t border-[#DED8CE] flex items-center justify-between gap-4">
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#14243A]">
+                      Die-Cut • Waterproof Vinyl • Roll Labels
+                    </p>
+                    <p className="text-[11px] text-[#626B75]">
+                      Hand-peeled precision kiss-cut backing • Dubai Atelier
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EEEAE2] border border-[#B8734E]/40 text-[#B8734E] text-[11px] font-semibold shrink-0">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>0 MOQ Available</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

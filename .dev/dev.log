@@ -22,3 +22,47 @@
 ⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
 [browser] Image with src "/stickers/6.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
 Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+✓ Compiled in 102ms
+ GET / 200 in 965ms (next.js: 13ms, application-code: 952ms)
+ GET / 200 in 437ms (next.js: 4ms, application-code: 432ms)
+✓ Compiled in 122ms
+ GET / 200 in 804ms (next.js: 5ms, application-code: 799ms)
+ GET / 200 in 510ms (next.js: 5ms, application-code: 505ms)
+✓ Compiled in 110ms
+ GET / 200 in 939ms (next.js: 4ms, application-code: 936ms)
+ GET / 200 in 542ms (next.js: 5ms, application-code: 537ms)
+✓ Compiled in 145ms
+ GET / 200 in 1034ms (next.js: 3ms, application-code: 1031ms)
+ GET / 200 in 637ms (next.js: 5ms, application-code: 632ms)
+✓ Compiled in 156ms
+ GET / 200 in 1223ms (next.js: 207ms, application-code: 1015ms)
+ GET / 200 in 551ms (next.js: 3ms, application-code: 548ms)
+✓ Compiled in 116ms
+ GET / 200 in 906ms (next.js: 3ms, application-code: 903ms)
+ GET / 200 in 568ms (next.js: 4ms, application-code: 564ms)
+✓ Compiled in 256ms
+ GET / 200 in 798ms (next.js: 17ms, application-code: 781ms)
+ GET / 200 in 426ms (next.js: 4ms, application-code: 422ms)
+✓ Compiled in 526ms
+ GET / 200 in 897ms (next.js: 36ms, application-code: 860ms)
+ GET / 200 in 453ms (next.js: 4ms, application-code: 448ms)
+✓ Compiled in 118ms
+✓ Compiled in 135ms
+ GET / 200 in 909ms (next.js: 4ms, application-code: 904ms)
+ GET / 200 in 555ms (next.js: 4ms, application-code: 551ms)
+✓ Compiled in 215ms
+ GET / 200 in 1029ms (next.js: 17ms, application-code: 1012ms)
+ GET / 200 in 2.4s (next.js: 135ms, application-code: 2.2s)
+ GET / 200 in 358ms (next.js: 29ms, application-code: 329ms)
+ GET / 200 in 1011ms (next.js: 1.7ms, application-code: 1010ms)
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1507842229451-79b1be886a20?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1000&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=1200&q=80 404
+✓ Compiled in 152ms

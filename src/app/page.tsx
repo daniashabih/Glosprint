@@ -1,12 +1,13 @@
 import Hero from "@/components/sections/Hero";
 import StickerTypes from "@/components/sections/StickerTypes";
+import StickerGallery from "@/components/sections/StickerGallery";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import HowItWorks from "@/components/sections/HowItWorks";
 import FeaturedProducts from "@/components/sections/FeaturedProducts";
 import ShowcasesSection from "@/components/sections/ShowcasesSection";
 import FinishesShowcase from "@/components/sections/FinishesShowcase";
 import CapabilitiesSection from "@/components/sections/CapabilitiesSection";
-import HowItWorks from "@/components/sections/HowItWorks";
 import PortfolioPreview from "@/components/sections/PortfolioPreview";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import IndustriesSection from "@/components/sections/IndustriesSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import FaqSection from "@/components/sections/FaqSection";
@@ -24,44 +25,57 @@ export default function Home() {
       {organizationSchema && <JsonLd data={organizationSchema} />}
       {faqSchema && <JsonLd data={faqSchema} />}
 
-      {/* 1. Premium Printing Hero */}
+      {/* 1. Homepage Hero Section: Custom Stickers That Stick. */}
       <Hero />
 
-      {/* 2. Sticker Types */}
+      {/* 2. Sticker Printing Categories (6 Premium Cards) */}
       <StickerTypes />
 
-      {/* 3. Popular Printing Products */}
-      <FeaturedProducts />
+      {/* 3. Sticker Showcase Gallery (Mountain, Illustrated, Business Logo, Holographic, Packaging, etc.) */}
+      <StickerGallery />
 
-      {/* 4. Core Craftsmanship Showcases: Business Cards, Packaging, Stationery */}
-      <ShowcasesSection />
-
-      {/* 5. Luxury Finishes Showcase */}
-      <FinishesShowcase />
-
-      {/* 6. Manufacturing Capabilities */}
-      <CapabilitiesSection />
-
-      {/* 7. How It Works (6-Step Customer Workflow) */}
-      <HowItWorks />
-
-      {/* 8. Featured Portfolio */}
-      <PortfolioPreview />
-
-      {/* 9. Value Pillars & Why Choose Us */}
+      {/* 4. Why Choose Glosprint? (6 Value Pillars) */}
       <WhyChooseUs />
 
-      {/* 10. Industries Served */}
+      {/* 5. Our Creative Process (4 Steps) */}
+      <HowItWorks />
+
+      {/* 6. Popular Printing Products */}
+      <FeaturedProducts />
+
+      {/* 7. Core Craftsmanship Showcases: Business Cards, Packaging, Stationery */}
+      <ShowcasesSection />
+
+      {/* 8. Luxury Finishes Showcase */}
+      <FinishesShowcase />
+
+      {/* 9. Manufacturing Capabilities */}
+      <CapabilitiesSection />
+
+      {/* 10. Featured Portfolio */}
+      <PortfolioPreview />
+
+      {/* 11. Industries Served */}
       <IndustriesSection />
 
-      {/* 11. Customer Testimonials */}
+      {/* 12. Customer Testimonials */}
       <TestimonialsSection />
 
-      {/* 12. Frequently Asked Questions */}
+      {/* 13. Frequently Asked Questions */}
       <FaqSection />
 
-      {/* 13. Conversion CTA Banner */}
-      <CtaBanner />
+      {/* 14. Homepage CTA Banner */}
+      <CtaBanner
+        badgeText="Custom Sticker Studio Dubai"
+        heading={
+          <>
+            Have a Design in Mind?
+          </>
+        }
+        description="Let's turn your creative ideas into beautifully printed stickers."
+        buttonText="Get Your Custom Quote"
+        buttonHref="/request-a-quote?service=Custom%20Sticker%20Printing"
+      />
     </>
   );
 }
