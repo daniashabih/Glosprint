@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#EEEAE2] border-t border-[#DED8CE] text-[#626B75]">
       {/* Top Pre-Footer Highlight */}
-      <div className="bg-[#EEEAE2] border-b border-[#DED8CE]">
+      <div className="bg-[#FFFFFF] border-b border-[#DED8CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
             <div className="flex items-center gap-4">

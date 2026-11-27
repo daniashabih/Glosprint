@@ -30,19 +30,19 @@ export default function Button({
 
   const variantClasses = {
     primary:
-      "bg-[#14243A] text-white hover:bg-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
+      "bg-[#14243A] text-white hover:bg-[#B8734E] border border-[#14243A] hover:border-[#B8734E] font-bold shadow-[0_10px_24px_-16px_rgba(20,36,58,0.7)] hover:shadow-[0_14px_30px_-14px_rgba(184,115,78,0.65)] transition-all duration-300",
     secondary:
-      "bg-[#FFFFFF] text-[#14243A] hover:bg-[#EEEAE2] border border-[#DED8CE] hover:border-[#B8734E] hover:text-[#B8734E] shadow-xs transition-colors",
+      "bg-transparent text-[#14243A] hover:bg-[#14243A] hover:text-white border border-[#14243A] shadow-none transition-all duration-300",
     gold:
-      "bg-[#14243A] text-white hover:bg-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
+      "bg-[#B8734E] text-white hover:bg-[#9A5C3C] border border-[#B8734E] hover:border-[#9A5C3C] font-bold shadow-[0_10px_24px_-16px_rgba(184,115,78,0.8)] hover:shadow-[0_14px_30px_-14px_rgba(154,92,60,0.7)] transition-all duration-300",
     outline:
-      "bg-transparent text-[#14243A] hover:text-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] hover:bg-[#FFFFFF] transition-colors",
+      "bg-transparent text-[#B8734E] hover:bg-[#B8734E] hover:text-white border border-[#B8734E] transition-all duration-300",
     ghost:
-      "bg-transparent text-[#626B75] hover:text-[#B8734E] hover:bg-[#FFFFFF] border border-transparent transition-colors",
+      "bg-transparent text-[#626B75] hover:text-[#14243A] hover:bg-[#EEEAE2] border border-transparent transition-all duration-300",
   };
 
   const baseClasses =
-    "inline-flex items-center justify-center gap-2 rounded-xs transition-all duration-300 cursor-pointer select-none text-center";
+    "inline-flex items-center justify-center gap-2 rounded-xs transition-all duration-300 cursor-pointer select-none text-center hover:-translate-y-0.5";
   const combinedClasses = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
 
   if (href) {

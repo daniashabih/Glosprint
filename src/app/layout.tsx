@@ -90,17 +90,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${jakartaSans.variable} ${playfairDisplay.variable} scroll-smooth antialiased`}
+      className={`${jakartaSans.variable} ${playfairDisplay.variable} scroll-smooth antialiased overflow-x-clip`}
     >
       <head>
         <link rel="icon" href="/logo/glosprint-icon.png" />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#14243A] font-sans selection:bg-[#B8734E]/30 selection:text-[#14243A]">
+      <body className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#14243A] font-sans selection:bg-[#B8734E]/20 selection:text-[#14243A]">
         <GoogleAnalytics />
         <JsonLd data={orgSchema} />
         <JsonLd data={localBusinessSchema} />
         <Header />
-        <main className="flex-1 bg-[#FAF8F3]">{children}</main>
+        <main className="flex-1 bg-[#FAF8F3] text-[#14243A]">{children}</main>
         <Footer />
         <FloatingActions />
       </body>

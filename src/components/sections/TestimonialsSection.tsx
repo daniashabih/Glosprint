@@ -5,7 +5,7 @@ import { testimonials } from "@/data/testimonials";
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#EEEAE2] border-b border-[#DED8CE]">
+    <section className="py-20 md:py-28 bg-[#FAF8F3] border-b border-[#DED8CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           overline="Client Experiences"

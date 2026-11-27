@@ -50,7 +50,7 @@ export default function Hero() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#B8734E] bg-[#EEEAE2] hover:bg-[#DED8CE] border border-[#DED8CE] rounded-xs transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-4 text-xs font-semibold uppercase tracking-wider text-[#14243A] bg-[#FFFFFF] hover:bg-[#EEEAE2] border border-[#DED8CE] hover:border-[#B8734E] rounded-xs transition-colors shadow-xs"
                 aria-label="Direct WhatsApp Consultation"
               >
                 <MessageSquare className="w-4 h-4 text-[#B8734E]" />
@@ -89,13 +89,13 @@ export default function Hero() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14243A]/90 via-[#14243A]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14243A]/95 via-[#14243A]/45 to-transparent" />
 
-                  <div className="absolute bottom-6 left-6 right-6 text-[#14243A] space-y-1">
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B8734E]">
+                  <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C98A63]">
                       Atelier Production
                     </span>
-                    <h3 className="text-xl font-light font-serif text-[#14243A]">
+                    <h3 className="text-xl font-light font-serif text-white">
                       Bespoke Packaging &amp; Hot Foil Stamping
                     </h3>
                   </div>

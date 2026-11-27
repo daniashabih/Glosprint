@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export default function ShowcasesSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#FAF8F3] border-b border-[#DED8CE]">
+    <section className="py-20 md:py-28 bg-[#EEEAE2] border-b border-[#DED8CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
         {/* Showcase 1: Business Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

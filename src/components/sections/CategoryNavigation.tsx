@@ -76,15 +76,15 @@ export default function CategoryNavigation() {
           ))}
 
           {/* Catalog Index Card */}
-          <div className="bg-gradient-to-br from-[#EEEAE2] to-[#EEEAE2] border border-[#B8734E]/40 text-[#14243A] p-6 sm:p-8 rounded-xs flex flex-col justify-between space-y-6 shadow-xl">
+          <div className="bg-[#14243A] border border-[#14243A] text-white p-6 sm:p-8 rounded-xs flex flex-col justify-between space-y-6 shadow-xl">
             <div className="space-y-3">
-              <span className="text-[10px] uppercase tracking-widest text-[#B8734E] font-semibold">
+              <span className="text-[10px] uppercase tracking-widest text-[#C98A63] font-semibold">
                 Direct Catalog Access
               </span>
-              <h3 className="text-2xl font-serif font-light leading-tight text-[#14243A]">
+              <h3 className="text-2xl font-serif font-light leading-tight text-white">
                 All 66 Printing Formats In One Catalog
               </h3>
-              <p className="text-xs text-[#626B75] font-light leading-relaxed">
+              <p className="text-xs text-[#DED8CE] font-light leading-relaxed">
                 Filter by technique, paper GSM, finishing, or minimum order quantities across all commercial categories.
               </p>
             </div>
@@ -92,7 +92,7 @@ export default function CategoryNavigation() {
             <div>
               <Link
                 href="/products"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#B8734E] hover:bg-[#9A5C3C] text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-all duration-300 hover:-translate-y-0.5 shadow-sm"
               >
                 <Layers className="w-4 h-4" />
                 <span>View Full Catalog</span>
