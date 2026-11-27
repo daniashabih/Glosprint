@@ -8,7 +8,7 @@ export default function FeaturedProducts() {
   const featured = getFeaturedProducts().slice(0, 8);
 
   return (
-    <section className="py-20 md:py-28 bg-[#141414] border-b border-[#2B2B2B]">
+    <section className="py-20 md:py-28 bg-[#EEEAE2] border-b border-[#DED8CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           overline="Flagship Products"
@@ -25,7 +25,7 @@ export default function FeaturedProducts() {
         <div className="mt-14 text-center">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#C8A45D] hover:bg-[#DFCA95] text-[#080808] text-xs font-bold uppercase tracking-widest rounded-xs transition-colors shadow-md"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] text-xs font-bold uppercase tracking-widest rounded-xs transition-colors shadow-md"
           >
             <span>Explore All 66 Catalog Products</span>
             <ArrowRight className="w-4 h-4" />

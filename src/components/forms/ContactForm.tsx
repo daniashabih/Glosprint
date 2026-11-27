@@ -75,27 +75,27 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="bg-[#191919] p-8 sm:p-10 border border-[#2B2B2B] rounded-xs shadow-2xl space-y-6">
+    <div className="bg-[#FFFFFF] p-8 sm:p-10 border border-[#DED8CE] rounded-xs shadow-2xl space-y-6">
       <div className="space-y-1">
-        <h3 className="text-2xl font-light font-serif text-white">
+        <h3 className="text-2xl font-light font-serif text-[#14243A]">
           Send Us a Message
         </h3>
-        <p className="text-sm text-[#B3B3B3] font-light">
+        <p className="text-sm text-[#626B75] font-light">
           Submit directly via prefilled WhatsApp or open in your email client.
         </p>
       </div>
 
       {/* Success Notification */}
       {submittedMethod && (
-        <div className="p-4 bg-emerald-950/50 border border-emerald-800 rounded-xs flex items-start gap-3 text-emerald-300 text-sm">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs flex items-start gap-3 text-[#14243A] text-sm">
+          <CheckCircle2 className="w-5 h-5 text-[#B8734E] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-semibold">
               {submittedMethod === "whatsapp"
                 ? "Opening WhatsApp Chat..."
                 : "Opening Email Client..."}
             </p>
-            <p className="text-xs text-emerald-400">
+            <p className="text-xs text-[#B8734E]">
               Your inquiry has been compiled with all provided parameters. If the window did not open automatically, click the submission button again.
             </p>
           </div>
@@ -104,8 +104,8 @@ export default function ContactForm() {
 
       {/* Error Summary if any */}
       {Object.keys(errors).length > 0 && (
-        <div className="p-4 bg-rose-950/50 border border-rose-800 rounded-xs flex items-start gap-2.5 text-rose-300 text-xs">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#FBEDE9] border border-[#E7C4BA] rounded-xs flex items-start gap-2.5 text-[#9E3B2D] text-xs">
+          <AlertCircle className="w-4 h-4 text-[#9E3B2D] shrink-0 mt-0.5" />
           <span>Please correct the highlighted fields below to continue.</span>
         </div>
       )}
@@ -113,7 +113,7 @@ export default function ContactForm() {
       <form className="space-y-5" noValidate>
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#B3B3B3] mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#626B75] mb-2">
             Full Name *
           </label>
           <input
@@ -125,21 +125,21 @@ export default function ContactForm() {
               setFormData({ ...formData, fullName: e.target.value });
               if (errors.fullName) setErrors({ ...errors, fullName: undefined });
             }}
-            className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors ${
+            className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors ${
               errors.fullName
-                ? "border-rose-500 focus:border-rose-400"
-                : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
             }`}
           />
           {errors.fullName && (
-            <p className="mt-1 text-xs text-rose-400">{errors.fullName}</p>
+            <p className="mt-1 text-xs text-[#9E3B2D]">{errors.fullName}</p>
           )}
         </div>
 
         {/* Email & Phone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#B3B3B3] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#626B75] mb-2">
               Email Address *
             </label>
             <input
@@ -151,19 +151,19 @@ export default function ContactForm() {
                 setFormData({ ...formData, email: e.target.value });
                 if (errors.email) setErrors({ ...errors, email: undefined });
               }}
-              className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors ${
+              className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors ${
                 errors.email
-                  ? "border-rose-500 focus:border-rose-400"
-                  : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                  ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                  : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               }`}
             />
             {errors.email && (
-              <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
+              <p className="mt-1 text-xs text-[#9E3B2D]">{errors.email}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#B3B3B3] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#626B75] mb-2">
               Phone / WhatsApp Number *
             </label>
             <input
@@ -175,41 +175,41 @@ export default function ContactForm() {
                 setFormData({ ...formData, phone: e.target.value });
                 if (errors.phone) setErrors({ ...errors, phone: undefined });
               }}
-              className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors ${
+              className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors ${
                 errors.phone
-                  ? "border-rose-500 focus:border-rose-400"
-                  : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                  ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                  : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               }`}
             />
             {errors.phone && (
-              <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>
+              <p className="mt-1 text-xs text-[#9E3B2D]">{errors.phone}</p>
             )}
           </div>
         </div>
 
         {/* Service Selection */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#B3B3B3] mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#626B75] mb-2">
             Interested Printing Service
           </label>
           <select
             value={formData.service}
             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-            className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40 transition-colors"
+            className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40 transition-colors"
           >
-            <option value="" className="bg-[#191919] text-white">Select a service (optional)</option>
+            <option value="" className="bg-[#FFFFFF] text-[#14243A]">Select a service (optional)</option>
             {services.map((s) => (
-              <option key={s.id} value={s.name} className="bg-[#191919] text-white">
+              <option key={s.id} value={s.name} className="bg-[#FFFFFF] text-[#14243A]">
                 {s.name}
               </option>
             ))}
-            <option value="Custom Printing Inquiry" className="bg-[#191919] text-white">Other / Custom Inquiry</option>
+            <option value="Custom Printing Inquiry" className="bg-[#FFFFFF] text-[#14243A]">Other / Custom Inquiry</option>
           </select>
         </div>
 
         {/* Message */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#B3B3B3] mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#626B75] mb-2">
             Your Message & Specifications *
           </label>
           <textarea
@@ -221,14 +221,14 @@ export default function ContactForm() {
               setFormData({ ...formData, message: e.target.value });
               if (errors.message) setErrors({ ...errors, message: undefined });
             }}
-            className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors resize-none ${
+            className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors resize-none ${
               errors.message
-                ? "border-rose-500 focus:border-rose-400"
-                : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
             }`}
           />
           {errors.message && (
-            <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
+            <p className="mt-1 text-xs text-[#9E3B2D]">{errors.message}</p>
           )}
         </div>
 
@@ -237,7 +237,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={handleSubmitWhatsApp}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#20ba59] transition-all cursor-pointer shadow-xs"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#14243A] text-[#14243A] text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer shadow-xs"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Send via WhatsApp</span>
@@ -246,15 +246,15 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={handleSubmitMailto}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C8A45D] text-[#080808] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#DFCA95] transition-all cursor-pointer border border-[#C8A45D] shadow-xs"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#B8734E] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-all cursor-pointer border border-[#B8734E] shadow-xs"
           >
             <Mail className="w-4 h-4" />
             <span>Send via Email</span>
           </button>
         </div>
 
-        <p className="text-[11px] text-[#858585] text-center flex items-center justify-center gap-1.5 pt-1">
-          <AlertCircle className="w-3.5 h-3.5 text-[#C8A45D]" />
+        <p className="text-[11px] text-[#626B75] text-center flex items-center justify-center gap-1.5 pt-1">
+          <AlertCircle className="w-3.5 h-3.5 text-[#B8734E]" />
           <span>Inquiries are securely handled via direct encrypted WhatsApp or your native email client.</span>
         </p>
       </form>

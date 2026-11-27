@@ -12,10 +12,10 @@ export default function Badge({
   className = "",
 }: BadgeProps) {
   const variantMap = {
-    gold: "bg-[#C8A45D]/15 text-[#DFCA95] border border-[#C8A45D]/50",
-    dark: "bg-[#202020] text-white border border-[#2B2B2B]",
-    outline: "bg-transparent text-[#B3B3B3] border border-[#2B2B2B]",
-    subtle: "bg-[#191919] text-[#B3B3B3] border border-[#2B2B2B]",
+    gold: "bg-[#B8734E]/15 text-[#C98A63] border border-[#B8734E]/50",
+    dark: "bg-[#EEEAE2] text-[#14243A] border border-[#DED8CE]",
+    outline: "bg-transparent text-[#626B75] border border-[#DED8CE]",
+    subtle: "bg-[#FFFFFF] text-[#626B75] border border-[#DED8CE]",
   };
 
   return (

@@ -35,7 +35,7 @@ export default function FloatingActions() {
         <button
           onClick={scrollToTop}
           aria-label="Scroll to top of page"
-          className="w-11 h-11 rounded-full bg-[#191919] hover:bg-[#202020] text-white border border-[#2B2B2B] shadow-lg hover:border-[#C8A45D] hover:text-[#C8A45D] flex items-center justify-center transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+          className="w-11 h-11 rounded-full bg-[#FFFFFF] hover:bg-[#EEEAE2] text-[#14243A] border border-[#DED8CE] shadow-lg hover:border-[#B8734E] hover:text-[#B8734E] flex items-center justify-center transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </button>
@@ -47,11 +47,11 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat directly on WhatsApp with GLOSPRINT Dubai"
-        className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#25D366] text-white rounded-full shadow-lg hover:shadow-xl hover:bg-[#20ba59] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+        className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#14243A] text-[#14243A] rounded-full shadow-lg hover:shadow-xl hover:bg-[#B8734E] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
       >
         <span className="relative flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFFFFF] opacity-75" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FFFFFF]" />
         </span>
         <MessageSquare className="w-5 h-5" />
         <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline-block">

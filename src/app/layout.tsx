@@ -95,12 +95,12 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/logo/glosprint-icon.png" />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#080808] text-white font-sans selection:bg-[#C8A45D]/30 selection:text-white">
+      <body className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#14243A] font-sans selection:bg-[#B8734E]/30 selection:text-[#14243A]">
         <GoogleAnalytics />
         <JsonLd data={orgSchema} />
         <JsonLd data={localBusinessSchema} />
         <Header />
-        <main className="flex-1 bg-[#080808]">{children}</main>
+        <main className="flex-1 bg-[#FAF8F3]">{children}</main>
         <Footer />
         <FloatingActions />
       </body>

@@ -15,7 +15,7 @@ export const premiumFinishes: PrintFinish[] = [
       "400–700 GSM Cotton or Silk Board with Soft-Touch or Matte Base.",
     image:
       "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=80",
-    accentColor: "#C8A45D",
+    accentColor: "#B8734E",
   },
   {
     id: "finish-silver-foil",

@@ -56,21 +56,21 @@ export default function Modal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#14243A]/70 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal Surface */}
       <div
-        className={`relative w-full ${maxWidthClasses} bg-[#191919] border border-[#2B2B2B] rounded-xs shadow-2xl p-6 sm:p-8 z-10 transition-all duration-300 animate-in zoom-in-95`}
+        className={`relative w-full ${maxWidthClasses} bg-[#FFFFFF] border border-[#DED8CE] rounded-xs shadow-2xl p-6 sm:p-8 z-10 transition-all duration-300 animate-in zoom-in-95`}
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 p-1.5 text-[#858585] hover:text-white rounded-xs hover:bg-[#202020] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 text-[#626B75] hover:text-[#B8734E] rounded-xs hover:bg-[#EEEAE2] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -79,12 +79,12 @@ export default function Modal({
         {(title || description) && (
           <div className="mb-6 space-y-1.5 pr-8">
             {title && (
-              <h3 className="text-xl sm:text-2xl font-serif font-light text-white">
+              <h3 className="text-xl sm:text-2xl font-serif font-light text-[#14243A]">
                 {title}
               </h3>
             )}
             {description && (
-              <p className="text-xs sm:text-sm text-[#B3B3B3] font-light leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#626B75] font-light leading-relaxed">
                 {description}
               </p>
             )}
@@ -92,7 +92,7 @@ export default function Modal({
         )}
 
         {/* Modal Content */}
-        <div className="text-sm text-white">
+        <div className="text-sm text-[#14243A]">
           {children}
         </div>
       </div>

@@ -34,8 +34,8 @@ export default function FaqAccordion({ faqs, allowMultiple = false }: FaqAccordi
             key={index}
             className={`border rounded-xs transition-all duration-300 overflow-hidden ${
               isOpen
-                ? "border-[#C8A45D] bg-[#202020] shadow-md ring-1 ring-[#C8A45D]/40"
-                : "border-[#2B2B2B] bg-[#191919] hover:bg-[#202020] hover:border-[#C8A45D]"
+                ? "border-[#B8734E] bg-[#EEEAE2] shadow-md ring-1 ring-[#B8734E]/40"
+                : "border-[#DED8CE] bg-[#FFFFFF] hover:bg-[#EEEAE2] hover:border-[#B8734E]"
             }`}
           >
             <button
@@ -49,10 +49,10 @@ export default function FaqAccordion({ faqs, allowMultiple = false }: FaqAccordi
               <span className="flex items-start gap-3">
                 <HelpCircle
                   className={`w-5 h-5 shrink-0 mt-0.5 transition-colors ${
-                    isOpen ? "text-[#C8A45D]" : "text-[#858585]"
+                    isOpen ? "text-[#B8734E]" : "text-[#626B75]"
                   }`}
                 />
-                <span className="text-base font-semibold text-white font-serif leading-snug">
+                <span className="text-base font-semibold text-[#14243A] font-serif leading-snug">
                   {faq.question}
                 </span>
               </span>
@@ -60,8 +60,8 @@ export default function FaqAccordion({ faqs, allowMultiple = false }: FaqAccordi
               <span
                 className={`w-7 h-7 rounded-xs flex items-center justify-center shrink-0 border transition-all duration-300 ${
                   isOpen
-                    ? "bg-[#C8A45D] text-[#080808] border-[#C8A45D] rotate-180 shadow-xs"
-                    : "bg-[#141414] text-[#B3B3B3] border-[#2B2B2B]"
+                    ? "bg-[#B8734E] text-[#FAF8F3] border-[#B8734E] rotate-180 shadow-xs"
+                    : "bg-[#EEEAE2] text-[#626B75] border-[#DED8CE]"
                 }`}
               >
                 <ChevronDown className="w-4 h-4" />
@@ -73,7 +73,7 @@ export default function FaqAccordion({ faqs, allowMultiple = false }: FaqAccordi
                 id={contentId}
                 role="region"
                 aria-labelledby={headerId}
-                className="px-6 pb-6 pt-3 text-sm text-[#B3B3B3] font-light leading-relaxed border-t border-[#2B2B2B] ml-8"
+                className="px-6 pb-6 pt-3 text-sm text-[#626B75] font-light leading-relaxed border-t border-[#DED8CE] ml-8"
               >
                 <p className="whitespace-pre-line">{faq.answer}</p>
               </div>

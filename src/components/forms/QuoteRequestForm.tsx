@@ -82,30 +82,30 @@ export default function QuoteRequestForm() {
   };
 
   return (
-    <div className="bg-[#191919] p-8 sm:p-12 border border-[#2B2B2B] rounded-xs shadow-2xl space-y-8">
+    <div className="bg-[#FFFFFF] p-8 sm:p-12 border border-[#DED8CE] rounded-xs shadow-2xl space-y-8">
       {/* Title & Introductory Text */}
-      <div className="border-b border-[#2B2B2B] pb-6 space-y-2">
-        <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#C8A45D]">
+      <div className="border-b border-[#DED8CE] pb-6 space-y-2">
+        <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#B8734E]">
           Bespoke Estimation
         </span>
-        <h2 className="text-2xl sm:text-3xl font-light font-serif text-white">
+        <h2 className="text-2xl sm:text-3xl font-light font-serif text-[#14243A]">
           Request a Custom Printing Quotation
         </h2>
-        <p className="text-sm text-[#B3B3B3] font-light leading-relaxed">
+        <p className="text-sm text-[#626B75] font-light leading-relaxed">
           Specify your print requirements below. We provide fast, accurate pricing within 1 to 2 business hours during Dubai working hours.
         </p>
       </div>
 
       {lastAction && (
-        <div className="p-4 bg-emerald-950/50 border border-emerald-800 rounded-xs flex items-start gap-3 text-emerald-300 text-sm">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs flex items-start gap-3 text-[#14243A] text-sm">
+          <CheckCircle2 className="w-5 h-5 text-[#B8734E] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-semibold">
               {lastAction === "whatsapp"
                 ? "Launching your pre-filled WhatsApp inquiry..."
                 : "Launching your pre-formatted email draft..."}
             </p>
-            <p className="text-xs text-emerald-400">
+            <p className="text-xs text-[#B8734E]">
               Your detailed printing parameters have been compiled. Simply press send in the opened window.
             </p>
           </div>
@@ -113,8 +113,8 @@ export default function QuoteRequestForm() {
       )}
 
       {Object.keys(errors).length > 0 && (
-        <div className="p-4 bg-rose-950/50 border border-rose-800 rounded-xs flex items-start gap-2.5 text-rose-300 text-xs">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#FBEDE9] border border-[#E7C4BA] rounded-xs flex items-start gap-2.5 text-[#9E3B2D] text-xs">
+          <AlertCircle className="w-4 h-4 text-[#9E3B2D] shrink-0 mt-0.5" />
           <span>Please fill in the required contact information below.</span>
         </div>
       )}
@@ -122,13 +122,13 @@ export default function QuoteRequestForm() {
       <form className="space-y-6" noValidate>
         {/* Customer Contact Details */}
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white border-l-2 border-[#C8A45D] pl-3">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-[#14243A] border-l-2 border-[#B8734E] pl-3">
             1. Contact Information
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Full Name *
               </label>
               <input
@@ -140,17 +140,17 @@ export default function QuoteRequestForm() {
                   setFormData({ ...formData, fullName: e.target.value });
                   if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                 }}
-                className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors ${
+                className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors ${
                   errors.fullName
-                    ? "border-rose-500 focus:border-rose-400"
-                    : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                    ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                    : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
                 }`}
               />
-              {errors.fullName && <p className="mt-1 text-xs text-rose-400">{errors.fullName}</p>}
+              {errors.fullName && <p className="mt-1 text-xs text-[#9E3B2D]">{errors.fullName}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Email Address *
               </label>
               <input
@@ -162,17 +162,17 @@ export default function QuoteRequestForm() {
                   setFormData({ ...formData, email: e.target.value });
                   if (errors.email) setErrors({ ...errors, email: undefined });
                 }}
-                className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors ${
+                className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors ${
                   errors.email
-                    ? "border-rose-500 focus:border-rose-400"
-                    : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                    ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                    : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
                 }`}
               />
-              {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email}</p>}
+              {errors.email && <p className="mt-1 text-xs text-[#9E3B2D]">{errors.email}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Phone / WhatsApp *
               </label>
               <input
@@ -184,66 +184,66 @@ export default function QuoteRequestForm() {
                   setFormData({ ...formData, phone: e.target.value });
                   if (errors.phone) setErrors({ ...errors, phone: undefined });
                 }}
-                className={`w-full px-4 py-3 bg-[#101010] border rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden transition-colors ${
+                className={`w-full px-4 py-3 bg-[#EEEAE2] border rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden transition-colors ${
                   errors.phone
-                    ? "border-rose-500 focus:border-rose-400"
-                    : "border-[#2B2B2B] focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                    ? "border-[#C2705A] focus:border-[#9E3B2D]"
+                    : "border-[#DED8CE] focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
                 }`}
               />
-              {errors.phone && <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>}
+              {errors.phone && <p className="mt-1 text-xs text-[#9E3B2D]">{errors.phone}</p>}
             </div>
           </div>
         </div>
 
         {/* Project Specifics */}
-        <div className="space-y-4 pt-4 border-t border-[#2B2B2B]">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white border-l-2 border-[#C8A45D] pl-3">
+        <div className="space-y-4 pt-4 border-t border-[#DED8CE]">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-[#14243A] border-l-2 border-[#B8734E] pl-3">
             2. Print Specifications
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Service Required *
               </label>
               <select
                 value={formData.service}
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               >
                 {services.map((s) => (
-                  <option key={s.id} value={s.name} className="bg-[#191919] text-white">
+                  <option key={s.id} value={s.name} className="bg-[#FFFFFF] text-[#14243A]">
                     {s.name}
                   </option>
                 ))}
-                <option value="Bespoke Luxury Packaging" className="bg-[#191919] text-white">Bespoke Luxury Packaging</option>
-                <option value="Custom Signage & Fabrication" className="bg-[#191919] text-white">Custom Signage & Fabrication</option>
-                <option value="Other / Multi-Item Suite" className="bg-[#191919] text-white">Other / Multi-Item Suite</option>
+                <option value="Bespoke Luxury Packaging" className="bg-[#FFFFFF] text-[#14243A]">Bespoke Luxury Packaging</option>
+                <option value="Custom Signage & Fabrication" className="bg-[#FFFFFF] text-[#14243A]">Custom Signage & Fabrication</option>
+                <option value="Other / Multi-Item Suite" className="bg-[#FFFFFF] text-[#14243A]">Other / Multi-Item Suite</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Estimated Quantity *
               </label>
               <select
                 value={formData.quantity}
                 onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               >
-                <option value="50" className="bg-[#191919] text-white">50 Units</option>
-                <option value="100" className="bg-[#191919] text-white">100 Units</option>
-                <option value="250" className="bg-[#191919] text-white">250 Units</option>
-                <option value="500" className="bg-[#191919] text-white">500 Units</option>
-                <option value="1,000" className="bg-[#191919] text-white">1,000 Units</option>
-                <option value="2,500" className="bg-[#191919] text-white">2,500 Units</option>
-                <option value="5,000" className="bg-[#191919] text-white">5,000 Units</option>
-                <option value="10,000+" className="bg-[#191919] text-white">10,000+ Units (Enterprise Bulk)</option>
+                <option value="50" className="bg-[#FFFFFF] text-[#14243A]">50 Units</option>
+                <option value="100" className="bg-[#FFFFFF] text-[#14243A]">100 Units</option>
+                <option value="250" className="bg-[#FFFFFF] text-[#14243A]">250 Units</option>
+                <option value="500" className="bg-[#FFFFFF] text-[#14243A]">500 Units</option>
+                <option value="1,000" className="bg-[#FFFFFF] text-[#14243A]">1,000 Units</option>
+                <option value="2,500" className="bg-[#FFFFFF] text-[#14243A]">2,500 Units</option>
+                <option value="5,000" className="bg-[#FFFFFF] text-[#14243A]">5,000 Units</option>
+                <option value="10,000+" className="bg-[#FFFFFF] text-[#14243A]">10,000+ Units (Enterprise Bulk)</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Dimensions / Size
               </label>
               <input
@@ -251,72 +251,72 @@ export default function QuoteRequestForm() {
                 placeholder="e.g. Standard UAE, A4, or 25x20x10cm"
                 value={formData.size}
                 onChange={(e) => setFormData({ ...formData, size: e.target.value })}
-                className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Paper / Material Preference
               </label>
               <select
                 value={formData.paperPreference}
                 onChange={(e) => setFormData({ ...formData, paperPreference: e.target.value })}
-                className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               >
-                <option value="450gsm Velvet Soft-Touch Board" className="bg-[#191919] text-white">450gsm Velvet Soft-Touch Board</option>
-                <option value="600gsm Cotton Triplex Board" className="bg-[#191919] text-white">600gsm Cotton Triplex Board</option>
-                <option value="350gsm Silk Coated Artboard" className="bg-[#191919] text-white">350gsm Silk Coated Artboard</option>
-                <option value="170gsm Silk / Gloss Text" className="bg-[#191919] text-white">170gsm Silk / Gloss Text</option>
-                <option value="Handmade Italian Textured Paper" className="bg-[#191919] text-white">Handmade Italian Textured Paper</option>
-                <option value="1800gsm Rigid Core Greyboard" className="bg-[#191919] text-white">1800gsm Rigid Core Greyboard</option>
-                <option value="Waterproof Polypropylene (BOPP)" className="bg-[#191919] text-white">Waterproof Polypropylene (BOPP)</option>
-                <option value="Cast Acrylic / Stainless Steel" className="bg-[#191919] text-white">Cast Acrylic / Stainless Steel</option>
-                <option value="Recommend Best Material" className="bg-[#191919] text-white">Recommend Best Material for My Budget</option>
+                <option value="450gsm Velvet Soft-Touch Board" className="bg-[#FFFFFF] text-[#14243A]">450gsm Velvet Soft-Touch Board</option>
+                <option value="600gsm Cotton Triplex Board" className="bg-[#FFFFFF] text-[#14243A]">600gsm Cotton Triplex Board</option>
+                <option value="350gsm Silk Coated Artboard" className="bg-[#FFFFFF] text-[#14243A]">350gsm Silk Coated Artboard</option>
+                <option value="170gsm Silk / Gloss Text" className="bg-[#FFFFFF] text-[#14243A]">170gsm Silk / Gloss Text</option>
+                <option value="Handmade Italian Textured Paper" className="bg-[#FFFFFF] text-[#14243A]">Handmade Italian Textured Paper</option>
+                <option value="1800gsm Rigid Core Greyboard" className="bg-[#FFFFFF] text-[#14243A]">1800gsm Rigid Core Greyboard</option>
+                <option value="Waterproof Polypropylene (BOPP)" className="bg-[#FFFFFF] text-[#14243A]">Waterproof Polypropylene (BOPP)</option>
+                <option value="Cast Acrylic / Stainless Steel" className="bg-[#FFFFFF] text-[#14243A]">Cast Acrylic / Stainless Steel</option>
+                <option value="Recommend Best Material" className="bg-[#FFFFFF] text-[#14243A]">Recommend Best Material for My Budget</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Luxury Finishes Desired
               </label>
               <select
                 value={formData.finishingPreference}
                 onChange={(e) => setFormData({ ...formData, finishingPreference: e.target.value })}
-                className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               >
-                <option value="Champagne Gold Hot Foil" className="bg-[#191919] text-white">Champagne Gold Hot Foil</option>
-                <option value="Silver Mirror Foil" className="bg-[#191919] text-white">Silver Mirror Foil</option>
-                <option value="3D Raised Spot UV" className="bg-[#191919] text-white">3D Raised Spot UV</option>
-                <option value="Blind Debossing / Embossing" className="bg-[#191919] text-white">Blind Debossing / Embossing</option>
-                <option value="Beveled Gold Edge Gilding" className="bg-[#191919] text-white">Beveled Gold Edge Gilding</option>
-                <option value="Soft-Touch Velvet Matte Lamination" className="bg-[#191919] text-white">Soft-Touch Velvet Matte Lamination</option>
-                <option value="Multiple Finishes (Foil + Spot UV)" className="bg-[#191919] text-white">Multiple Finishes (Foil + Spot UV)</option>
-                <option value="Standard Clean Matte / Gloss" className="bg-[#191919] text-white">Standard Clean Matte / Gloss</option>
+                <option value="Champagne Gold Hot Foil" className="bg-[#FFFFFF] text-[#14243A]">Champagne Gold Hot Foil</option>
+                <option value="Silver Mirror Foil" className="bg-[#FFFFFF] text-[#14243A]">Silver Mirror Foil</option>
+                <option value="3D Raised Spot UV" className="bg-[#FFFFFF] text-[#14243A]">3D Raised Spot UV</option>
+                <option value="Blind Debossing / Embossing" className="bg-[#FFFFFF] text-[#14243A]">Blind Debossing / Embossing</option>
+                <option value="Beveled Gold Edge Gilding" className="bg-[#FFFFFF] text-[#14243A]">Beveled Gold Edge Gilding</option>
+                <option value="Soft-Touch Velvet Matte Lamination" className="bg-[#FFFFFF] text-[#14243A]">Soft-Touch Velvet Matte Lamination</option>
+                <option value="Multiple Finishes (Foil + Spot UV)" className="bg-[#FFFFFF] text-[#14243A]">Multiple Finishes (Foil + Spot UV)</option>
+                <option value="Standard Clean Matte / Gloss" className="bg-[#FFFFFF] text-[#14243A]">Standard Clean Matte / Gloss</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
                 Target Timeline
               </label>
               <select
                 value={formData.urgency}
                 onChange={(e) => setFormData({ ...formData, urgency: e.target.value })}
-                className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40"
+                className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40"
               >
-                <option value="Standard (2-4 Days)" className="bg-[#191919] text-white">Standard (2 – 4 Days)</option>
-                <option value="Express (24-48 Hours)" className="bg-[#191919] text-white">Express (24 – 48 Hours)</option>
-                <option value="Urgent Same-Day Emergency" className="bg-[#191919] text-white">Urgent Same-Day Emergency</option>
-                <option value="Flexible / Forward Planning" className="bg-[#191919] text-white">Flexible / Forward Planning</option>
+                <option value="Standard (2-4 Days)" className="bg-[#FFFFFF] text-[#14243A]">Standard (2 – 4 Days)</option>
+                <option value="Express (24-48 Hours)" className="bg-[#FFFFFF] text-[#14243A]">Express (24 – 48 Hours)</option>
+                <option value="Urgent Same-Day Emergency" className="bg-[#FFFFFF] text-[#14243A]">Urgent Same-Day Emergency</option>
+                <option value="Flexible / Forward Planning" className="bg-[#FFFFFF] text-[#14243A]">Flexible / Forward Planning</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#B3B3B3] uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-[#626B75] uppercase tracking-wider mb-2">
               Additional Instructions / Special Requests
             </label>
             <textarea
@@ -324,18 +324,18 @@ export default function QuoteRequestForm() {
               placeholder="Provide any additional specifications: e.g. Pantone codes, foil placement, packaging insert requirements, or multi-item suites..."
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="w-full px-4 py-3 bg-[#101010] border border-[#2B2B2B] rounded-xs text-sm text-white placeholder:text-[#858585] focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/40 resize-none"
+              className="w-full px-4 py-3 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-sm text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/40 resize-none"
             />
           </div>
         </div>
 
         {/* Transmission Buttons */}
-        <div className="pt-4 border-t border-[#2B2B2B] space-y-4">
+        <div className="pt-4 border-t border-[#DED8CE] space-y-4">
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               type="button"
               onClick={handleSubmitWhatsApp}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-xs hover:bg-[#20ba59] transition-all cursor-pointer shadow-xs"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#14243A] text-[#14243A] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-xs hover:bg-[#B8734E] transition-all cursor-pointer shadow-xs"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Submit via WhatsApp (Fastest)</span>
@@ -344,24 +344,24 @@ export default function QuoteRequestForm() {
             <button
               type="button"
               onClick={handleSubmitMailto}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#C8A45D] text-[#080808] text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xs hover:bg-[#DFCA95] transition-all cursor-pointer border border-[#C8A45D] shadow-xs"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#B8734E] text-[#FAF8F3] text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-all cursor-pointer border border-[#B8734E] shadow-xs"
             >
               <Mail className="w-4 h-4" />
               <span>Submit via Email</span>
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#858585] pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#626B75] pt-2">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#C8A45D]" />
+              <ShieldCheck className="w-4 h-4 text-[#B8734E]" />
               <span>No Spam Guarantee</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-[#C8A45D]" />
+              <Zap className="w-4 h-4 text-[#B8734E]" />
               <span>Fast Dubai Response</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#C8A45D]" />
+              <Sparkles className="w-4 h-4 text-[#B8734E]" />
               <span>Free Pre-Press Artwork Check</span>
             </div>
           </div>

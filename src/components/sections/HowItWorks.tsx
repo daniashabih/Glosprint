@@ -85,7 +85,7 @@ const iconMap = {
 
 export default function HowItWorks() {
   return (
-    <section className="py-20 md:py-28 bg-[#101010] border-b border-[#2B2B2B]" id="how-it-works">
+    <section className="py-20 md:py-28 bg-[#EEEAE2] border-b border-[#DED8CE]" id="how-it-works">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           overline="Customer Journey"
@@ -99,28 +99,28 @@ export default function HowItWorks() {
             return (
               <div
                 key={step.step}
-                className="bg-[#191919] border border-[#2B2B2B] rounded-xs p-6 sm:p-8 flex flex-col justify-between space-y-5 transition-all duration-300 hover:bg-[#202020] hover:shadow-xl hover:border-[#C8A45D] relative group"
+                className="bg-[#FFFFFF] border border-[#DED8CE] rounded-xs p-6 sm:p-8 flex flex-col justify-between space-y-5 transition-all duration-300 hover:bg-[#EEEAE2] hover:shadow-xl hover:border-[#B8734E] relative group"
               >
                 {/* Step Number Watermark */}
-                <span className="text-4xl font-serif font-light text-[#2B2B2B] group-hover:text-[#C8A45D]/50 transition-colors">
+                <span className="text-4xl font-serif font-light text-[#DED8CE] group-hover:text-[#B8734E]/50 transition-colors">
                   {step.step}
                 </span>
 
                 <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-xs bg-[#141414] border border-[#2B2B2B] flex items-center justify-center text-[#C8A45D]">
+                  <div className="w-12 h-12 rounded-xs bg-[#EEEAE2] border border-[#DED8CE] flex items-center justify-center text-[#B8734E]">
                     <IconComponent className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-lg font-serif font-medium text-white group-hover:text-[#C8A45D] transition-colors">
+                  <h3 className="text-lg font-serif font-medium text-[#14243A] group-hover:text-[#B8734E] transition-colors">
                     {step.title}
                   </h3>
 
-                  <p className="text-xs text-[#B3B3B3] leading-relaxed font-light">
+                  <p className="text-xs text-[#626B75] leading-relaxed font-light">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#2B2B2B] text-[11px] text-[#858585] font-light leading-relaxed">
+                <div className="pt-4 border-t border-[#DED8CE] text-[11px] text-[#626B75] font-light leading-relaxed">
                   {step.detail}
                 </div>
               </div>
@@ -129,12 +129,12 @@ export default function HowItWorks() {
         </div>
 
         {/* CTA Strip */}
-        <div className="mt-14 p-6 sm:p-8 bg-[#191919] border border-[#2B2B2B] rounded-xs flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+        <div className="mt-14 p-6 sm:p-8 bg-[#FFFFFF] border border-[#DED8CE] rounded-xs flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
           <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-base font-serif font-medium text-white">
+            <h4 className="text-base font-serif font-medium text-[#14243A]">
               Ready to start your custom printing project?
             </h4>
-            <p className="text-xs text-[#B3B3B3] font-light">
+            <p className="text-xs text-[#626B75] font-light">
               Submit your specifications and our estimating team will respond promptly.
             </p>
           </div>
@@ -142,7 +142,7 @@ export default function HowItWorks() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/request-a-quote"
-              className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#C8A45D] hover:bg-[#DFCA95] text-[#080808] text-xs font-bold uppercase tracking-wider transition-colors rounded-xs shadow-xs"
+              className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#B8734E] hover:bg-[#C98A63] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider transition-colors rounded-xs shadow-xs"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />

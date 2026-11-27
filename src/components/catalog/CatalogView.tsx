@@ -82,22 +82,22 @@ export default function CatalogView() {
   return (
     <div className="space-y-10">
       {/* Search & Filter Toolbar */}
-      <div className="bg-[#141414] border border-[#2B2B2B] rounded-xs p-5 sm:p-6 space-y-5">
+      <div className="bg-[#EEEAE2] border border-[#DED8CE] rounded-xs p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
           {/* Search Box */}
           <div className="relative w-full md:w-96">
-            <Search className="w-4 h-4 text-[#858585] absolute left-3.5 top-3.5 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#626B75] absolute left-3.5 top-3.5 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search products, materials, finishes (e.g. Gold Foil, Rigid Box)..."
-              className="w-full pl-10 pr-10 py-2.5 bg-[#101010] border border-[#2B2B2B] rounded-xs text-xs text-white placeholder:text-[#858585] focus:outline-hidden focus:border-[#C8A45D] focus:ring-1 focus:ring-[#C8A45D]/30 transition-colors"
+              className="w-full pl-10 pr-10 py-2.5 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs text-xs text-[#14243A] placeholder:text-[#626B75] focus:outline-hidden focus:border-[#B8734E] focus:ring-1 focus:ring-[#B8734E]/30 transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => handleSearchChange("")}
-                className="absolute right-3 top-3 text-[#858585] hover:text-white cursor-pointer"
+                className="absolute right-3 top-3 text-[#626B75] hover:text-[#B8734E] cursor-pointer"
                 aria-label="Clear Search"
               >
                 <X className="w-4 h-4" />
@@ -106,15 +106,15 @@ export default function CatalogView() {
           </div>
 
           {/* Product Count Indicator */}
-          <div className="text-xs text-[#858585] font-light flex items-center gap-2 self-start md:self-auto">
+          <div className="text-xs text-[#626B75] font-light flex items-center gap-2 self-start md:self-auto">
             <span>
-              Showing <strong className="text-white font-medium">{filteredProducts.length}</strong> of{" "}
+              Showing <strong className="text-[#14243A] font-medium">{filteredProducts.length}</strong> of{" "}
               {products.length} printing formats
             </span>
             {(selectedCategory !== "all" || searchQuery) && (
               <button
                 onClick={handleClearFilters}
-                className="text-[#C8A45D] hover:text-[#DFCA95] hover:underline font-medium text-xs ml-2 cursor-pointer"
+                className="text-[#B8734E] hover:text-[#C98A63] hover:underline font-medium text-xs ml-2 cursor-pointer"
               >
                 Reset filters
               </button>
@@ -128,8 +128,8 @@ export default function CatalogView() {
             onClick={() => handleCategorySelect("all")}
             className={`px-3.5 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider shrink-0 transition-all cursor-pointer ${
               selectedCategory === "all"
-                ? "bg-[#C8A45D] text-[#080808] font-bold border border-[#C8A45D] shadow-sm"
-                : "bg-[#191919] border border-[#2B2B2B] text-[#B3B3B3] hover:bg-[#202020] hover:border-[#C8A45D]/60 hover:text-white"
+                ? "bg-[#B8734E] text-[#FAF8F3] font-bold border border-[#B8734E] shadow-sm"
+                : "bg-[#FFFFFF] border border-[#DED8CE] text-[#626B75] hover:bg-[#EEEAE2] hover:border-[#B8734E]/60 hover:text-[#B8734E]"
             }`}
           >
             All Products ({products.length})
@@ -143,8 +143,8 @@ export default function CatalogView() {
                 onClick={() => handleCategorySelect(cat.id)}
                 className={`px-3.5 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider shrink-0 transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#C8A45D] text-[#080808] font-bold border border-[#C8A45D] shadow-sm"
-                    : "bg-[#191919] border border-[#2B2B2B] text-[#B3B3B3] hover:bg-[#202020] hover:border-[#C8A45D]/60 hover:text-white"
+                    ? "bg-[#B8734E] text-[#FAF8F3] font-bold border border-[#B8734E] shadow-sm"
+                    : "bg-[#FFFFFF] border border-[#DED8CE] text-[#626B75] hover:bg-[#EEEAE2] hover:border-[#B8734E]/60 hover:text-[#B8734E]"
                 }`}
               >
                 {cat.name} ({count})
@@ -156,11 +156,11 @@ export default function CatalogView() {
 
       {/* Active Category Description Banner (if single category selected) */}
       {activeCategoryObj && (
-        <div className="bg-[#191919] border-l-2 border-[#C8A45D] p-5 border border-[#2B2B2B] rounded-xs space-y-1">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
+        <div className="bg-[#FFFFFF] border-l-2 border-[#B8734E] p-5 border border-[#DED8CE] rounded-xs space-y-1">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-[#14243A]">
             {activeCategoryObj.name}
           </h2>
-          <p className="text-xs text-[#B3B3B3] font-light leading-relaxed">
+          <p className="text-xs text-[#626B75] font-light leading-relaxed">
             {activeCategoryObj.description}
           </p>
         </div>
@@ -175,15 +175,15 @@ export default function CatalogView() {
         </div>
       ) : (
         /* Empty State */
-        <div className="text-center py-16 bg-[#141414] border border-[#2B2B2B] rounded-xs p-8 space-y-4">
-          <Layers className="w-10 h-10 text-[#858585] mx-auto" />
-          <h3 className="text-lg font-serif text-white">No Products Match Your Criteria</h3>
-          <p className="text-xs text-[#B3B3B3] font-light max-w-md mx-auto">
+        <div className="text-center py-16 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs p-8 space-y-4">
+          <Layers className="w-10 h-10 text-[#626B75] mx-auto" />
+          <h3 className="text-lg font-serif text-[#14243A]">No Products Match Your Criteria</h3>
+          <p className="text-xs text-[#626B75] font-light max-w-md mx-auto">
             We couldn&apos;t find any products matching &quot;{searchQuery}&quot; in the selected category. Please try a different search keyword or clear your filter.
           </p>
           <button
             onClick={handleClearFilters}
-            className="px-5 py-2.5 bg-[#C8A45D] text-[#080808] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#DFCA95] transition-colors cursor-pointer"
+            className="px-5 py-2.5 bg-[#B8734E] text-[#FAF8F3] text-xs font-bold uppercase tracking-wider rounded-xs hover:bg-[#C98A63] transition-colors cursor-pointer"
           >
             Show All 66 Products
           </button>
@@ -192,25 +192,25 @@ export default function CatalogView() {
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between border-t border-[#2B2B2B] pt-6">
+        <div className="flex items-center justify-between border-t border-[#DED8CE] pt-6">
           <button
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#191919] border border-[#2B2B2B] rounded-xs text-white hover:bg-[#202020] hover:border-[#C8A45D] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#FFFFFF] border border-[#DED8CE] rounded-xs text-[#14243A] hover:bg-[#EEEAE2] hover:border-[#B8734E] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Previous</span>
           </button>
 
-          <span className="text-xs text-[#858585] font-light">
-            Page <strong className="text-white font-medium">{currentPage}</strong> of{" "}
-            <strong className="text-white font-medium">{totalPages}</strong>
+          <span className="text-xs text-[#626B75] font-light">
+            Page <strong className="text-[#14243A] font-medium">{currentPage}</strong> of{" "}
+            <strong className="text-[#14243A] font-medium">{totalPages}</strong>
           </span>
 
           <button
             onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#191919] border border-[#2B2B2B] rounded-xs text-white hover:bg-[#202020] hover:border-[#C8A45D] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#FFFFFF] border border-[#DED8CE] rounded-xs text-[#14243A] hover:bg-[#EEEAE2] hover:border-[#B8734E] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             <span>Next</span>
             <ChevronRight className="w-4 h-4" />
@@ -219,10 +219,10 @@ export default function CatalogView() {
       )}
 
       {/* Catalog Disclaimer */}
-      <div className="p-5 bg-[#141414] border border-[#2B2B2B] rounded-xs flex items-start gap-3 text-xs text-[#B3B3B3] leading-relaxed font-light">
-        <AlertCircle className="w-4 h-4 text-[#C8A45D] shrink-0 mt-0.5" />
+      <div className="p-5 bg-[#EEEAE2] border border-[#DED8CE] rounded-xs flex items-start gap-3 text-xs text-[#626B75] leading-relaxed font-light">
+        <AlertCircle className="w-4 h-4 text-[#B8734E] shrink-0 mt-0.5" />
         <p>
-          <strong className="text-white font-medium">Catalog Notice:</strong>{" "}
+          <strong className="text-[#14243A] font-medium">Catalog Notice:</strong>{" "}
           Product specifications and availability shown are representative of common industry configurations. Final materials, exact stock availability, custom dies, and production lead times are confirmed during technical consultation and proof sign-off.
         </p>
       </div>

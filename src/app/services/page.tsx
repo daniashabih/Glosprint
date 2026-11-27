@@ -23,18 +23,18 @@ export default function ServicesPage() {
   return (
     <>
       {/* Page Header */}
-      <div className="bg-[#101010] border-b border-[#2B2B2B] py-14 md:py-20">
+      <div className="bg-[#EEEAE2] border-b border-[#DED8CE] py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "Services", url: "/services" }]} />
 
           <div className="mt-6 max-w-3xl">
-            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C8A45D]">
+            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#B8734E]">
               Bespoke Print Solutions
             </span>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
+            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-[#14243A] font-serif leading-tight">
               Our Printing Services
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#B3B3B3] font-light leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#626B75] font-light leading-relaxed">
               Explore our complete suite of 15 commercial, digital, packaging, and architectural print specialties engineered to elevate corporate and luxury brands in Dubai.
             </p>
           </div>
@@ -42,7 +42,7 @@ export default function ServicesPage() {
       </div>
 
       {/* Services Grid Section with Filter */}
-      <section className="py-20 md:py-28 bg-[#080808] border-b border-[#2B2B2B]">
+      <section className="py-20 md:py-28 bg-[#FAF8F3] border-b border-[#DED8CE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ServicesListing />
         </div>

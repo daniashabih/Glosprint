@@ -30,15 +30,15 @@ export default function Button({
 
   const variantClasses = {
     primary:
-      "bg-[#C8A45D] text-[#080808] hover:bg-[#DFCA95] border border-[#C8A45D] hover:border-[#DFCA95] font-bold shadow-md hover:shadow-lg transition-colors",
+      "bg-[#B8734E] text-[#FAF8F3] hover:bg-[#C98A63] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
     secondary:
-      "bg-[#191919] text-white hover:bg-[#202020] border border-[#2B2B2B] hover:border-[#C8A45D] hover:text-[#C8A45D] shadow-xs transition-colors",
+      "bg-[#FFFFFF] text-[#14243A] hover:bg-[#EEEAE2] border border-[#DED8CE] hover:border-[#B8734E] hover:text-[#B8734E] shadow-xs transition-colors",
     gold:
-      "bg-[#C8A45D] text-[#080808] hover:bg-[#DFCA95] border border-[#C8A45D] hover:border-[#DFCA95] font-bold shadow-md hover:shadow-lg transition-colors",
+      "bg-[#B8734E] text-[#FAF8F3] hover:bg-[#C98A63] border border-[#B8734E] hover:border-[#C98A63] font-bold shadow-md hover:shadow-lg transition-colors",
     outline:
-      "bg-transparent text-white hover:text-[#C8A45D] border border-[#C8A45D] hover:border-[#DFCA95] hover:bg-[#191919] transition-colors",
+      "bg-transparent text-[#14243A] hover:text-[#B8734E] border border-[#B8734E] hover:border-[#C98A63] hover:bg-[#FFFFFF] transition-colors",
     ghost:
-      "bg-transparent text-[#B3B3B3] hover:text-[#C8A45D] hover:bg-[#191919] border border-transparent transition-colors",
+      "bg-transparent text-[#626B75] hover:text-[#B8734E] hover:bg-[#FFFFFF] border border-transparent transition-colors",
   };
 
   const baseClasses =

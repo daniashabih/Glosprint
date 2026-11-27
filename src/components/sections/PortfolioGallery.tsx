@@ -26,8 +26,8 @@ export default function PortfolioGallery() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-xs transition-all duration-200 cursor-pointer ${
                 isActive
-                  ? "bg-[#C8A45D] text-[#080808] font-bold border border-[#C8A45D] shadow-xs"
-                  : "bg-[#191919] text-[#B3B3B3] border border-[#2B2B2B] hover:bg-[#202020] hover:border-[#C8A45D] hover:text-white"
+                  ? "bg-[#B8734E] text-[#FAF8F3] font-bold border border-[#B8734E] shadow-xs"
+                  : "bg-[#FFFFFF] text-[#626B75] border border-[#DED8CE] hover:bg-[#EEEAE2] hover:border-[#B8734E] hover:text-[#B8734E]"
               }`}
             >
               {cat}
@@ -44,10 +44,10 @@ export default function PortfolioGallery() {
       </div>
 
       {/* Demonstration Notice */}
-      <div className="p-5 bg-[#191919] border border-[#2B2B2B] rounded-xs flex items-start gap-3 text-xs text-[#B3B3B3] leading-relaxed font-light">
-        <AlertCircle className="w-4 h-4 text-[#C8A45D] shrink-0 mt-0.5" />
+      <div className="p-5 bg-[#FFFFFF] border border-[#DED8CE] rounded-xs flex items-start gap-3 text-xs text-[#626B75] leading-relaxed font-light">
+        <AlertCircle className="w-4 h-4 text-[#B8734E] shrink-0 mt-0.5" />
         <p>
-          <strong className="text-white font-medium">Demonstration Project Disclosure:</strong>{" "}
+          <strong className="text-[#14243A] font-medium">Demonstration Project Disclosure:</strong>{" "}
           Projects featured in this portfolio showcase representative concept designs and technical capabilities across paper stocks, foils, and binding methods. In adherence to enterprise client confidentiality and non-disclosure agreements, proprietary brand artwork is replaced with studio concept demonstrations.
         </p>
       </div>

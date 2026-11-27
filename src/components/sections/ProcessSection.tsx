@@ -3,7 +3,7 @@ import { printingProcess } from "@/data/home";
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="py-20 md:py-28 bg-[#080808] border-b border-[#2B2B2B]">
+    <section id="process" className="py-20 md:py-28 bg-[#FAF8F3] border-b border-[#DED8CE]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           overline="Artisan Methodology"
@@ -16,25 +16,25 @@ export default function ProcessSection() {
             {printingProcess.map((step) => (
               <div
                 key={step.step}
-                className="relative flex flex-col p-6 bg-[#191919] border border-[#2B2B2B] rounded-xs transition-all duration-300 hover:bg-[#202020] hover:border-[#C8A45D] hover:shadow-xl group"
+                className="relative flex flex-col p-6 bg-[#FFFFFF] border border-[#DED8CE] rounded-xs transition-all duration-300 hover:bg-[#EEEAE2] hover:border-[#B8734E] hover:shadow-xl group"
               >
                 {/* Step Number Display */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl font-light font-serif text-[#C8A45D] group-hover:text-[#DFCA95] transition-colors">
+                  <span className="text-3xl font-light font-serif text-[#B8734E] group-hover:text-[#C98A63] transition-colors">
                     {step.step}
                   </span>
-                  <div className="w-8 h-px bg-[#C8A45D]/40" />
+                  <div className="w-8 h-px bg-[#B8734E]/40" />
                 </div>
 
-                <h3 className="text-base font-semibold text-white mb-2 font-serif leading-snug">
+                <h3 className="text-base font-semibold text-[#14243A] mb-2 font-serif leading-snug">
                   {step.title}
                 </h3>
 
-                <p className="text-xs text-[#B3B3B3] leading-relaxed font-light mb-3">
+                <p className="text-xs text-[#626B75] leading-relaxed font-light mb-3">
                   {step.description}
                 </p>
 
-                <p className="text-[11px] text-[#858585] pt-3 border-t border-[#2B2B2B] leading-relaxed">
+                <p className="text-[11px] text-[#626B75] pt-3 border-t border-[#DED8CE] leading-relaxed">
                   {step.detail}
                 </p>
               </div>

@@ -3,22 +3,22 @@ import Button from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center bg-[#080808] px-4 py-20">
+    <div className="min-h-[70vh] flex items-center justify-center bg-[#FAF8F3] px-4 py-20">
       <div className="max-w-md mx-auto text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#191919] border border-[#C8A45D]/40 text-[#DFCA95] text-xs font-semibold uppercase tracking-wider rounded-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#C8A45D]" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFFFFF] border border-[#B8734E]/40 text-[#C98A63] text-xs font-semibold uppercase tracking-wider rounded-xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#B8734E]" />
           <span>Page Not Located</span>
         </div>
 
-        <h1 className="text-6xl sm:text-7xl font-light font-serif text-white">
+        <h1 className="text-6xl sm:text-7xl font-light font-serif text-[#14243A]">
           404
         </h1>
 
-        <h2 className="text-xl sm:text-2xl font-serif text-white">
+        <h2 className="text-xl sm:text-2xl font-serif text-[#14243A]">
           The Requested Page Does Not Exist
         </h2>
 
-        <p className="text-sm text-[#B3B3B3] font-light leading-relaxed">
+        <p className="text-sm text-[#626B75] font-light leading-relaxed">
           The page or printing resource you are looking for may have been moved, renamed, or is currently undergoing bespoke curation.
         </p>
 

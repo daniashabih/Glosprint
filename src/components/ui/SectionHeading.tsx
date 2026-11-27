@@ -25,20 +25,20 @@ export default function SectionHeading({
     <div className={`flex flex-col max-w-3xl ${alignmentClass} ${className} mb-12 md:mb-16`}>
       {overline && (
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-6 h-px bg-[#C8A45D]" />
-          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C8A45D]">
+          <span className="w-6 h-px bg-[#B8734E]" />
+          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#B8734E]">
             {overline}
           </span>
-          <span className="w-6 h-px bg-[#C8A45D]" />
+          <span className="w-6 h-px bg-[#B8734E]" />
         </div>
       )}
 
-      <TitleTag className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight leading-tight font-serif text-white">
+      <TitleTag className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight leading-tight font-serif text-[#14243A]">
         {title}
       </TitleTag>
 
       {description && (
-        <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-2xl font-light text-[#B3B3B3]">
+        <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-2xl font-light text-[#626B75]">
           {description}
         </p>
       )}
