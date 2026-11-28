@@ -18,8 +18,8 @@ export const companyInfo = {
   phoneDisplay: "+971 4 345 8921",
   whatsappNumber: "+971508921764", // international format without spaces or symbols for wa.me
   whatsappDisplay: "+971 50 892 1764",
-  email: "info@glosprint.ae",
-  quoteEmail: "quotes@glosprint.ae",
+  email: "info@glosprint.net",
+  quoteEmail: "quotes@glosprint.net",
   address: {
     street: "Unit 14, Street 18B, Al Quoz Industrial Area 3",
     neighborhood: "Al Quoz",
@@ -48,5 +48,5 @@ export const companyInfo = {
     linkedin: "https://linkedin.com/company/glosprint",
     facebook: "https://facebook.com/glosprint.ae",
   },
-  siteUrl: "https://glosprint.ae",
+  siteUrl: "https://www.glosprint.net",
 };
