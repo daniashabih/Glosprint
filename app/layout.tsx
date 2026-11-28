@@ -78,8 +78,16 @@ export const metadata: Metadata = {
       "Premium printing solutions, custom stickers, foil business cards, luxury packaging, and creative branding in Dubai, UAE.",
     images: ["/logo/glosprint-logo-full.png"],
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   icons: {
     icon: "/logo/glosprint-icon.png",

@@ -42,7 +42,11 @@ export function buildMetadata({
   type = "website",
   publishedTime,
 }: MetaOptions): Metadata {
-  const url = `${companyInfo.siteUrl}${canonicalPath}`;
+  const cleanPath = canonicalPath.trim();
+  const url =
+    cleanPath === "" || cleanPath === "/"
+      ? companyInfo.siteUrl
+      : `${companyInfo.siteUrl}${cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`}`;
   const allKeywords = Array.from(new Set([...keywords, ...defaultKeywords]));
 
   return {

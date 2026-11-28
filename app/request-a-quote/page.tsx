@@ -9,7 +9,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Request a Printing Quote | GLOSPRINT Dubai",
   description:
     "Request an instant custom quotation for luxury business cards, rigid boxes, packaging, brochures, corporate stationery, and large format printing in Dubai.",
-  canonicalPath: "/request-quote",
+  canonicalPath: "/request-a-quote",
   keywords: [
     "Printing Quotation Dubai",
     "Instant Print Quote UAE",
@@ -24,7 +24,7 @@ export default function RequestAQuotePage() {
       {/* Page Header */}
       <div className="bg-[#0D0D10] border-b border-[#27272A] py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ name: "Request a Quote", url: "/request-quote" }]} />
+          <Breadcrumbs items={[{ name: "Request a Quote", url: "/request-a-quote" }]} />
 
           <div className="mt-6 max-w-3xl">
             <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#D4AF37]">
