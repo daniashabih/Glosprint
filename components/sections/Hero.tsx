@@ -17,10 +17,10 @@ export default function Hero() {
       <div className="pointer-events-none absolute left-1/3 bottom-0 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       {/* Hero Inner 2-column full-width grid matching exact specifications */}
-      <div className="hero-inner w-full min-h-[560px] lg:min-h-[640px] xl:min-h-[720px] 2xl:min-h-[760px] grid grid-cols-1 lg:grid-cols-2 items-stretch">
+      <div className="hero-inner w-full min-h-[540px] lg:min-h-[600px] xl:min-h-[660px] grid grid-cols-1 lg:grid-cols-2 items-stretch">
         
         {/* LEFT COLUMN: Hero Content */}
-        <div className="flex flex-col justify-center px-5 sm:px-8 md:px-12 lg:pl-12 lg:pr-8 xl:pl-20 xl:pr-12 2xl:pl-28 py-10 sm:py-14 lg:py-16 z-10">
+        <div className="flex flex-col justify-center px-5 sm:px-8 md:px-12 lg:pl-12 lg:pr-8 xl:pl-20 xl:pr-12 2xl:pl-28 py-8 sm:py-10 lg:py-12 z-10">
           
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
@@ -33,7 +33,7 @@ export default function Hero() {
           </div>
 
           {/* Main Heading */}
-          <h1 className="mt-5 font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.6rem] xl:text-[4.4rem] 2xl:text-[5rem] font-bold tracking-tight leading-[1.08] text-white">
+          <h1 className="mt-5 font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.8rem] 2xl:text-[4.4rem] font-bold tracking-tight leading-[1.08] text-white">
             <span>Print Your Ideas.</span>
             <span className="block gold-gradient-text mt-1 sm:mt-2">Make Them Unforgettable.</span>
           </h1>
@@ -120,7 +120,7 @@ export default function Hero() {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="hero-image object-cover object-center lg:object-left"
+              className="hero-image object-cover object-center lg:object-[center_60%]"
             />
 
             {/* Floating Spec Tag 1: Custom Stickers */}
