@@ -137,33 +137,38 @@ export const keyStats = [
 
 export const generalFaqs: FAQ[] = [
   {
-    question: "What printing services does GLOSPRINT specialize in?",
+    question: "What custom sticker printing options and materials do you offer?",
     answer:
-      "GLOSPRINT is a full-spectrum commercial and luxury printing press in Dubai. We specialize in bespoke business cards, rigid presentation boxes, cosmetic and perfume packaging, corporate stationery, multi-page brochures, PUR-bound catalogues, architectural 3D signage, exhibition displays, and high-volume offset lithography.",
+      "We offer a complete spectrum of custom stickers including precision laser die-cut stickers, 100% waterproof dishwasher-safe vinyl, iridescent holographic stickers, kiss-cut logo sticker sheets, product packaging labels, and high-volume dispenser sticker rolls on 25mm or 76mm cores. All our outdoor vinyl stickers feature UV-inhibiting protective laminations to resist fading in Dubai's heat.",
   },
   {
-    question: "Can GLOSPRINT handle emergency or same-day printing in Dubai?",
+    question: "What are the options and turnaround for business card printing in Dubai?",
     answer:
-      "Yes. Our digital production atelier in Al Quoz operates high-speed digital presses capable of same-day and 24-hour turnaround for emergency event collateral, exhibition backdrops for DWTC, corporate pitch decks, and flyers.",
+      "Our business cards range from standard 350 GSM silk artboard to ultra-thick 600 GSM 100% cotton and 700 GSM triplex color-core boards. Finishing options include German hot foil stamping (Champagne Gold, Copper, Silver, Rose Gold), raised 3D spot UV polymer, deep letterpress blind debossing, and metallic painted edge gilding. Express orders can be produced in 24 hours in Dubai.",
   },
   {
-    question: "Do you provide physical prototypes and paper sample swatches before production?",
+    question: "What paper stocks and materials are available?",
     answer:
-      "Absolutely. For custom boxes and packaging, we construct precision structural CAD white mockups to test physical fit and weight. For color-critical publications and branding, we provide certified digital proofs and invited consultations in our Al Quoz showroom.",
+      "We stock over 200 certified European paper stocks and substrates: 150-450 GSM coated silk and gloss artboards, uncoated textured Italian linen, 100% pure cotton letterpress boards, eco-friendly FSC-certified recycled kraft, translucent vellum, synthetic tear-proof BOPP films, and heavy greyboard for rigid boxes.",
   },
   {
-    question: "What file formats and artwork parameters should I submit?",
+    question: "Can I combine multiple printing finishes like hot foil stamping and raised spot UV?",
     answer:
-      "We recommend print-ready PDF files (PDF/X-1a or PDF/X-4) with fonts converted to outlines, images at 300+ DPI, CMYK color mode (or Pantone PMS codes for spot colors), and a standard 3mm bleed on all sides with crop marks.",
+      "Yes, multi-finish layering is one of GLOSPRINT's hallmarks. We frequently combine velvet soft-touch lamination with metallic copper or champagne gold foil on logos, alongside raised 3D spot UV on typography and contrasting painted or gilded edges.",
   },
   {
-    question: "How does GLOSPRINT guarantee color accuracy across large offset runs?",
+    question: "Can I order completely custom sizes and unique die-cut shapes?",
     answer:
-      "Our multi-color German Heidelberg offset presses are calibrated under ISO 12647-2 color management standards with computerized inline spectrophotometers continuously scanning ink density across the entire print run.",
+      "Yes. Utilizing Swiss digital flatbed cutters and custom steel-rule dies, we can cut any custom size, organic contour, or structural silhouette—whether you need bespoke hexagonal stickers, architectural business card dimensions, or custom-shaped folding cartons.",
   },
   {
-    question: "Do you deliver across Dubai, Abu Dhabi, and the rest of the UAE?",
+    question: "What are your artwork and file submission requirements?",
     answer:
-      "Yes. We operate our own dedicated temperature-controlled logistics fleet offering doorstep delivery across Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, and GCC cross-border dispatches.",
+      "We recommend submitting print-ready PDF files (PDF/X-1a or PDF/X-4) or vector AI/EPS files. Please ensure fonts are converted to curves/outlines, images are 300+ DPI at 100% scale, color mode is CMYK (or Pantone PMS spot colors), and a 3mm bleed margin is included on all exterior edges.",
+  },
+  {
+    question: "What are your delivery timelines and turnaround options across Dubai & UAE?",
+    answer:
+      "Standard digital and sticker runs take 24 to 48 hours. Artisan finishes (hot foil dies, multi-layer triplex bonding, rigid packaging) require 2 to 4 working days. We provide same-day emergency dispatch in Dubai for trade summits and deliver across Abu Dhabi, Sharjah, and all UAE Emirates via our dedicated fleet.",
   },
 ];
