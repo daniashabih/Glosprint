@@ -134,3 +134,31 @@ select option {
 .font-serif-editorial {
   font-family: var(--font-playfair), Georgia, serif;
 }
+
+/* Full-width edge-to-edge Hero section specifications */
+.hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-inner {
+  width: 100%;
+  min-height: 560px;
+}
+
+@media (min-width: 1024px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
