@@ -1,36 +1,185 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { getFeaturedProducts } from "@/data/products";
-import ProductCard from "@/components/products/ProductCard";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { ArrowRight, Sparkles, Star } from "lucide-react";
+
+interface FeaturedProductItem {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  image: string;
+  href: string;
+  badge: string;
+  startingPrice: string;
+}
+
+const featuredProductsList: FeaturedProductItem[] = [
+  {
+    id: "custom-sticker-sheets",
+    name: "Custom Sticker Sheets",
+    category: "Sticker Printing",
+    description: "Multiple kiss-cut designs on durable vinyl sheets, ideal for product branding, retail sets, and promotional giveaways.",
+    image: "/stickers/2.jpg",
+    href: "/products?category=stickers-labels",
+    badge: "Bestseller",
+    startingPrice: "From 100 Sheets",
+  },
+  {
+    id: "die-cut-sticker-packs",
+    name: "Die-Cut Sticker Packs",
+    category: "Sticker Printing",
+    description: "Individually cut contour vinyl stickers packaged in branded retail packs with optional custom backing cards.",
+    image: "/stickers/1.jpg",
+    href: "/products/die-cut-stickers",
+    badge: "Trending",
+    startingPrice: "From 250 Units",
+  },
+  {
+    id: "business-card-sets",
+    name: "Executive Business Card Sets",
+    category: "Business Stationery",
+    description: "Substantial 450-600 GSM cards engineered for corporate leadership teams, complete with protective presentation boxes.",
+    image: "/images/cards/textured-cotton.jpg",
+    href: "/products/standard-business-cards",
+    badge: "Corporate Choice",
+    startingPrice: "From 100 Cards",
+  },
+  {
+    id: "luxury-foil-business-cards",
+    name: "Luxury Foil Business Cards",
+    category: "Artisan Finishing",
+    description: "German hot foil stamping in Champagne Gold, Copper, or Rose Gold over heavyweight color-core cardstock.",
+    image: "/images/cards/foil-stamped.jpg",
+    href: "/products/luxury-foil-business-cards",
+    badge: "Prestige Finish",
+    startingPrice: "From 100 Cards",
+  },
+  {
+    id: "product-packaging-labels",
+    name: "Product Packaging Labels",
+    category: "Packaging & Labels",
+    description: "Moisture-resistant kraft, matte, and glossy adhesive labels designed for cosmetics, food jars, and luxury retail pouches.",
+    image: "/stickers/3.jpg",
+    href: "/products?category=stickers-labels",
+    badge: "Retail Essential",
+    startingPrice: "From 500 Labels",
+  },
+  {
+    id: "branded-stationery",
+    name: "Branded Stationery Suites",
+    category: "Corporate Identity",
+    description: "Matching corporate letterheads, foiled presentation folders, executive notepads, and foil-lined luxury envelopes.",
+    image: "/images/services/corporate-stationery.jpg",
+    href: "/services/corporate-stationery",
+    badge: "Complete Suite",
+    startingPrice: "Custom Bundles",
+  },
+];
 
 export default function FeaturedProducts() {
-  const featured = getFeaturedProducts().slice(0, 8);
-
   return (
-    <section className="py-20 md:py-28 bg-[#FAF8F3] border-b border-[#DED8CE]">
+    <section className="bg-[#EEEAE2] py-20 md:py-28 border-b border-[#DED8CE]" id="featured-products">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          overline="Flagship Products"
-          title="Popular Printing Formats & Bestsellers"
-          description="A curated selection of our most requested corporate cards, rigid unboxing boxes, event displays, and brand merchandise."
-        />
+        
+        {/* Section Heading */}
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-[#B8734E]/60 sm:w-16" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#B8734E]">
+              Flagship Print Collection
+            </span>
+            <span className="h-px w-12 bg-[#B8734E]/60 sm:w-16" />
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
-          {featured.map((product, idx) => (
-            <ProductCard key={product.id} product={product} priority={idx < 4} />
+          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-[#14243A] tracking-tight leading-tight">
+            Featured <span className="font-normal text-[#B8734E]">Products</span> &amp; Bestsellers
+          </h2>
+
+          <p className="mt-4 text-sm sm:text-base text-[#626B75] leading-relaxed">
+            A curated showcase of our most requested corporate cards, custom sticker formats, retail labels, and branded identity collateral.
+          </p>
+        </div>
+
+        {/* 6-Item Modern Product Showcase Grid */}
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredProductsList.map((product) => (
+            <div
+              key={product.id}
+              className="group flex flex-col rounded-2xl border border-[#DED8CE] bg-[#FFFFFF] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#B8734E] hover:shadow-[0_24px_48px_-20px_rgba(20,36,58,0.2)]"
+            >
+              {/* Product Photograph */}
+              <div className="relative aspect-4/3 w-full overflow-hidden bg-[#FAF8F3]">
+                <Image
+                  src={product.image}
+                  alt={`GLOSPRINT ${product.name}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                />
+                
+                {/* Product Badge */}
+                <div className="absolute top-4 left-4">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F3]/95 backdrop-blur-xs text-[11px] font-bold text-[#14243A] border border-[#DED8CE] shadow-xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B8734E]" />
+                    {product.badge}
+                  </span>
+                </div>
+
+                {/* Starting Price Tag */}
+                <div className="absolute bottom-4 right-4 bg-[#14243A]/90 text-white text-[11px] font-medium px-3 py-1 rounded-full backdrop-blur-xs border border-white/20">
+                  {product.startingPrice}
+                </div>
+              </div>
+
+              {/* Product Info */}
+              <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between bg-[#FFFFFF]">
+                <div>
+                  <span className="text-[11px] font-bold text-[#B8734E] uppercase tracking-wider block mb-1">
+                    {product.category}
+                  </span>
+
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#14243A] transition-colors group-hover:text-[#B8734E]">
+                    {product.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm text-[#626B75] leading-relaxed font-light">
+                    {product.description}
+                  </p>
+                </div>
+
+                {/* Card Action */}
+                <div className="mt-6 pt-4 border-t border-[#DED8CE]/60 flex items-center justify-between">
+                  <Link
+                    href={product.href}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#14243A] group-hover:text-[#B8734E] transition-colors"
+                  >
+                    <span>View Specifications</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#B8734E]" />
+                  </Link>
+
+                  <Link
+                    href="/request-a-quote"
+                    className="text-xs font-semibold text-[#B8734E] hover:text-[#14243A] transition-colors underline"
+                  >
+                    Quick Quote
+                  </Link>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
 
+        {/* View All Products CTA */}
         <div className="mt-14 text-center">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-widest rounded-xs transition-colors shadow-md"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
           >
-            <span>Explore All 66 Catalog Products</span>
+            <span>Explore Complete 66-Product Catalog</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
       </div>
     </section>
   );
