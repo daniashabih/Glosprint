@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  /* GLOSPRINT Luxury Black Design System — Obsidian Black · Platinum · Champagne Gold */
+  --background: #000000;
+  --background-secondary: #0A0A0C;
+  --background-section: #0F0F12;
+  --foreground: #FFFFFF;
+  --surface: #141416;
+  --card: #141416;
+  --card-foreground: #FFFFFF;
+  --elevated: #18181B;
+  --border: #27272A;
+  --border-light: #3F3F46;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --gold: #D4AF37;
+  --gold-light: #F3E5AB;
+  --gold-dark: #AA7C11;
+  --copper: #D4AF37;
+  --copper-light: #F3E5AB;
+  --copper-dark: #AA7C11;
+  --navy: #0A0A0C;
+  --beige: #141416;
+  --offwhite: #000000;
+  --white: #FFFFFF;
+  --charcoal: #0F0F12;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-section: var(--background-section);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-copper: var(--copper);
+  --color-copper-light: var(--copper-light);
+  --color-copper-dark: var(--copper-dark);
+  --color-navy: var(--navy);
+  --color-beige: var(--beige);
+  --color-offwhite: var(--offwhite);
+  --color-white: var(--white);
+  --color-charcoal: var(--charcoal);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-playfair);
+}
+
+html {
+  background-color: #000000;
+  color: #FFFFFF;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Native form elements and dropdown options use luxury dark surfaces */
+select,
+input,
+textarea {
+  color-scheme: dark;
+  background-color: #141416;
+  color: #FFFFFF;
+}
+
+select option {
+  background-color: #141416;
+  color: #FFFFFF;
+}
+
+::selection {
+  background-color: rgba(212, 175, 55, 0.35);
+  color: #FFFFFF;
+}
+
+/* Luxury Champagne Gold gradient for highlighted typography */
+.gold-gradient-text {
+  background-image: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* GLOSPRINT Brand Logo sizing — preserves exact aspect ratio without cropping */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.logo-container img {
+  display: block;
+  width: auto;
+  height: 64px;
+  max-width: 260px;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1); /* Pure crisp white luxury rendering on black background */
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.logo-container:hover img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+}
+
+@media (max-width: 1023px) {
+  .logo-container img {
+    height: 54px;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 639px) {
+  .logo-container img {
+    height: 46px;
+    max-width: 180px;
+  }
+}
+
+/* Custom utility classes for editorial typography */
+.font-serif-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Full-width edge-to-edge Hero section specifications */
+.hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.hero-inner {
+  width: 100%;
+  min-height: 560px;
+}
+
+@media (min-width: 1024px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

@@ -10,6 +10,20 @@ const nextConfig: NextConfig = {
     ],
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/capabilities",
+        destination: "/printing-capabilities",
+        permanent: true,
+      },
+      {
+        source: "/request-quote",
+        destination: "/request-a-quote",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
