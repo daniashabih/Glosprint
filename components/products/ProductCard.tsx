@@ -88,7 +88,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href={`/request-quote?product=${encodeURIComponent(product.name)}&category=${product.categoryId}`}
+            href={`/request-a-quote?product=${encodeURIComponent(product.name)}&category=${product.categoryId}`}
             className="inline-flex items-center justify-center px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#18181B] hover:bg-[#D4AF37] transition-colors rounded-xs shadow-xs"
             title="Request a Custom Quote"
           >
