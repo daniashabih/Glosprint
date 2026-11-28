@@ -109,28 +109,29 @@ export default function Hero() {
         {/* RIGHT COLUMN: Product Photography Composition */}
         <div className="relative w-full h-[440px] sm:h-[520px] md:h-[600px] lg:h-auto min-h-[440px] lg:min-h-full flex items-stretch overflow-hidden bg-[#0A0A0C]">
           
-          {/* Subtle gradient blend on the left edge for seamless transition */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 xl:w-28 bg-gradient-to-r from-[#000000] via-[#000000]/40 to-transparent z-10 hidden lg:block" />
+          {/* Seamless gradient blend on the left edge into the pure black hero container */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 xl:w-36 bg-gradient-to-r from-[#000000] via-[#000000]/60 to-transparent z-10 hidden lg:block" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/40 via-transparent to-[#000000]/20 z-10" />
 
           {/* Main high-resolution photography canvas */}
           <div className="relative w-full h-full">
             <Image
-              src="/images/hero/glosprint-hero-photography.jpg"
-              alt="GLOSPRINT Premium Printing Press Showcase — Custom Die-Cut Stickers, Luxury Gold Foil Business Cards, and Rigid Packaging Dubai"
+              src="/images/services/corporate-stationery.jpg"
+              alt="GLOSPRINT Premium Printing Solutions Dubai — Luxury Gold Foil Executive Stationery, Bespoke Business Cards, and Artisan Finishes"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="hero-image object-cover object-center lg:object-[center_60%]"
+              className="hero-image object-cover object-center"
             />
 
-            {/* Floating Spec Tag 1: Custom Stickers */}
+            {/* Floating Spec Tag 1: Executive Print Suites */}
             <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20 hidden sm:flex items-center gap-2.5 bg-black/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-[#27272A] shadow-xl">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37] text-black shrink-0">
                 <Sparkles className="h-3 w-3" />
               </span>
               <div>
-                <span className="block text-xs font-bold text-white">Custom Stickers</span>
-                <span className="block text-[10px] text-[#A1A1AA]">Die-Cut &bull; Waterproof &bull; Holographic</span>
+                <span className="block text-xs font-bold text-white">Executive Print Suites</span>
+                <span className="block text-[10px] text-[#A1A1AA]">Hot Foil Stamped &bull; Blind Embossed</span>
               </div>
             </div>
 
@@ -141,7 +142,7 @@ export default function Hero() {
               </span>
               <div>
                 <span className="block text-xs font-bold text-white">Luxury Business Cards</span>
-                <span className="block text-[10px] text-[#F3E5AB]">Hot Foil Stamped &bull; 600 GSM Cotton</span>
+                <span className="block text-[10px] text-[#F3E5AB]">Foil-Lined Envelopes &bull; 600 GSM Cotton</span>
               </div>
             </div>
 
