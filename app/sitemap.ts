@@ -5,7 +5,7 @@ import { products } from "@/data/products";
 import { blogPosts } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = companyInfo.siteUrl; // https://glosprint.ae
+  const baseUrl = companyInfo.siteUrl; // https://www.glosprint.net
   const now = new Date().toISOString();
 
   // Primary static indexable routes (no redirects, canonical URLs only)

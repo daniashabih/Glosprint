@@ -113,7 +113,7 @@ export function createProductWhatsAppUrl(
     `*Standard Turnaround:* ${product.productionTime}`,
     `--------------------------------------`,
     `Please provide custom quote pricing and production availability.`,
-    `Sent from glosprint.ae/products/${product.slug}`,
+    `Sent from glosprint.net/products/${product.slug}`,
   ];
 
   return `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;

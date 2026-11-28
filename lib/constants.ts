@@ -33,8 +33,8 @@ export const CONTACT_INFO = {
   phoneDisplay: "+971 4 345 8921",
   whatsappNumber: "+971508921764",
   whatsappDisplay: "+971 50 892 1764",
-  email: "info@glosprint.ae",
-  quoteEmail: "quotes@glosprint.ae",
+  email: "info@glosprint.net",
+  quoteEmail: "quotes@glosprint.net",
   address: {
     street: "Unit 14, Street 18B, Al Quoz Industrial Area 3",
     neighborhood: "Al Quoz",
