@@ -29,7 +29,7 @@ const featuredProductsList: FeaturedProductItem[] = [
     name: "Die-Cut Sticker Packs",
     category: "Sticker Printing",
     description: "Individually cut contour vinyl stickers packaged in branded retail packs with optional custom backing cards.",
-    image: "/stickers/1.jpg",
+    image: "/stickers/7.jpg",
     href: "/products/die-cut-stickers",
     badge: "Trending",
     startingPrice: "From 250 Units",

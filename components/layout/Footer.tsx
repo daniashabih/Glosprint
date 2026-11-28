@@ -256,7 +256,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Copyright Bar */}
-      <div className="border-t border-[#27272A] py-6 text-xs text-[#A1A1AA] bg-[#050505]">
+      <div className="border-t border-[#27272A] pt-6 pb-12 sm:pb-8 text-xs text-[#A1A1AA] bg-[#050505]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {currentYear} {companyInfo.legalName}. All rights reserved.</p>
           <p className="text-center sm:text-right text-[#A1A1AA]">
