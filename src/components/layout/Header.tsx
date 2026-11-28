@@ -58,7 +58,7 @@ export default function Header() {
       </div>
 
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 overflow-visible">
         <div className="flex items-center justify-between gap-4 min-h-[76px] md:min-h-[88px] py-2.5 overflow-visible">
           {/* Logo Container */}
           <div className="logo-container shrink-0">
@@ -67,7 +67,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap"
+            className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-6 whitespace-nowrap"
             aria-label="Main Navigation"
           >
             {headerNav.map((item) => {
@@ -77,7 +77,7 @@ export default function Header() {
                 <div key={item.href} className="relative group py-4">
                   <Link
                     href={item.href}
-                    className={`flex items-center gap-1 text-[11px] xl:text-xs font-semibold uppercase tracking-wider xl:tracking-widest transition-colors ${
+                    className={`flex items-center gap-1 text-[11px] xl:text-xs font-semibold uppercase tracking-wider transition-colors ${
                       active
                         ? "text-[#B8734E]"
                         : "text-[#14243A] hover:text-[#B8734E]"
@@ -116,7 +116,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-[11px] xl:text-xs font-semibold uppercase tracking-wider xl:tracking-widest transition-colors relative py-1 group ${
+                  className={`text-[11px] xl:text-xs font-semibold uppercase tracking-wider transition-colors relative py-1 group ${
                     active
                       ? "text-[#B8734E]"
                       : "text-[#14243A] hover:text-[#B8734E]"
@@ -139,7 +139,7 @@ export default function Header() {
               href="/request-a-quote"
               variant="primary"
               size="sm"
-              className="hidden sm:inline-flex tracking-wider text-xs uppercase whitespace-nowrap"
+              className="hidden sm:inline-flex tracking-wider text-xs uppercase whitespace-nowrap shadow-sm hover:shadow-md"
             >
               Request a Quote
             </Button>

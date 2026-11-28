@@ -12,8 +12,15 @@ import Logo from "@/components/ui/Logo";
 
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
+  const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({});
   const pathname = usePathname();
+
+  const toggleSubmenu = (href: string) => {
+    setOpenSubmenus((prev) => ({
+      ...prev,
+      [href]: !prev[href],
+    }));
+  };
 
   // Prevent background scrolling when menu is open
   useEffect(() => {
@@ -45,7 +52,6 @@ export default function MobileNav() {
           className="fixed inset-0 z-50 bg-[#14243A]/65 backdrop-blur-xs transition-opacity"
           onClick={() => {
             setIsOpen(false);
-            setShowCategoryDrawer(false);
           }}
         />
       )}
@@ -64,7 +70,6 @@ export default function MobileNav() {
           <button
             onClick={() => {
               setIsOpen(false);
-              setShowCategoryDrawer(false);
             }}
             className="p-2 text-[#626B75] hover:text-[#B8734E] transition-colors cursor-pointer shrink-0"
             aria-label="Close Menu"
@@ -83,10 +88,11 @@ export default function MobileNav() {
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               if (item.children) {
+                const isSubmenuOpen = !!openSubmenus[item.href];
                 return (
                   <div key={item.href} className="border-b border-[#DED8CE] pb-3">
                     <button
-                      onClick={() => setShowCategoryDrawer(!showCategoryDrawer)}
+                      onClick={() => toggleSubmenu(item.href)}
                       className={`w-full text-base font-semibold py-1 flex items-center justify-between transition-colors cursor-pointer ${
                         isActive
                           ? "text-[#B8734E]"
@@ -96,27 +102,20 @@ export default function MobileNav() {
                       <span>{item.title}</span>
                       <ChevronRight
                         className={`w-4 h-4 text-[#B8734E] transition-transform duration-200 ${
-                          showCategoryDrawer ? "rotate-90" : ""
+                          isSubmenuOpen ? "rotate-90" : ""
                         }`}
                       />
                     </button>
-                    {showCategoryDrawer && (
+                    {isSubmenuOpen && (
                       <div className="mt-2 pl-3 space-y-2 border-l-2 border-[#B8734E]/40">
-                        <Link
-                          href="/products"
-                          onClick={() => setIsOpen(false)}
-                          className="block text-xs font-semibold text-[#B8734E] hover:text-[#9A5C3C] py-1"
-                        >
-                          View All Products →
-                        </Link>
-                        {productCategories.map((cat) => (
+                        {item.children.map((subItem) => (
                           <Link
-                            key={cat.id}
-                            href={`/products?category=${cat.id}`}
+                            key={subItem.href}
+                            href={subItem.href}
                             onClick={() => setIsOpen(false)}
                             className="block text-xs text-[#626B75] hover:text-[#B8734E] py-1 transition-colors"
                           >
-                            {cat.name}
+                            <span className="font-medium text-[#14243A] block">{subItem.title}</span>
                           </Link>
                         ))}
                       </div>

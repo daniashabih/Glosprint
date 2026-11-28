@@ -8,6 +8,47 @@ export interface NavItem {
 export const headerNav: NavItem[] = [
   { title: "Home", href: "/" },
   {
+    title: "Services",
+    href: "/services",
+    children: [
+      {
+        title: "All Printing Services",
+        href: "/services",
+        description: "Complete commercial, digital & offset printing solutions in Dubai",
+      },
+      {
+        title: "Custom Sticker & Label Printing",
+        href: "/services/sticker-label-printing",
+        description: "Die-cut stickers, waterproof vinyl labels & packaging seals",
+      },
+      {
+        title: "Luxury Business Card Printing",
+        href: "/services/business-card-printing",
+        description: "Heavyweight cards, gold foil stamping, debossing & painted edges",
+      },
+      {
+        title: "Flyers & Brochures",
+        href: "/services/brochure-printing",
+        description: "Marketing bi-folds, tri-folds, sales catalogues & leaflets",
+      },
+      {
+        title: "Product Packaging & Custom Boxes",
+        href: "/services/packaging-printing",
+        description: "Rigid luxury gift boxes, folding cartons & product sleeves",
+      },
+      {
+        title: "Large Format & Signage",
+        href: "/services/large-format-printing",
+        description: "Roll-up banners, event backdrops & architectural signs",
+      },
+      {
+        title: "Corporate Stationery Suites",
+        href: "/services/corporate-stationery",
+        description: "Letterheads, presentation folders, envelopes & notepads",
+      },
+    ],
+  },
+  {
     title: "Products",
     href: "/products",
     children: [
@@ -22,24 +63,24 @@ export const headerNav: NavItem[] = [
         description: "Business cards, letterheads, presentation folders & stationery",
       },
       {
-        title: "Marketing & Promotional",
-        href: "/products?category=marketing-promotional",
-        description: "Flyers, tri-fold brochures, catalogues, booklets & posters",
-      },
-      {
         title: "Stickers & Labels",
         href: "/products?category=stickers-labels",
         description: "Die-cut stickers, waterproof labels & packaging seals",
       },
       {
-        title: "Signage & Display",
-        href: "/products?category=signage-display",
-        description: "Roll-up banners, pop-up walls, exhibition backdrops & 3D signs",
+        title: "Marketing & Promotional",
+        href: "/products?category=marketing-promotional",
+        description: "Flyers, tri-fold brochures, catalogues, booklets & posters",
       },
       {
         title: "Packaging & Boxes",
         href: "/products?category=packaging-custom-boxes",
         description: "Custom rigid boxes, magnetic gift boxes & folding cartons",
+      },
+      {
+        title: "Signage & Display",
+        href: "/products?category=signage-display",
+        description: "Roll-up banners, pop-up walls, exhibition backdrops & 3D signs",
       },
       {
         title: "Corporate Gifts & Specialty",
