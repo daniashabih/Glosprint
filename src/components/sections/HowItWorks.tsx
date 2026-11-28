@@ -1,154 +1,131 @@
-import { ProcessStep } from "@/types";
-import {
-  Layers,
-  FileText,
-  Calculator,
-  FileCheck,
-  Printer,
-  Truck,
-  ArrowRight,
-} from "lucide-react";
 import Link from "next/link";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { Layers, FileUp, CheckCircle, Truck, ArrowRight } from "lucide-react";
 
-export const howItWorksSteps: ProcessStep[] = [
+interface WorkflowStep {
+  number: string;
+  title: string;
+  tagline: string;
+  description: string;
+  icon: typeof Layers;
+}
+
+const fourSteps: WorkflowStep[] = [
   {
-    step: "01",
-    number: 1,
+    number: "01",
     title: "Choose Your Product",
-    description:
-      "Explore our comprehensive printing catalog across business stationery, custom packaging, marketing collateral, or signage.",
-    detail:
-      "Select from verified dimensions, paper stocks, and embellishments tailored to your brand identity.",
-    iconName: "Layers",
+    tagline: "Explore categories & specifications",
+    description: "Select from custom stickers, luxury business cards, rigid packaging, or corporate collateral with tailored sizes and finishing options.",
+    icon: Layers,
   },
   {
-    step: "02",
-    number: 2,
-    title: "Submit Your Specifications",
-    description:
-      "Provide dimensions, required quantity, paper substrate, finishing preferences, and upload your artwork files.",
-    detail:
-      "Our interactive estimator accepts PDF, AI, PSD, and EPS files up to 25MB with bleed and color notes.",
-    iconName: "FileText",
+    number: "02",
+    title: "Share Your Design",
+    tagline: "Upload artwork or brief our designers",
+    description: "Submit your vector files (PDF, AI, PSD, EPS) or share your brand assets. Our prepress team reviews resolution, bleeds, and color profiles.",
+    icon: FileUp,
   },
   {
-    step: "03",
-    number: 3,
-    title: "Receive Your Quotation",
-    description:
-      "Our estimation engineers review your technical specifications and provide transparent, competitive trade pricing.",
-    detail:
-      "We calculate exact paper mill costs, finishing die tooling, and turnaround options without hidden fees.",
-    iconName: "Calculator",
+    number: "03",
+    title: "Approve Your Artwork",
+    tagline: "Complimentary digital or physical proof",
+    description: "Review a high-resolution digital proof with realistic foil, emboss, and cut-line previews to guarantee 100% precision before production.",
+    icon: CheckCircle,
   },
   {
-    step: "04",
-    number: 4,
-    title: "Artwork Approval & Proofing",
-    description:
-      "Review and approve a complimentary high-resolution digital proof (or physical structural white prototype for packaging).",
-    detail:
-      "We verify 300+ DPI image resolution, 3mm bleed limits, text outlines, and CMYK color boundaries.",
-    iconName: "FileCheck",
-  },
-  {
-    step: "05",
-    number: 5,
-    title: "Printing & Quality Control",
-    description:
-      "Your order is scheduled on Heidelberg offset or high-speed digital presses under ISO 12647-2 color protocols.",
-    detail:
-      "Every batch undergoes rigorous quality-control checks for ink density, registration, and finishing adhesion.",
-    iconName: "Printer",
-  },
-  {
-    step: "06",
-    number: 6,
-    title: "Doorstep Delivery or Collection",
-    description:
-      "Carefully packaged in moisture-barrier cartons and dispatched via our dedicated fleet across Dubai and the UAE.",
-    detail:
-      "Real-time tracking and emergency same-day dispatch available for conference venues and hotels.",
-    iconName: "Truck",
+    number: "04",
+    title: "Print and Deliver",
+    tagline: "Precision press run & express UAE dispatch",
+    description: "Crafted on Heidelberg offset and high-speed digital presses, hand-inspected for perfection, and delivered to your doorstep in Dubai and UAE.",
+    icon: Truck,
   },
 ];
 
-const iconMap = {
-  Layers: Layers,
-  FileText: FileText,
-  Calculator: Calculator,
-  FileCheck: FileCheck,
-  Printer: Printer,
-  Truck: Truck,
-};
-
 export default function HowItWorks() {
   return (
-    <section className="py-20 md:py-28 bg-[#FAF8F3] border-b border-[#DED8CE]" id="how-it-works">
+    <section className="bg-[#FAF8F3] py-20 md:py-28 border-b border-[#DED8CE]" id="how-it-works">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          overline="Customer Journey"
-          title="How It Works: Precision From Concept to Delivery"
-          description="A seamless, transparent 6-step manufacturing workflow engineered for flawless execution, predictable lead times, and zero unpleasant surprises."
-        />
+        
+        {/* Section Heading */}
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-[#B8734E]/60 sm:w-16" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#B8734E]">
+              Seamless Experience
+            </span>
+            <span className="h-px w-12 bg-[#B8734E]/60 sm:w-16" />
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-          {howItWorksSteps.map((step) => {
-            const IconComponent = iconMap[step.iconName as keyof typeof iconMap] || Layers;
-            return (
-              <div
-                key={step.step}
-                className="bg-[#FFFFFF] border border-[#DED8CE] rounded-xs p-6 sm:p-8 flex flex-col justify-between space-y-5 transition-all duration-300 hover:bg-[#EEEAE2] hover:shadow-xl hover:border-[#B8734E] relative group"
-              >
-                {/* Step Number Watermark */}
-                <span className="text-4xl font-serif font-light text-[#DED8CE] group-hover:text-[#B8734E]/50 transition-colors">
-                  {step.step}
-                </span>
+          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-[#14243A] tracking-tight leading-tight">
+            How It <span className="font-normal text-[#B8734E]">Works.</span>
+          </h2>
 
-                <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-xs bg-[#EEEAE2] border border-[#DED8CE] flex items-center justify-center text-[#B8734E]">
-                    <IconComponent className="w-5 h-5" />
-                  </div>
-
-                  <h3 className="text-lg font-serif font-medium text-[#14243A] group-hover:text-[#B8734E] transition-colors">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-xs text-[#626B75] leading-relaxed font-light">
-                    {step.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#DED8CE] text-[11px] text-[#626B75] font-light leading-relaxed">
-                  {step.detail}
-                </div>
-              </div>
-            );
-          })}
+          <p className="mt-4 text-sm sm:text-base text-[#626B75] leading-relaxed">
+            Our streamlined four-step workflow guarantees effortless ordering, rigorous prepress quality checks, and dependable turnaround.
+          </p>
         </div>
 
-        {/* CTA Strip */}
-        <div className="mt-14 p-6 sm:p-8 bg-[#FFFFFF] border border-[#DED8CE] rounded-xs flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-base font-serif font-medium text-[#14243A]">
-              Ready to start your custom printing project?
+        {/* 4-Step Process Grid */}
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          {fourSteps.map((step, idx) => (
+            <div
+              key={step.number}
+              className="group relative flex flex-col justify-between p-8 rounded-2xl bg-[#FFFFFF] border border-[#DED8CE] transition-all duration-300 hover:bg-[#EEEAE2] hover:border-[#B8734E] hover:shadow-[0_20px_40px_-20px_rgba(20,36,58,0.18)]"
+            >
+              <div>
+                {/* Step Top Bar */}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-[#FAF8F3] border border-[#B8734E]/40 flex items-center justify-center text-[#B8734E] transition-colors group-hover:bg-[#B8734E] group-hover:text-white shadow-2xs">
+                    <step.icon className="w-6 h-6" strokeWidth={1.75} />
+                  </div>
+                  <span className="font-serif text-3xl font-light text-[#DED8CE] group-hover:text-[#B8734E] transition-colors">
+                    {step.number}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-xl font-medium text-[#14243A] transition-colors group-hover:text-[#B8734E]">
+                  {step.title}
+                </h3>
+
+                <p className="mt-1 text-xs font-semibold text-[#B8734E] uppercase tracking-wider">
+                  {step.tagline}
+                </p>
+
+                <p className="mt-3 text-sm text-[#626B75] leading-relaxed font-light">
+                  {step.description}
+                </p>
+              </div>
+
+              {/* Step indicator footer */}
+              <div className="mt-6 pt-4 border-t border-[#DED8CE]/60 flex items-center gap-2 text-xs font-semibold text-[#14243A]">
+                <span className="w-2 h-2 rounded-full bg-[#B8734E]" />
+                <span>Step {idx + 1} of 4</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Action Bar */}
+        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#EEEAE2] border border-[#DED8CE] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-1 text-center md:text-left">
+            <h4 className="font-serif text-lg sm:text-xl font-medium text-[#14243A]">
+              Have Files Ready for Print?
             </h4>
-            <p className="text-xs text-[#626B75] font-light">
-              Submit your specifications and our estimating team will respond promptly.
+            <p className="text-xs sm:text-sm text-[#626B75]">
+              Upload your vector artwork or design files now. We will provide a free file audit and quotation within 2 hours.
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/request-a-quote"
-              className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-wider transition-colors rounded-xs shadow-xs"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#14243A] hover:bg-[#B8734E] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
             >
-              <span>Request a Quote</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Start Your Project</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
+
       </div>
     </section>
   );
