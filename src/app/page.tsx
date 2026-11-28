@@ -1,13 +1,11 @@
 import Hero from "@/components/sections/Hero";
 import StickerTypes from "@/components/sections/StickerTypes";
+import BusinessCardsSection from "@/components/sections/BusinessCardsSection";
+import ServicesGrid from "@/components/sections/ServicesGrid";
 import FeaturedProducts from "@/components/sections/FeaturedProducts";
-import ShowcasesSection from "@/components/sections/ShowcasesSection";
-import FinishesShowcase from "@/components/sections/FinishesShowcase";
-import CapabilitiesSection from "@/components/sections/CapabilitiesSection";
-import HowItWorks from "@/components/sections/HowItWorks";
-import PortfolioPreview from "@/components/sections/PortfolioPreview";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
-import IndustriesSection from "@/components/sections/IndustriesSection";
+import PortfolioPreview from "@/components/sections/PortfolioPreview";
+import HowItWorks from "@/components/sections/HowItWorks";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import FaqSection from "@/components/sections/FaqSection";
 import CtaBanner from "@/components/sections/CtaBanner";
@@ -24,43 +22,37 @@ export default function Home() {
       {organizationSchema && <JsonLd data={organizationSchema} />}
       {faqSchema && <JsonLd data={faqSchema} />}
 
-      {/* 1. Premium Printing Hero */}
+      {/* 3. Hero Section – Full-width edge-to-edge product photography & content */}
       <Hero />
 
-      {/* 2. Sticker Types */}
+      {/* 4. Sticker Printing Section – "Stickers That Make Your Brand Stick." */}
       <StickerTypes />
 
-      {/* 3. Popular Printing Products */}
+      {/* 5. Business Card Printing Section – "First Impressions Start with a Business Card." */}
+      <BusinessCardsSection />
+
+      {/* 6. Our Printing Services – 8-service image-based grid */}
+      <ServicesGrid />
+
+      {/* 7. Featured Products – Modern product showcase */}
       <FeaturedProducts />
 
-      {/* 4. Core Craftsmanship Showcases: Business Cards, Packaging, Stationery */}
-      <ShowcasesSection />
-
-      {/* 5. Luxury Finishes Showcase */}
-      <FinishesShowcase />
-
-      {/* 6. Manufacturing Capabilities */}
-      <CapabilitiesSection />
-
-      {/* 7. How It Works (6-Step Customer Workflow) */}
-      <HowItWorks />
-
-      {/* 8. Featured Portfolio */}
-      <PortfolioPreview />
-
-      {/* 9. Value Pillars & Why Choose Us */}
+      {/* 8. Why Choose Glosprint? – 6 Pillars with clean layout */}
       <WhyChooseUs />
 
-      {/* 10. Industries Served */}
-      <IndustriesSection />
+      {/* 9. Portfolio / Our Recent Work – 6-Project visual gallery */}
+      <PortfolioPreview />
 
-      {/* 11. Customer Testimonials */}
+      {/* 10. How It Works – 4-Step streamlined workflow */}
+      <HowItWorks />
+
+      {/* 11. Testimonials – Verified client feedback */}
       <TestimonialsSection />
 
-      {/* 12. Frequently Asked Questions */}
+      {/* 12. FAQ Section – Stickers, cards, paper stocks & turnaround */}
       <FaqSection />
 
-      {/* 13. Conversion CTA Banner */}
+      {/* 13. Final CTA Section – "Ready to Bring Your Ideas to Print?" */}
       <CtaBanner />
     </>
   );
