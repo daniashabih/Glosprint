@@ -1,5 +1,4 @@
 import { ShieldCheck, Gem, Cpu, Sparkles, Clock, Headphones, CheckCircle2 } from "lucide-react";
-import Link from "next/link";
 
 interface WhyChooseItem {
   icon: typeof ShieldCheck;

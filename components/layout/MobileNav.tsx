@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Phone, MessageSquare, ArrowRight, ChevronRight } from "lucide-react";
 import { headerNav } from "@/data/navigation";
 import { companyInfo } from "@/data/company";
-import { productCategories } from "@/data/categories";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 import Logo from "@/components/ui/Logo";
 

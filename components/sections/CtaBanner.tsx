@@ -1,7 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, MessageSquare, PhoneCall, Sparkles } from "lucide-react";
+import { ArrowRight, MessageSquare, Sparkles } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { companyInfo } from "@/data/company";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 
 export default function CtaBanner() {
