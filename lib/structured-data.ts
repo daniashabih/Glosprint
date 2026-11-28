@@ -147,9 +147,12 @@ export function createProductSchema(product: Product) {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "AED",
-      price: "Contact for Quote",
+      lowPrice: "100",
+      highPrice: "5000",
+      offerCount: "10",
       priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
+      url: `${companyInfo.siteUrl}/products/${product.slug}`,
       seller: {
         "@type": "Organization",
         name: companyInfo.name,
@@ -162,6 +165,7 @@ export function createServiceSchema(service: Service) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    name: service.name,
     serviceType: service.name,
     provider: {
       "@type": "LocalBusiness",

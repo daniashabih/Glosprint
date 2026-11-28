@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/ui/FloatingActions";
 import JsonLd from "@/components/seo/JsonLd";
 import GoogleAnalytics from "@/components/seo/GoogleAnalytics";
+import GoogleTagManager from "@/components/seo/GoogleTagManager";
 import { companyInfo } from "@/data/company";
 import {
   createOrganizationSchema,
@@ -113,6 +114,7 @@ export default function RootLayout({
         <link rel="icon" href="/logo/glosprint-icon.png" />
       </head>
       <body className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-[#D4AF37]/30 selection:text-white">
+        <GoogleTagManager />
         <GoogleAnalytics />
         <JsonLd data={orgSchema} />
         <JsonLd data={localBusinessSchema} />

@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import StickerTypes from "@/components/sections/StickerTypes";
 import BusinessCardsSection from "@/components/sections/BusinessCardsSection";
@@ -12,6 +13,14 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import JsonLd from "@/components/seo/JsonLd";
 import { generalFaqs } from "@/data/home";
 import { createFAQSchema, createOrganizationSchema } from "@/lib/structured-data";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "GLOSPRINT — Premium Printing Press in Dubai | Luxury Printing Services",
+  description:
+    "Dubai's premier luxury printing press. Specializing in bespoke business card printing, custom sticker printing, luxury packaging, brochures, flyers, and corporate stationery with express delivery across Dubai and the UAE.",
+  canonicalPath: "/",
+});
 
 export default function Home() {
   const faqSchema = createFAQSchema(generalFaqs);
