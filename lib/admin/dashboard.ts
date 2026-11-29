@@ -14,7 +14,7 @@ export const DASHBOARD_HOME = "/admin/seo";
 export const DASHBOARD_SETTINGS_HREF = `${DASHBOARD_HOME}/settings#connections`;
 
 /** Flip to true only when the server-side Google clients land in a later phase. */
-export const GOOGLE_INTEGRATIONS_ENABLED = false;
+export const GOOGLE_INTEGRATIONS_ENABLED: boolean = false;
 
 /* -------------------------------------------------------------------------- */
 /* Data sources                                                               */
