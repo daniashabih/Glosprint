@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createSign } from "node:crypto";
+import { SITE_URL } from "@/config/seo";
 
 const SEARCH_CONSOLE_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -10,6 +11,8 @@ const CACHE_TTL_MS = 10 * 60 * 1000;
 const ROW_LIMIT = 100;
 const DAILY_ROW_LIMIT = 500;
 const REPORTING_DELAY_DAYS = 3;
+const SITEMAP_CACHE_TTL_MS = 15 * 60 * 1000;
+const URL_INSPECTION_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 export type GscMetricSet = {
   clicks: number;
@@ -70,9 +73,58 @@ type GoogleRow = {
 
 type GoogleQueryResponse = { rows?: GoogleRow[] };
 type ServiceAccount = { client_email?: string; private_key?: string };
+type SitemapApiResponse = { sitemap?: GoogleSitemap[] };
+type GoogleSitemap = {
+  path?: string;
+  lastSubmitted?: string;
+  lastDownloaded?: string;
+  isPending?: boolean;
+  isSitemapsIndex?: boolean;
+  type?: string;
+  warnings?: number;
+  errors?: number;
+  contents?: Array<{ type?: string; submitted?: number }>;
+};
+type InspectionApiResponse = {
+  inspectionResult?: {
+    inspectionResultLink?: string;
+    indexStatusResult?: {
+      verdict?: string;
+      coverageState?: string;
+      robotsTxtState?: string;
+      indexingState?: string;
+      pageFetchState?: string;
+      lastCrawlTime?: string;
+      googleCanonical?: string;
+      userCanonical?: string;
+      sitemap?: string[];
+      referringUrls?: string[];
+      crawledAs?: string;
+    };
+  };
+};
 
 const reportCache = new Map<string, { expiresAt: number; report: SearchConsoleReport }>();
 const inFlightReports = new Map<string, Promise<SearchConsoleReport>>();
+const sitemapsCache = new Map<
+  string,
+  { expiresAt: number; sitemaps: GoogleSitemap[]; updatedAt: string }
+>();
+const inFlightSitemaps = new Map<
+  string,
+  Promise<{ sitemaps: GoogleSitemap[]; updatedAt: string }>
+>();
+const inspectionCache = new Map<
+  string,
+  { expiresAt: number; result: NonNullable<InspectionApiResponse["inspectionResult"]>; updatedAt: string }
+>();
+const inFlightInspections = new Map<
+  string,
+  Promise<{
+    result: NonNullable<InspectionApiResponse["inspectionResult"]>;
+    updatedAt: string;
+  }>
+>();
 let accessToken: { value: string; expiresAt: number } | undefined;
 
 function parseDate(value: string): Date | null {
@@ -448,5 +500,301 @@ export async function getSearchConsoleReport(
     }
   }
   return pending;
+}
+
+export type SearchConsoleSitemap = {
+  path: string;
+  lastSubmitted: string | null;
+  lastDownloaded: string | null;
+  isPending: boolean;
+  isSitemapsIndex: boolean;
+  type: string | null;
+  warnings: number;
+  errors: number;
+  submitted: number;
+};
+
+export type SearchConsoleUrlInspection = {
+  inspectedUrl: string;
+  verdict: string | null;
+  coverageState: string | null;
+  robotsTxtState: string | null;
+  indexingState: string | null;
+  pageFetchState: string | null;
+  lastCrawlTime: string | null;
+  googleCanonical: string | null;
+  userCanonical: string | null;
+  sitemaps: string[];
+  referringUrls: string[];
+  crawledAs: string | null;
+  inspectionResultLink: string | null;
+  updatedAt: string;
+};
+
+function getConfiguredSearchConsoleSite(): string {
+  const siteUrl = process.env.GSC_SITE_URL?.trim();
+  if (!siteUrl) {
+    throw new SearchConsoleError(
+      "Search Console is not configured. Set GSC_SITE_URL to the verified property URL.",
+      "configuration"
+    );
+  }
+  return siteUrl;
+}
+
+function mapSearchConsoleApiError(status: number, body: unknown): SearchConsoleError {
+  const error =
+    body && typeof body === "object"
+      ? (body as { error?: { message?: string; status?: string; errors?: Array<{ reason?: string }> } })
+          .error
+      : undefined;
+  const reasons = error?.errors?.map((item) => item.reason ?? "") ?? [];
+  if (
+    status === 429 ||
+    error?.status === "RESOURCE_EXHAUSTED" ||
+    reasons.some((reason) =>
+      ["rateLimitExceeded", "userRateLimitExceeded", "quotaExceeded"].includes(reason)
+    )
+  ) {
+    return new SearchConsoleError(
+      "The Search Console API quota was reached. Wait before requesting another sitemap or URL inspection.",
+      "quota"
+    );
+  }
+  if (
+    status === 403 &&
+    reasons.some((reason) => ["accessNotConfigured", "serviceDisabled"].includes(reason))
+  ) {
+    return new SearchConsoleError(
+      "Enable the Google Search Console API in the Google Cloud project used by this service account.",
+      "configuration"
+    );
+  }
+  if (status === 403) {
+    return new SearchConsoleError(
+      "The service account does not have permission to read this Search Console property.",
+      "permission"
+    );
+  }
+  if (status === 400) {
+    return new SearchConsoleError(
+      "Search Console rejected the sitemap or URL inspection request.",
+      "invalid_request"
+    );
+  }
+  return new SearchConsoleError(
+    "Search Console could not complete the indexing request.",
+    "upstream"
+  );
+}
+
+async function requestSearchConsoleApi<T>(
+  url: string,
+  token: string,
+  body?: Record<string, string>
+): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: body ? "POST" : "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(body ? { "Content-Type": "application/json" } : {}),
+      },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch {
+    throw new SearchConsoleError("Could not reach the Search Console API.", "upstream");
+  }
+
+  if (!response.ok) {
+    let responseBody: unknown;
+    try {
+      responseBody = await response.json();
+    } catch {
+      responseBody = null;
+    }
+    throw mapSearchConsoleApiError(response.status, responseBody);
+  }
+
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new SearchConsoleError(
+      "Search Console returned an unreadable indexing response.",
+      "upstream"
+    );
+  }
+}
+
+function pruneCache<T>(cache: Map<string, { expiresAt: number }>, limit: number): void {
+  const now = Date.now();
+  for (const [key, value] of cache) {
+    if (value.expiresAt <= now) cache.delete(key);
+  }
+  while (cache.size > limit) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey === undefined) break;
+    cache.delete(oldestKey);
+  }
+}
+
+export async function getSearchConsoleSitemaps(): Promise<{
+  siteUrl: string;
+  sitemaps: SearchConsoleSitemap[];
+  updatedAt: string;
+}> {
+  const siteUrl = getConfiguredSearchConsoleSite();
+  const cached = sitemapsCache.get(siteUrl);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { siteUrl, sitemaps: cached.sitemaps as SearchConsoleSitemap[], updatedAt: cached.updatedAt };
+  }
+
+  let pending = inFlightSitemaps.get(siteUrl);
+  if (!pending) {
+    pending = (async () => {
+      const token = await getAccessToken();
+      const response = await requestSearchConsoleApi<SitemapApiResponse>(
+        `${API_BASE}/${encodeURIComponent(siteUrl)}/sitemaps`,
+        token
+      );
+      const sitemaps = (response.sitemap ?? []).map((sitemap) => ({
+        path: sitemap.path ?? "",
+        lastSubmitted: sitemap.lastSubmitted ?? null,
+        lastDownloaded: sitemap.lastDownloaded ?? null,
+        isPending: sitemap.isPending ?? false,
+        isSitemapsIndex: sitemap.isSitemapsIndex ?? false,
+        type: sitemap.type ?? null,
+        warnings: sitemap.warnings ?? 0,
+        errors: sitemap.errors ?? 0,
+        submitted: (sitemap.contents ?? []).reduce(
+          (total, content) => total + (content.submitted ?? 0),
+          0
+        ),
+      }));
+      return { sitemaps, updatedAt: new Date().toISOString() };
+    })();
+    inFlightSitemaps.set(siteUrl, pending);
+    try {
+      const result = await pending;
+      pruneCache(sitemapsCache, 50);
+      sitemapsCache.set(siteUrl, {
+        ...result,
+        expiresAt: Date.now() + SITEMAP_CACHE_TTL_MS,
+      });
+      return { siteUrl, ...result };
+    } finally {
+      inFlightSitemaps.delete(siteUrl);
+    }
+  }
+
+  const result = await pending;
+  return { siteUrl, ...result };
+}
+
+function resolveInspectionUrl(value: string): string {
+  let url: URL;
+  try {
+    url = new URL(value, SITE_URL);
+  } catch {
+    throw new SearchConsoleError("Enter a valid URL to inspect.", "invalid_request");
+  }
+  if (
+    url.protocol !== "https:" ||
+    url.origin !== new URL(SITE_URL).origin ||
+    url.username ||
+    url.password
+  ) {
+    throw new SearchConsoleError(
+      `URL inspection is limited to HTTPS pages on ${new URL(SITE_URL).host}.`,
+      "invalid_request"
+    );
+  }
+  url.hash = "";
+  return url.toString();
+}
+
+export async function inspectSearchConsoleUrl(value: string): Promise<SearchConsoleUrlInspection> {
+  const siteUrl = getConfiguredSearchConsoleSite();
+  const inspectedUrl = resolveInspectionUrl(value);
+  const cacheKey = `${siteUrl}:${inspectedUrl}`;
+  const cached = inspectionCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { inspectedUrl, ...cached.result, updatedAt: cached.updatedAt };
+  }
+
+  let pending = inFlightInspections.get(cacheKey);
+  if (!pending) {
+    pending = (async () => {
+      const token = await getAccessToken();
+      const response = await requestSearchConsoleApi<InspectionApiResponse>(
+        "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+        token,
+        { inspectionUrl: inspectedUrl, siteUrl, languageCode: "en" }
+      );
+      const result = response.inspectionResult;
+      if (!result) {
+        throw new SearchConsoleError(
+          "Search Console returned no URL inspection result.",
+          "upstream"
+        );
+      }
+      return {
+        result,
+        updatedAt: new Date().toISOString(),
+      };
+    })();
+    inFlightInspections.set(cacheKey, pending);
+    try {
+      const fetched = await pending;
+      pruneCache(inspectionCache, 100);
+      const status = fetched.result.indexStatusResult;
+      const result: SearchConsoleUrlInspection = {
+        inspectedUrl,
+        verdict: status?.verdict ?? null,
+        coverageState: status?.coverageState ?? null,
+        robotsTxtState: status?.robotsTxtState ?? null,
+        indexingState: status?.indexingState ?? null,
+        pageFetchState: status?.pageFetchState ?? null,
+        lastCrawlTime: status?.lastCrawlTime ?? null,
+        googleCanonical: status?.googleCanonical ?? null,
+        userCanonical: status?.userCanonical ?? null,
+        sitemaps: status?.sitemap ?? [],
+        referringUrls: status?.referringUrls ?? [],
+        crawledAs: status?.crawledAs ?? null,
+        inspectionResultLink: fetched.result.inspectionResultLink ?? null,
+        updatedAt: fetched.updatedAt,
+      };
+      inspectionCache.set(cacheKey, {
+        result: fetched.result,
+        updatedAt: fetched.updatedAt,
+        expiresAt: Date.now() + URL_INSPECTION_CACHE_TTL_MS,
+      });
+      return result;
+    } finally {
+      inFlightInspections.delete(cacheKey);
+    }
+  }
+
+  const fetched = await pending;
+  const status = fetched.result.indexStatusResult;
+  return {
+    inspectedUrl,
+    verdict: status?.verdict ?? null,
+    coverageState: status?.coverageState ?? null,
+    robotsTxtState: status?.robotsTxtState ?? null,
+    indexingState: status?.indexingState ?? null,
+    pageFetchState: status?.pageFetchState ?? null,
+    lastCrawlTime: status?.lastCrawlTime ?? null,
+    googleCanonical: status?.googleCanonical ?? null,
+    userCanonical: status?.userCanonical ?? null,
+    sitemaps: status?.sitemap ?? [],
+    referringUrls: status?.referringUrls ?? [],
+    crawledAs: status?.crawledAs ?? null,
+    inspectionResultLink: fetched.result.inspectionResultLink ?? null,
+    updatedAt: fetched.updatedAt,
+  };
 }
 
