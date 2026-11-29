@@ -31,12 +31,14 @@ export default async function SettingsPage() {
 
   const connections = DATA_SOURCE_ORDER.map((sourceId) => {
     const source = DATA_SOURCES[sourceId];
+    const envVars = source.envVars.map((name) => ({
+      name,
+      present: Boolean(process.env[name]?.trim()),
+    }));
     return {
       source,
-      envVars: source.envVars.map((name) => ({
-        name,
-        present: Boolean(process.env[name]?.trim()),
-      })),
+      envVars,
+      configured: envVars.every((envVar) => envVar.present),
     };
   });
 
@@ -55,12 +57,15 @@ export default async function SettingsPage() {
         status={GOOGLE_INTEGRATIONS_ENABLED ? "connected" : "not-connected"}
       >
         <ul className="divide-y divide-[#1F1F23]">
-          {connections.map(({ source, envVars }) => (
+          {connections.map(({ source, envVars, configured }) => (
             <li key={source.id} className="py-5 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-xs font-medium text-white">{source.label}</p>
-                  <StatusPill status="not-connected" />
+                  <StatusPill
+                    status={configured ? "pending" : "not-connected"}
+                    label={configured ? "Configured" : undefined}
+                  />
                 </div>
                 <span className="text-[9px] uppercase tracking-[0.14em] text-[#52525B]">
                   Server-side only

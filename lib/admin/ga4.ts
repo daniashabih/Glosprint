@@ -759,7 +759,7 @@ async function fetchReport(
       orderBy: { metric: "totalUsers", desc: true },
     }),
     runReport(token, propertyId, current, {
-      dimensions: ["country", "city"],
+      dimensions: ["city", "country"],
       metrics: ["totalUsers", "sessions"],
       limit: TABLE_ROW_LIMIT,
       orderBy: { metric: "totalUsers", desc: true },
