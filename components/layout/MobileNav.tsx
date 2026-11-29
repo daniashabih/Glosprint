@@ -8,6 +8,7 @@ import { headerNav } from "@/data/navigation";
 import { companyInfo } from "@/data/company";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 import Logo from "@/components/ui/Logo";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -184,6 +185,7 @@ export default function MobileNav() {
           <div className="pt-5 border-t border-[#27272A] space-y-3">
             <a
               href={`tel:${companyInfo.phone}`}
+              onClick={() => trackPhoneClick("mobile_nav_drawer", companyInfo.phone)}
               data-analytics-location="mobile_nav_drawer"
               className="flex items-center gap-3 text-xs text-[#A1A1AA] hover:text-[#D4AF37] min-h-[40px] transition-colors"
             >
@@ -194,6 +196,7 @@ export default function MobileNav() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("mobile_nav_drawer", "Chat on WhatsApp")}
               data-analytics-location="mobile_nav_drawer"
               className="flex items-center gap-3 text-xs text-[#D4AF37] font-medium hover:text-white min-h-[40px] transition-colors"
             >

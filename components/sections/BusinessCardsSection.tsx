@@ -85,30 +85,30 @@ const businessCardCards: BusinessCardType[] = [
 
 export default function BusinessCardsSection() {
   return (
-    <section className="bg-[#0D0D10] py-20 md:py-28 border-b border-[#27272A]" id="business-cards-section">
+    <section className="bg-[#0D0D10] py-14 sm:py-20 md:py-28 border-b border-[#27272A]" id="business-cards-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
+            <span className="text-[10px] xs:text-[11px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#D4AF37]">
               Bespoke Corporate Cards
             </span>
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
           </div>
 
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+          <h2 className="mt-3 sm:mt-4 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             Luxury Business Card Printing in Dubai: <span className="font-normal text-[#D4AF37]">Prestige Cards.</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-xs xs:text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
             Make every executive introduction memorable with professionally printed luxury business cards tailored to your brand in Dubai and across the UAE.
           </p>
         </div>
 
         {/* 6 Realistic Business Card Photography Cards */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {businessCardCards.map((card) => (
             <Link
               key={card.id}
@@ -147,23 +147,23 @@ export default function BusinessCardsSection() {
               </div>
 
               {/* Card Details */}
-              <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between bg-[#141416]">
+              <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-1 justify-between bg-[#141416]">
                 <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-white transition-colors group-hover:text-[#D4AF37]">
+                  <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-medium text-white transition-colors group-hover:text-[#D4AF37]">
                     {card.name}
                   </h3>
 
-                  <p className="text-xs font-semibold text-[#D4AF37] uppercase tracking-wider mt-1.5 mb-3">
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#D4AF37] uppercase tracking-wider mt-1.5 mb-2.5">
                     {card.finishType}
                   </p>
 
-                  <p className="text-sm text-[#A1A1AA] leading-relaxed font-light mb-5">
+                  <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-light mb-4 sm:mb-5">
                     {card.description}
                   </p>
                 </div>
 
                 {/* Specification Highlights */}
-                <div className="pt-4 border-t border-[#27272A]/60 space-y-1.5">
+                <div className="pt-3.5 sm:pt-4 border-t border-[#27272A]/60 space-y-1.5">
                   {card.features.map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-2 text-xs text-[#A1A1AA]">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
@@ -173,7 +173,7 @@ export default function BusinessCardsSection() {
                 </div>
 
                 {/* Card Action Link */}
-                <div className="mt-6 pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
+                <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
                   <span>Explore {card.name} Finishes</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
                 </div>
@@ -183,7 +183,7 @@ export default function BusinessCardsSection() {
         </div>
 
         {/* Finishing Swatch Bar */}
-        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#141416] border border-[#27272A] flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl bg-[#141416] border border-[#27272A] flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6 shadow-sm">
           <div className="space-y-1 text-center lg:text-left">
             <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
               <Sparkles className="w-4 h-4" />
@@ -192,18 +192,18 @@ export default function BusinessCardsSection() {
             <h4 className="font-serif text-lg sm:text-xl font-medium text-white">
               Experience Our 350-700 GSM Cardstocks in Person
             </h4>
-            <p className="text-xs sm:text-sm text-[#A1A1AA]">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] font-light">
               Request our luxury print swatch kit delivered to your Dubai office, featuring hot foil samples, spot UV, and edge gilding.
             </p>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto">
             <Link
               href="/request-a-quote?category=business-cards"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] gap-2 px-6 py-3.5 rounded-full bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md text-center"
             >
               <span>Order Business Cards</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>

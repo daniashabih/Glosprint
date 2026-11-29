@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   MapPin,
@@ -11,6 +13,7 @@ import Logo from "@/components/ui/Logo";
 import { companyInfo } from "@/data/company";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 import CookieSettingsButton from "@/components/seo/CookieSettingsButton";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 
 const quickLinks = [
   { title: "Home", href: "/" },
@@ -63,6 +66,7 @@ export default function Footer() {
                 <p className="text-xs uppercase tracking-wider font-bold text-[#A1A1AA]">Direct Consultation</p>
                 <a
                   href={`tel:${companyInfo.phone}`}
+                  onClick={() => trackPhoneClick("footer_highlight", companyInfo.phone)}
                   data-analytics-location="footer_highlight"
                   className="text-sm font-medium text-white hover:text-[#D4AF37] transition-colors"
                 >
@@ -81,6 +85,7 @@ export default function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("footer_highlight", "Chat on WhatsApp")}
                   data-analytics-location="footer_highlight"
                   className="text-sm font-semibold text-[#D4AF37] hover:text-[#AA7C11] transition-colors flex items-center gap-1.5"
                 >
@@ -232,6 +237,7 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <a
                   href={`tel:${companyInfo.phone}`}
+                  onClick={() => trackPhoneClick("footer_contact_list", companyInfo.phone)}
                   data-analytics-location="footer_contact_list"
                   className="text-white hover:text-[#D4AF37] font-medium transition-colors"
                 >

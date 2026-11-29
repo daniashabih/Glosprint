@@ -147,25 +147,25 @@ export default function StickerTypes() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between bg-[#141416]">
+              <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-1 justify-between bg-[#141416]">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-white transition-colors group-hover:text-[#D4AF37]">
+                    <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-medium text-white transition-colors group-hover:text-[#D4AF37]">
                       {item.name}
                     </h3>
                   </div>
 
-                  <p className="text-xs font-semibold text-[#D4AF37] uppercase tracking-wider mb-2.5">
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#D4AF37] uppercase tracking-wider mb-2">
                     {item.tagline}
                   </p>
 
-                  <p className="text-sm text-[#A1A1AA] leading-relaxed font-light mb-5">
+                  <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-light mb-4 sm:mb-5">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Feature Checklist */}
-                <div className="pt-4 border-t border-[#27272A]/60 space-y-1.5">
+                <div className="pt-3.5 sm:pt-4 border-t border-[#27272A]/60 space-y-1.5">
                   {item.features.map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-2 text-xs text-[#A1A1AA]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
@@ -175,7 +175,7 @@ export default function StickerTypes() {
                 </div>
 
                 {/* Card Action Link */}
-                <div className="mt-6 pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
+                <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
                   <span>Explore {item.name} Options</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
                 </div>
@@ -185,23 +185,23 @@ export default function StickerTypes() {
         </div>
 
         {/* Sticker Printing Capabilities Strip */}
-        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-[#0D0D10] border border-[#27272A] flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl bg-[#0D0D10] border border-[#27272A] flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1 text-center md:text-left">
             <h4 className="font-serif text-lg sm:text-xl font-medium text-white">
               Need Custom Die-Cut Shapes or Foil Accents on Stickers?
             </h4>
-            <p className="text-xs sm:text-sm text-[#A1A1AA]">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] font-light">
               Upload any vector logo or graphic. We provide free instant digital cut-line proofing within 2 hours.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
             <Link
               href="/request-a-quote?category=stickers"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] gap-2 px-6 py-3 rounded-full bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm text-center"
             >
               <span>Instant Sticker Quote</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>

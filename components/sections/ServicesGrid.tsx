@@ -89,30 +89,30 @@ const printingServices: PrintingServiceItem[] = [
 
 export default function ServicesGrid() {
   return (
-    <section className="bg-[#050505] py-20 md:py-28 border-b border-[#27272A]" id="services-section">
+    <section className="bg-[#050505] py-14 sm:py-20 md:py-28 border-b border-[#27272A]" id="services-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
+            <span className="text-[10px] xs:text-[11px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#D4AF37]">
               Our Printing Services
             </span>
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
           </div>
 
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+          <h2 className="mt-3 sm:mt-4 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             Commercial &amp; Luxury <span className="font-normal text-[#D4AF37]">Printing Services in Dubai.</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-xs xs:text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
             Every service is engineered with German press precision, premium paper stocks, and master artisan finishing to elevate your brand presence in Dubai and beyond.
           </p>
         </div>
 
         {/* 8-Card Image-Based Services Grid */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 xl:gap-8">
           {printingServices.map((service) => (
             <div
               key={service.id}
@@ -170,13 +170,13 @@ export default function ServicesGrid() {
         </div>
 
         {/* Bottom Banner */}
-        <div className="mt-14 text-center">
+        <div className="mt-10 sm:mt-14 text-center">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 sm:py-4 bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-center"
           >
             <span>View All 15 Printing Services</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 

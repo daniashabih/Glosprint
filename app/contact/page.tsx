@@ -22,9 +22,9 @@ import { buildMetadata } from "@/lib/seo";
 import { createContactPageSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Us | GLOSPRINT — Printing Press Dubai, Al Quoz 3",
+  title: "Contact GLOSPRINT | Printing Press in Dubai, UAE",
   description:
-    "Contact GLOSPRINT in Dubai for quotations and consultations. Located in Al Quoz Industrial 3. Call +971 4 345 8921 or message our WhatsApp team. Express delivery across UAE.",
+    "Contact GLOSPRINT in Al Quoz, Dubai for commercial print quotes and paper consultations. Call +971 4 345 8921 or chat on WhatsApp. Visit our showroom.",
   canonicalPath: "/contact",
   keywords: [
     "Contact Printing Press Dubai",
@@ -55,7 +55,7 @@ export default function ContactPage() {
               Dubai Production Facility &amp; Consultations
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Contact GLOSPRINT
+              Contact GLOSPRINT: Printing Press in Al Quoz, Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Visit our Al Quoz industrial printing atelier, schedule an executive paper consultation, or submit your specifications for immediate trade quotation across Dubai and the UAE.

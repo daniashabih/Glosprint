@@ -53,18 +53,18 @@ export default function AboutPage() {
   return (
     <>
       {/* Page Header */}
-      <div className="bg-[#0D0D10] border-b border-[#27272A] py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#0D0D10] border-b border-[#27272A] py-10 sm:py-14 md:py-20">
+        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: "About Us", url: "/about" }]} />
           
           <div className="mt-6 max-w-3xl">
-            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#D4AF37]">
+            <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-semibold text-[#D4AF37]">
               Our Heritage & Vision
             </span>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
+            <h1 className="mt-3 text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
               Luxury Printing Press in Dubai: The GLOSPRINT Atelier
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Founded in Dubai, GLOSPRINT was conceived to bridge the divide between industrial manufacturing efficiency and bespoke haute-couture print craftsmanship.
             </p>
           </div>
@@ -72,14 +72,14 @@ export default function AboutPage() {
       </div>
 
       {/* Brand Story Section */}
-      <section className="py-20 md:py-28 bg-[#050505] border-b border-[#27272A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
+      <section className="py-14 sm:py-20 md:py-28 bg-[#050505] border-b border-[#27272A]">
+        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#D4AF37]">
                 The Atelier Story
               </span>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif text-white leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light font-serif text-white leading-tight">
                 Crafting Physical Distinction in a Digital World
               </h2>
               <div className="space-y-4 text-[#A1A1AA] text-sm sm:text-base leading-relaxed font-light">
@@ -94,11 +94,11 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="pt-4 flex flex-wrap gap-4">
-                <Button href="/services" variant="primary" size="md">
+              <div className="pt-2 sm:pt-4 flex flex-col xs:flex-row gap-3 sm:gap-4">
+                <Button href="/services" variant="primary" size="md" className="w-full xs:w-auto">
                   Explore Services
                 </Button>
-                <Button href="/portfolio" variant="secondary" size="md">
+                <Button href="/portfolio" variant="secondary" size="md" className="w-full xs:w-auto">
                   View Our Work
                 </Button>
               </div>

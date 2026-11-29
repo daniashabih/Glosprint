@@ -6,15 +6,17 @@ import HowItWorks from "@/components/sections/HowItWorks";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Request a Custom Printing Quotation",
+  title: "Request a Print Quote Dubai | Trade Pricing | GLOSPRINT",
   description:
-    "Request an instant custom quotation for luxury business cards, rigid boxes, packaging, brochures, corporate stationery, and large format printing in Dubai.",
+    "Request an instant custom print quote in Dubai. Itemized pricing for business cards, rigid boxes, packaging, brochures & signage. Fast WhatsApp response.",
   canonicalPath: "/request-a-quote",
   keywords: [
     "Printing Quotation Dubai",
     "Instant Print Quote UAE",
     "Luxury Printing Estimate",
     "Custom Packaging Pricing Dubai",
+    "Commercial Print Rates Dubai",
+    "Online Print Quote UAE",
   ],
 });
 
@@ -31,7 +33,7 @@ export default function RequestAQuotePage() {
               Fast Quotation System
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Request a Print Quote
+              Request a Custom Printing Quote in Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Select your printing specifications, materials, and finishes below. Receive itemized pricing directly via WhatsApp or official email.
