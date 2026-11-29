@@ -1,6 +1,108 @@
 import { companyInfo } from "@/data/company";
 import { FAQ, Service, BlogPost, Product } from "@/types";
 
+const MONTH_NAMES = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
+
+function monthFromName(name: string): number | undefined {
+  const key = name.toLowerCase();
+  const full = MONTH_NAMES.indexOf(key);
+  if (full !== -1) return full;
+  const abbreviated = MONTH_NAMES.findIndex((month) => month.slice(0, 3) === key);
+  return abbreviated === -1 ? undefined : abbreviated;
+}
+
+/**
+ * Builds a real calendar date in UTC and rejects impossible values (e.g. Feb 30).
+ */
+function toCalendarIso(year: number, month: number, day: number): string | undefined {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) {
+    return undefined;
+  }
+  if (month < 0 || month > 11 || day < 1 || day > 31) {
+    return undefined;
+  }
+
+  const date = new Date(Date.UTC(year, month, day));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month ||
+    date.getUTCDate() !== day
+  ) {
+    return undefined;
+  }
+
+  const paddedMonth = String(month + 1).padStart(2, "0");
+  const paddedDay = String(day).padStart(2, "0");
+  return `${year}-${paddedMonth}-${paddedDay}`;
+}
+
+/**
+ * Normalizes a stored publication date to an ISO 8601 calendar date (YYYY-MM-DD).
+ *
+ * data/blog.ts keeps publication dates in their human-readable form
+ * ("October 14, 2026") because that exact string is what the article pages
+ * render. Schema.org requires ISO 8601, so the conversion happens here rather
+ * than in the editorial data. Dates are never shifted: the calendar day is
+ * preserved and evaluated in UTC to avoid timezone drift.
+ *
+ * Returns undefined for missing or unparseable input so callers can omit the
+ * property instead of emitting an invalid value.
+ */
+export function toIsoDate(value?: string | Date | null): string | undefined {
+  if (!value) return undefined;
+
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return undefined;
+    return toCalendarIso(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate());
+  }
+
+  const raw = value.trim();
+  if (!raw) return undefined;
+
+  // ISO 8601 date, optionally followed by a time / offset component
+  const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/);
+  if (isoMatch) {
+    return toCalendarIso(
+      Number(isoMatch[1]),
+      Number(isoMatch[2]) - 1,
+      Number(isoMatch[3])
+    );
+  }
+
+  // Human-readable forms: "October 14, 2026" / "Oct 14, 2026" / "14 October 2026"
+  const monthFirst = raw.match(/^([A-Za-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/);
+  if (monthFirst) {
+    const month = monthFromName(monthFirst[1]);
+    if (month === undefined) return undefined;
+    return toCalendarIso(Number(monthFirst[3]), month, Number(monthFirst[2]));
+  }
+
+  const dayFirst = raw.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\.?,?\s+(\d{4})$/);
+  if (dayFirst) {
+    const month = monthFromName(dayFirst[2]);
+    if (month === undefined) return undefined;
+    return toCalendarIso(Number(dayFirst[3]), month, Number(dayFirst[1]));
+  }
+
+  // Last resort: anything the runtime can parse
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return toCalendarIso(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate());
+}
+
 /**
  * Generates WebSite structured data with SearchAction for Sitelinks Searchbox.
  */
@@ -379,6 +481,9 @@ export function createArticleSchema(post: BlogPost) {
     ? post.image
     : `${companyInfo.siteUrl}${post.image.startsWith("/") ? post.image : `/${post.image}`}`;
 
+  // Schema.org requires ISO 8601; the stored dates are human-readable.
+  const publishedDate = toIsoDate(post.publishDate) ?? toIsoDate(post.date);
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -386,8 +491,8 @@ export function createArticleSchema(post: BlogPost) {
     headline: post.title,
     description: post.excerpt,
     image: postImage,
-    datePublished: post.publishDate,
-    dateModified: post.publishDate,
+    // Omitted entirely when the stored date is missing or unparseable.
+    ...(publishedDate ? { datePublished: publishedDate, dateModified: publishedDate } : {}),
     author: {
       "@type": "Person",
       name: post.author.name,
