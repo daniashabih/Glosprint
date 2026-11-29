@@ -123,8 +123,5 @@ export default function WhyChooseUs() {
 
       </div>
     </section>
-
-      </div>
-    </section>
   );
 }
