@@ -1,16 +1,19 @@
+import DashboardShell from "@/components/admin/DashboardShell";
 import { requireAdminSession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 
 export default async function SeoDashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireAdminSession();
+  const session = await requireAdminSession();
 
   return (
-    <AdminShell currentPath="/admin/seo">
+    <DashboardShell
+      user={{ email: session.email, name: session.name }}
+      lastUpdated={null}
+    >
       {children}
-    </AdminShell>
+    </DashboardShell>
   );
 }

@@ -37,7 +37,7 @@ export const DATA_SOURCES: Record<DataSourceId, DataSourceDefinition> = {
     label: "Google Search Console",
     shortLabel: "Search Console",
     summary:
-      "Queries, impressions, click-through rate, average position and indexing data for the verified Glosprint property.",
+      "Clicks, impressions, click-through rate, average position, queries, pages, countries, devices and daily trends for the verified property.",
     envVars: ["GOOGLE_SERVICE_ACCOUNT_JSON_BASE64", "GSC_SITE_URL"],
     setupSteps: [
       "Create a Google Cloud service account and enable the Search Console API.",
@@ -81,6 +81,7 @@ export const DATA_SOURCE_ORDER: readonly DataSourceId[] = ["gsc", "ga4", "psi"];
 
 export type DashboardSectionId =
   | "overview"
+  | "search-console"
   | "performance"
   | "keywords"
   | "pages"
@@ -98,6 +99,7 @@ export interface DashboardNavItem {
 
 export const DASHBOARD_NAV: readonly DashboardNavItem[] = [
   { id: "overview", label: "Overview", href: DASHBOARD_HOME },
+  { id: "search-console", label: "Search Console", href: `${DASHBOARD_HOME}/search-console` },
   { id: "performance", label: "Search Performance", href: `${DASHBOARD_HOME}/search-performance` },
   { id: "keywords", label: "Keywords", href: `${DASHBOARD_HOME}/keywords` },
   { id: "pages", label: "Pages", href: `${DASHBOARD_HOME}/pages` },

@@ -91,7 +91,9 @@ export default function DataTable<Row>({
                   >
                     {column.render
                       ? column.render(row)
-                      : String((row as Record<string, unknown>)[column.key] ?? "—")}
+                      : String(
+                          (row as unknown as Record<string, unknown>)[column.key] ?? "—"
+                        )}
                   </td>
                 ))}
               </tr>

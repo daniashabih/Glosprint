@@ -29,7 +29,7 @@ const PLOT_WIDTH = WIDTH - PADDING.left - PADDING.right;
 const PLOT_HEIGHT = HEIGHT - PADDING.top - PADDING.bottom;
 const BASELINE = PADDING.top + PLOT_HEIGHT;
 
-function useCoordinates(points: readonly ChartPoint[], min: number, span: number) {
+function toCoordinates(points: readonly ChartPoint[], min: number, span: number) {
   return points.map((point, index) => ({
     x:
       PADDING.left +
@@ -70,9 +70,7 @@ function LineChart({
   const span = max - min || 1;
 
   const firstSeries = series[0];
-  const firstCoordinates = firstSeries
-    ? useCoordinates(firstSeries.points, min, span)
-    : [];
+  const firstCoordinates = firstSeries ? toCoordinates(firstSeries.points, min, span) : [];
   const ticks = firstSeries?.points ?? [];
   const tickIndexes =
     ticks.length <= 1 ? [0] : [0, Math.floor((ticks.length - 1) / 2), ticks.length - 1];
@@ -92,7 +90,7 @@ function LineChart({
       )}
       {series.map((item, index) => {
         const color = item.color ?? CHART_COLORS[index % CHART_COLORS.length];
-        const coordinates = useCoordinates(item.points, min, span);
+        const coordinates = toCoordinates(item.points, min, span);
         return (
           <g key={item.label}>
             <polyline

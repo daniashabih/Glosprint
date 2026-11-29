@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, PlugZap } from "lucide-react";
+import { ArrowRight, PlugZap } from "lucide-react";
 import {
   DASHBOARD_SETTINGS_HREF,
   DATA_SOURCES,
@@ -8,14 +8,14 @@ import {
 import { StatusPill } from "./Panel";
 
 const SOURCE_STATUS = {
-  gsc: { status: "not-connected" as const, href: "/admin/seo/search-performance" },
+  gsc: { status: "pending" as const, href: "/admin/seo/search-console", label: "Open report" },
   ga4: { status: "not-connected" as const, href: "/admin/seo/analytics" },
   psi: { status: "not-connected" as const, href: "/admin/seo/pagespeed" },
 };
 
 /**
- * Overview banner that states plainly that Google data is not connected and
- * links each source to its section and to the setup checklist.
+ * The Search Console integration has its own live report; other source cards
+ * remain empty until their separate integrations are configured.
  */
 export default function ConnectionSummary() {
   return (
@@ -29,12 +29,12 @@ export default function ConnectionSummary() {
         </span>
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
-            Google data is not connected
+            Search Console reporting is available
           </p>
           <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-[#A1A1AA]">
-            Every card, chart and table shows a placeholder until Search Console,
-            GA4 and PageSpeed Insights are linked. Nothing on this dashboard is
-            estimated or simulated.
+            Open the Search Console report for real Google search performance.
+            Configure its server-side credentials and property access if setup
+            is still required. GA4 and PageSpeed remain separate integrations.
           </p>
         </div>
       </div>
@@ -47,7 +47,11 @@ export default function ConnectionSummary() {
             className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#0A0A0C] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-[#A1A1AA] transition-colors hover:border-[#D4AF37]/40 hover:text-[#F3E5AB]"
           >
             {DATA_SOURCES[source].shortLabel}
-            <StatusPill status="not-connected" className="border-0 bg-transparent px-0" />
+            <StatusPill
+              status={SOURCE_STATUS[source].status}
+              label={source === "gsc" ? SOURCE_STATUS.gsc.label : undefined}
+              className="border-0 bg-transparent px-0"
+            />
           </Link>
         ))}
         <Link
@@ -59,27 +63,5 @@ export default function ConnectionSummary() {
         </Link>
       </div>
     </section>
-  );
-}
-
-export function SitemapLinks() {
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      {[
-        { href: "/sitemap.xml", label: "/sitemap.xml" },
-        { href: "/robots.txt", label: "/robots.txt" },
-      ].map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-xs border border-[#27272A] bg-[#141416] px-2.5 py-1.5 font-mono text-[11px] text-[#A1A1AA] transition-colors hover:border-[#D4AF37]/40 hover:text-[#F3E5AB]"
-        >
-          {item.label}
-          <ExternalLink className="h-3 w-3" aria-hidden />
-        </a>
-      ))}
-    </div>
   );
 }

@@ -1,134 +1,169 @@
 import type { Metadata } from "next";
-import { Check, Mail, ShieldCheck, Sparkles } from "lucide-react";
-import { requireAdminSession } from "@/lib/admin/auth";
+import ChartPanel from "@/components/admin/dashboard/ChartPanel";
+import ConnectionSummary from "@/components/admin/dashboard/ConnectionSummary";
+import DataTable from "@/components/admin/dashboard/DataTable";
+import MetricGrid from "@/components/admin/dashboard/MetricGrid";
+import PageHeader from "@/components/admin/dashboard/PageHeader";
+import Panel from "@/components/admin/dashboard/Panel";
+import {
+  IMPROVEMENT_COLUMNS,
+  IMPROVEMENT_ROWS,
+  LANDING_PAGE_COLUMNS,
+  LANDING_PAGE_ROWS,
+  QUERY_COLUMNS,
+  QUERY_ROWS,
+  SERVICE_PAGE_COLUMNS,
+  SERVICE_PAGE_ROWS,
+} from "@/components/admin/dashboard/tables";
+import {
+  DASHBOARD_SETTINGS_HREF,
+  OVERVIEW_METRICS,
+  getDateRangeLabel,
+  parseDateRange,
+  type DashboardSearchParams,
+} from "@/lib/admin/dashboard";
 
-export const metadata: Metadata = {
-  title: "Overview",
-  robots: { index: false, follow: false, nocache: true },
-};
+export const metadata: Metadata = { title: "Overview" };
 
-const STATUS = [
-  {
-    label: "Authentication",
-    value: "Active",
-    detail:
-      "Google OAuth sign-in restricted to the administrator allowlist. No registration, no stored passwords.",
-    done: true,
-  },
-  {
-    label: "Route protection",
-    value: "Active",
-    detail:
-      "Proxy gate on /admin and /api/admin, re-checked in the admin layout and in every admin API route.",
-    done: true,
-  },
-  {
-    label: "Search Console",
-    value: "Phase 2",
-    detail: "Requires GOOGLE_SERVICE_ACCOUNT_JSON_BASE64 and GSC_SITE_URL.",
-    done: false,
-  },
-  {
-    label: "GA4 analytics",
-    value: "Phase 2",
-    detail: "Requires GA4_PROPERTY_ID and the service account added as a Viewer.",
-    done: false,
-  },
-  {
-    label: "Core Web Vitals",
-    value: "Phase 4",
-    detail: "Requires PAGESPEED_API_KEY.",
-    done: false,
-  },
-];
+const CONNECT_GSC = { label: "Connect Search Console", href: DASHBOARD_SETTINGS_HREF };
 
-function formatExpiry(expiresAt: number): string {
-  if (!expiresAt) return "On session end";
-  const date = new Date(expiresAt);
-  const timeZone = process.env.SEO_DASHBOARD_TZ || "Asia/Dubai";
-  try {
-    return new Intl.DateTimeFormat("en-AE", {
-      dateStyle: "medium",
-      timeStyle: "short",
-      timeZone,
-    }).format(date);
-  } catch {
-    return date.toISOString().replace("T", " ").slice(0, 16) + " UTC";
-  }
+function GroupHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#52525B]">
+      {children}
+    </h2>
+  );
 }
 
-export default async function SeoOverviewPage() {
-  const session = await requireAdminSession();
+export default async function SeoOverviewPage({
+  searchParams,
+}: {
+  searchParams: DashboardSearchParams;
+}) {
+  const range = parseDateRange((await searchParams).range);
+  const rangeLabel = getDateRangeLabel(range);
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-2">
-        <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D4AF37]">
-          <Sparkles className="w-3 h-3" />
-          Private dashboard
-        </p>
-        <h1 className="text-2xl sm:text-3xl font-light text-white">SEO Overview</h1>
-        <p className="text-sm text-[#A1A1AA] font-light">
-          Administrator authentication is live: the dashboard is protected by Google OAuth
-          with an email allowlist and stays isolated from the public site. Google Search
-          Console, GA4 and PageSpeed data connect in the next phases.
-        </p>
-      </header>
+    <div className="space-y-7 sm:space-y-9">
+      <PageHeader
+        eyebrow="Private dashboard"
+        title="SEO overview"
+        description="Search performance and on-site analytics for glosprint.net in one view. Cards, charts and tables stay empty until the Google integrations are connected — nothing here is estimated or simulated."
+        range={range}
+      />
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        {STATUS.map((item) => (
-          <article
-            key={item.label}
-            className="rounded-xs border border-[#27272A] bg-[#141416] p-5 space-y-2"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-medium text-white">{item.label}</h2>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-xs border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                  item.done
-                    ? "border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]"
-                    : "border-[#27272A] text-[#71717A]"
-                }`}
-              >
-                {item.done && <Check className="w-3 h-3" />}
-                {item.value}
-              </span>
-            </div>
-            <p className="text-xs leading-relaxed text-[#A1A1AA]">{item.detail}</p>
-          </article>
-        ))}
+      <ConnectionSummary />
+
+      <section className="space-y-3">
+        <GroupHeading>Performance snapshot</GroupHeading>
+        <MetricGrid metrics={OVERVIEW_METRICS} />
       </section>
 
-      <section className="rounded-xs border border-[#27272A] bg-[#0A0A0C] p-5 space-y-3">
-        <div className="flex items-center gap-2 text-[#D4AF37]">
-          <ShieldCheck className="w-4 h-4" />
-          <h2 className="text-sm font-medium text-white">Session</h2>
+      <section className="space-y-3">
+        <GroupHeading>Trends</GroupHeading>
+        <div className="grid gap-4 xl:grid-cols-2">
+          <ChartPanel
+            title="Organic clicks over time"
+            description="Clicks from Google Search results."
+            source="gsc"
+            rangeLabel={rangeLabel}
+          />
+          <ChartPanel
+            title="Search impressions over time"
+            description="How often Glosprint appeared in search results."
+            source="gsc"
+            rangeLabel={rangeLabel}
+          />
+          <ChartPanel
+            title="Organic users over time"
+            description="Users arriving from organic search in GA4."
+            source="ga4"
+            rangeLabel={rangeLabel}
+          />
+          <ChartPanel
+            title="Traffic source comparison"
+            description="Sessions by acquisition channel."
+            source="ga4"
+            variant="bar"
+            rangeLabel={rangeLabel}
+          />
         </div>
-        <dl className="grid gap-3 sm:grid-cols-2 text-xs">
-          <div>
-            <dt className="uppercase tracking-wider text-[#71717A]">Signed in as</dt>
-            <dd className="mt-1 flex items-center gap-1.5 text-[#A1A1AA]">
-              <Mail className="w-3 h-3 text-[#D4AF37]" />
-              {session.email}
-            </dd>
-          </div>
-          <div>
-            <dt className="uppercase tracking-wider text-[#71717A]">Expires</dt>
-            <dd className="mt-1 text-[#A1A1AA]">{formatExpiry(session.expiresAt)}</dd>
-          </div>
-          <div>
-            <dt className="uppercase tracking-wider text-[#71717A]">Storage</dt>
-            <dd className="mt-1 text-[#A1A1AA]">
-              No database — encrypted JWT session cookie (HttpOnly, SameSite=Lax, Secure on
-              HTTPS)
-            </dd>
-          </div>
-          <div>
-            <dt className="uppercase tracking-wider text-[#71717A]">Google APIs</dt>
-            <dd className="mt-1 text-[#A1A1AA]">Not connected yet (server-side only, next phase)</dd>
-          </div>
-        </dl>
       </section>
+
+      <section className="space-y-3">
+        <GroupHeading>Detail</GroupHeading>
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Panel
+            title="Top search queries"
+            description={`Google Search Console · ${rangeLabel}`}
+            status="not-connected"
+          >
+            <DataTable
+              columns={QUERY_COLUMNS}
+              rows={QUERY_ROWS}
+              getRowKey={(row) => row.query}
+              emptyMessage="No query data yet. Search Console is not connected, so this table has nothing to show."
+              emptyAction={CONNECT_GSC}
+              caption="Top search queries"
+            />
+          </Panel>
+
+          <Panel
+            title="Top landing pages"
+            description={`Google Search Console · ${rangeLabel}`}
+            status="not-connected"
+          >
+            <DataTable
+              columns={LANDING_PAGE_COLUMNS}
+              rows={LANDING_PAGE_ROWS}
+              getRowKey={(row) => row.page}
+              emptyMessage="Landing-page performance appears here once Search Console is connected."
+              emptyAction={CONNECT_GSC}
+              caption="Top landing pages"
+            />
+          </Panel>
+
+          <Panel
+            title="Best-performing service pages"
+            description={`Service templates ranked by organic clicks · ${rangeLabel}`}
+            status="not-connected"
+          >
+            <DataTable
+              columns={SERVICE_PAGE_COLUMNS}
+              rows={SERVICE_PAGE_ROWS}
+              getRowKey={(row) => row.path}
+              emptyMessage="Service-page performance appears here once Search Console is connected."
+              emptyAction={CONNECT_GSC}
+              caption="Best-performing service pages"
+            />
+          </Panel>
+
+          <Panel
+            title="Pages needing SEO improvement"
+            description="Opportunities derived from Search Console and PageSpeed data."
+            status="not-connected"
+          >
+            <DataTable
+              columns={IMPROVEMENT_COLUMNS}
+              rows={IMPROVEMENT_ROWS}
+              getRowKey={(row) => row.page}
+              emptyMessage="No opportunities to list. Connect Search Console and PageSpeed Insights to generate them."
+              emptyAction={{ label: "View setup checklist", href: DASHBOARD_SETTINGS_HREF }}
+              caption="Pages needing SEO improvement"
+            />
+          </Panel>
+        </div>
+      </section>
+
+      <p className="border-t border-[#1F1F23] pt-4 text-[9px] font-medium uppercase tracking-[0.18em] text-[#3F3F46]">
+        Last data updated · Not synced · Google Search Console and Analytics are not
+        connected
+      </p>
+
+      <span className="sr-only">
+        Placeholder dashboard: no metrics are available until Google integrations are
+        connected.
+      </span>
     </div>
   );
 }
