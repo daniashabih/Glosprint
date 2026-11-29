@@ -207,6 +207,11 @@ interface ChartPanelProps {
   series?: readonly ChartSeries[];
   rangeLabel?: string;
   className?: string;
+  /**
+   * Overrides the global integration switch. A page whose own server-side data
+   * source is live passes `true` here; with it false no chart is drawn.
+   */
+  connected?: boolean;
 }
 
 /**
@@ -222,10 +227,11 @@ export default function ChartPanel({
   series = [],
   rangeLabel,
   className,
+  connected: connectedOverride,
 }: ChartPanelProps) {
   const integration = DATA_SOURCES[source];
   const populated = series.filter((item) => item.points.length > 0);
-  const connected = GOOGLE_INTEGRATIONS_ENABLED;
+  const connected = connectedOverride ?? GOOGLE_INTEGRATIONS_ENABLED;
   const hasData = connected && populated.length > 0;
   const emptyDescription = connected
     ? `No ${integration.shortLabel} rows were returned for this period.`

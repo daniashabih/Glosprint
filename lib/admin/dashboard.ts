@@ -156,7 +156,7 @@ export type MetricId =
   | "engagement"
   | "conversions";
 
-export type MetricFormat = "integer" | "percent" | "position";
+export type MetricFormat = "integer" | "percent" | "position" | "duration";
 
 export interface MetricDefinition {
   id: MetricId;
@@ -245,7 +245,62 @@ export function formatMetricValue(
       return `${value.toFixed(2)}%`;
     case "position":
       return value.toFixed(1);
+    case "duration": {
+      const totalSeconds = Math.max(0, Math.round(value));
+      if (totalSeconds < 60) return `${totalSeconds}s`;
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      if (minutes < 60) return `${minutes}m ${seconds.toString().padStart(2, "0")}s`;
+      const hours = Math.floor(minutes / 60);
+      return `${hours}h ${(minutes % 60).toString().padStart(2, "0")}m`;
+    }
     default:
       return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
+  }
+}
+
+/**
+ * Difference against the previous period, expressed in the metric's own units.
+ * Returns `null` when either period is missing, so callers can omit the
+ * comparison instead of implying a change that was never measured.
+ */
+export function formatMetricChange(
+  value: number | null | undefined,
+  previous: number | null | undefined,
+  format: MetricFormat
+): string | null {
+  if (
+    value === null ||
+    value === undefined ||
+    previous === null ||
+    previous === undefined ||
+    !Number.isFinite(value) ||
+    !Number.isFinite(previous)
+  ) {
+    return null;
+  }
+
+  switch (format) {
+    case "percent": {
+      const difference = value - previous;
+      if (Math.abs(difference) < 0.005) return "No change";
+      return `${difference > 0 ? "+" : ""}${difference.toFixed(2)} pp`;
+    }
+    case "duration": {
+      const difference = Math.round(value - previous);
+      if (difference === 0) return "No change";
+      return `${difference > 0 ? "+" : "−"}${formatMetricValue(Math.abs(difference), "duration")}`;
+    }
+    case "position": {
+      const difference = value - previous;
+      if (Math.abs(difference) < 0.05) return "No change";
+      return `${difference > 0 ? "+" : ""}${difference.toFixed(1)}`;
+    }
+    default: {
+      if (previous === 0) return value === 0 ? "No change" : "No prior activity";
+      const change = ((value - previous) / previous) * 100;
+      if (!Number.isFinite(change)) return null;
+      return `${change > 0 ? "+" : ""}${change.toFixed(1)}%`;
+    }
   }
 }

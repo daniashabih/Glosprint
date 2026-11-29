@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
+import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import {
   DATA_SOURCES,
+  formatMetricChange,
   formatMetricValue,
   type DataSourceId,
   type MetricFormat,
@@ -15,11 +17,44 @@ interface StatCardProps {
   icon: ComponentType<{ className?: string }>;
   hint?: string;
   className?: string;
+  /** Previous-period value. Omitted means no comparison is rendered. */
+  previous?: number | null;
+}
+
+function ChangeIndicator({
+  current,
+  previous,
+  format,
+}: {
+  current: number | null;
+  previous: number | null;
+  format: MetricFormat;
+}) {
+  const change = formatMetricChange(current, previous, format);
+  if (!change) {
+    return <span className="text-[#52525B]">No comparison data</span>;
+  }
+
+  const delta = (current ?? 0) - (previous ?? 0);
+  const Icon = delta === 0 ? Minus : delta > 0 ? ArrowUpRight : ArrowDownRight;
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1",
+        delta > 0 ? "text-[#D4AF37]" : delta < 0 ? "text-[#A1A1AA]" : "text-[#52525B]"
+      )}
+    >
+      <Icon className="h-3 w-3" aria-hidden />
+      {change}
+    </span>
+  );
 }
 
 /**
  * A single KPI. With no connected integration `value` is `null`, which renders
- * an em dash rather than a fabricated number.
+ * an em dash rather than a fabricated number. Supplying `previous` adds the
+ * previous-period comparison line.
  */
 export default function StatCard({
   label,
@@ -29,6 +64,7 @@ export default function StatCard({
   icon: Icon,
   hint,
   className,
+  previous,
 }: StatCardProps) {
   const unavailable = value === null;
 
@@ -72,6 +108,13 @@ export default function StatCard({
           {unavailable ? "No data" : "Live"}
         </span>
       </div>
+
+      {previous !== undefined && (
+        <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] leading-relaxed text-[#71717A]">
+          <ChangeIndicator current={value} previous={previous} format={format} />
+          <span className="text-[#52525B]">vs previous period</span>
+        </p>
+      )}
 
       {hint && <p className="mt-2 text-[10px] leading-relaxed text-[#52525B]">{hint}</p>}
     </article>
