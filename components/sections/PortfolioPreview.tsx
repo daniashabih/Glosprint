@@ -64,39 +64,39 @@ const portfolioProjects: PortfolioItem[] = [
 
 export default function PortfolioPreview() {
   return (
-    <section className="bg-[#0D0D10] py-20 md:py-28 border-b border-[#27272A]" id="portfolio-section">
+    <section className="bg-[#0D0D10] py-14 sm:py-20 md:py-28 border-b border-[#27272A]" id="portfolio-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-6">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
+              <span className="text-[10px] xs:text-[11px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#D4AF37]">
                 Portfolio / Our Recent Work
               </span>
             </div>
 
-            <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            <h2 className="mt-3 sm:mt-4 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
               Dubai Print Portfolio: <span className="font-normal text-[#D4AF37]">Selected Client Works.</span>
             </h2>
 
-            <p className="mt-3 text-sm sm:text-base text-[#A1A1AA] max-w-2xl leading-relaxed">
+            <p className="mt-3 text-xs xs:text-sm sm:text-base text-[#A1A1AA] max-w-2xl leading-relaxed font-light">
               Explore real-world commercial printing projects crafted in our Dubai facility — from colorful custom stickers and foiled business cards to luxury packaging.
             </p>
           </div>
 
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#141416] hover:bg-[#18181B] text-white hover:text-white border border-[#27272A] hover:border-[#14243A] text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 shadow-2xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] gap-2 px-6 py-3.5 bg-[#141416] hover:bg-[#18181B] text-white hover:text-white border border-[#27272A] hover:border-[#14243A] text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shrink-0 shadow-2xs text-center"
           >
             <span>View Full Portfolio</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 
         {/* 6-Card Portfolio Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {portfolioProjects.map((project) => (
             <div
               key={project.id}

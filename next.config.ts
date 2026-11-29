@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
+import fs from "fs";
+import path from "path";
 
 const nextConfig: NextConfig = {
+  generateBuildId: async () => {
+    const buildId = "glosprint-prod";
+    const targetDir = path.join(process.cwd(), ".next", "static", buildId);
+    if (!fs.existsSync(targetDir)) {
+      fs.mkdirSync(targetDir, { recursive: true });
+    }
+    return buildId;
+  },
   images: {
     remotePatterns: [
       {

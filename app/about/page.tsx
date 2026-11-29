@@ -120,14 +120,14 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision Section */}
-      <section className="py-20 md:py-28 bg-[#0D0D10] border-b border-[#27272A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="p-8 sm:p-10 bg-[#141416] hover:bg-[#0D0D10] hover:border-[#D4AF37] border border-[#27272A] transition-all rounded-xs space-y-4 shadow-lg">
+      <section className="py-14 sm:py-20 md:py-28 bg-[#0D0D10] border-b border-[#27272A]">
+        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+            <div className="p-6 sm:p-8 md:p-10 bg-[#141416] hover:bg-[#0D0D10] hover:border-[#D4AF37] border border-[#27272A] transition-all rounded-xs space-y-4 shadow-lg">
               <div className="w-12 h-12 rounded-xs bg-[#0D0D10] border border-[#D4AF37]/30 flex items-center justify-center">
                 <HeartHandshake className="w-6 h-6 text-[#D4AF37]" />
               </div>
-              <h3 className="text-2xl font-light font-serif text-white">
+              <h3 className="text-xl sm:text-2xl font-light font-serif text-white">
                 Our Mission
               </h3>
               <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
@@ -135,11 +135,11 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-8 sm:p-10 bg-[#141416] hover:bg-[#0D0D10] hover:border-[#D4AF37] border border-[#27272A] transition-all rounded-xs space-y-4 shadow-lg">
+            <div className="p-6 sm:p-8 md:p-10 bg-[#141416] hover:bg-[#0D0D10] hover:border-[#D4AF37] border border-[#27272A] transition-all rounded-xs space-y-4 shadow-lg">
               <div className="w-12 h-12 rounded-xs bg-[#0D0D10] border border-[#D4AF37]/30 flex items-center justify-center">
                 <Sparkles className="w-6 h-6 text-[#D4AF37]" />
               </div>
-              <h3 className="text-2xl font-light font-serif text-white">
+              <h3 className="text-xl sm:text-2xl font-light font-serif text-white">
                 Our Vision
               </h3>
               <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
@@ -151,19 +151,19 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="py-20 md:py-28 bg-[#050505] border-b border-[#27272A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-14 sm:py-20 md:py-28 bg-[#050505] border-b border-[#27272A]">
+        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             overline="Guiding Principles"
             title="Our Four Pillars of Excellence"
             description="Every sheet fed through our presses and every ribbon hand-tied by our finishing staff is governed by these steadfast standards."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
             {values.map((v) => (
               <div
                 key={v.title}
-                className="p-8 bg-[#141416] border border-[#27272A] rounded-xs space-y-4 hover:bg-[#0D0D10] hover:border-[#D4AF37] transition-all shadow-md"
+                className="p-5 sm:p-6 lg:p-7 bg-[#141416] border border-[#27272A] rounded-xs space-y-4 hover:bg-[#0D0D10] hover:border-[#D4AF37] transition-all shadow-md"
               >
                 <div className="w-12 h-12 rounded-xs bg-[#0D0D10] border border-[#27272A] flex items-center justify-center">
                   {v.icon}
@@ -181,9 +181,9 @@ export default function AboutPage() {
       </section>
 
       {/* Quality Commitment Section */}
-      <section className="py-20 md:py-28 bg-[#0D0D10] border-b border-[#27272A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-14 sm:py-20 md:py-28 bg-[#0D0D10] border-b border-[#27272A]">
+        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-square rounded-xs overflow-hidden border border-[#27272A] bg-[#141416] shadow-2xl">
                 <Image
@@ -196,18 +196,18 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#D4AF37]">
                 Quality Assurance Guarantee
               </span>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif text-white">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light font-serif text-white">
                 State-of-the-Art German & Swiss Technology
               </h2>
               <p className="text-[#A1A1AA] text-sm sm:text-base leading-relaxed font-light">
                 Our plant is equipped with calibrated multi-unit Heidelberg Speedmaster offset presses, Xerox Iridesse digital engines with specialty metallic toners, and Zünd precision flatbed cutters.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
                 {[
                   "ISO 12647-2 Certified Color Management",
                   "Automated Spectrophotometer In-line Scanning",
@@ -223,8 +223,8 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <div className="pt-4">
-                <Button href="/request-a-quote" variant="primary" size="md" icon={<ArrowRight className="w-4 h-4" />}>
+              <div className="pt-2 sm:pt-4">
+                <Button href="/request-a-quote" variant="primary" size="md" icon={<ArrowRight className="w-4 h-4" />} className="w-full xs:w-auto">
                   Start Your Project
                 </Button>
               </div>

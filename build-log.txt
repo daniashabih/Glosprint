@@ -1,7 +1,7 @@
 ▲ Next.js 16.4.5 (Turbopack)
 - Environments: .env.local
-✓ Running next.config.ts took 412ms
+✓ Running next.config.ts took 355ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 44s
+✓ Compiled successfully in 5.2s
   Running TypeScript ...

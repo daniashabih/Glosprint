@@ -11,11 +11,11 @@ export default function FinishesShowcase() {
   const [selectedFinish, setSelectedFinish] = useState(premiumFinishes[0]);
 
   return (
-    <section className="py-20 md:py-28 bg-[#050505] border-b border-[#27272A] text-white overflow-hidden relative" id="finishes">
+    <section className="py-14 sm:py-20 md:py-28 bg-[#050505] border-b border-[#27272A] text-white overflow-hidden relative" id="finishes">
       {/* Decorative ambient background blur */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#D4AF37]/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           overline="Artisanal Embellishment"
           title="The Haute-Couture Finishing Showcase"
@@ -23,7 +23,7 @@ export default function FinishesShowcase() {
         />
 
         {/* Interactive Finishes Gallery */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left: Interactive Highlight Card */}
           <div className="lg:col-span-5 bg-[#141416] border border-[#27272A] rounded-xs overflow-hidden shadow-xl flex flex-col justify-between">
             <div className="relative aspect-4/3 w-full bg-[#0D0D10] overflow-hidden">
@@ -40,7 +40,7 @@ export default function FinishesShowcase() {
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-4">
+            <div className="p-5 sm:p-7 md:p-8 space-y-4">
               <div className="space-y-1">
                 <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-semibold">
                   Selected Technique
@@ -82,7 +82,7 @@ export default function FinishesShowcase() {
           </div>
 
           {/* Right: Selectable Finishing Grid */}
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="lg:col-span-7 grid grid-cols-1 min-[440px]:grid-cols-2 gap-3 sm:gap-4">
             {premiumFinishes.map((finish) => {
               const isSelected = selectedFinish.id === finish.id;
               return (
@@ -90,7 +90,7 @@ export default function FinishesShowcase() {
                   key={finish.id}
                   type="button"
                   onClick={() => setSelectedFinish(finish)}
-                  className={`text-left p-4 sm:p-5 rounded-xs border transition-all duration-200 group flex flex-col justify-between space-y-3 cursor-pointer ${
+                  className={`text-left p-3.5 sm:p-5 rounded-xs border transition-all duration-200 group flex flex-col justify-between space-y-3 cursor-pointer ${
                     isSelected
                       ? "bg-[#0D0D10] border-[#D4AF37] shadow-md ring-1 ring-[#D4AF37]"
                       : "bg-[#0D0D10] border-[#27272A] hover:bg-[#141416] hover:border-[#D4AF37]/60"
@@ -127,10 +127,10 @@ export default function FinishesShowcase() {
         </div>
 
         {/* View All Capabilities CTA */}
-        <div className="mt-14 text-center">
+        <div className="mt-10 sm:mt-14 text-center">
           <Link
             href="/printing-capabilities"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#141416] border border-[#27272A] hover:bg-[#0D0D10] hover:border-[#D4AF37] hover:text-[#D4AF37] text-white text-xs font-semibold uppercase tracking-widest transition-all rounded-xs shadow-xs"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 sm:px-6 py-3.5 bg-[#141416] border border-[#27272A] hover:bg-[#0D0D10] hover:border-[#D4AF37] hover:text-[#D4AF37] text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest transition-all rounded-xs shadow-xs"
           >
             <span>Explore All 15 Printing & Finishing Capabilities</span>
             <ArrowRight className="w-3.5 h-3.5" />

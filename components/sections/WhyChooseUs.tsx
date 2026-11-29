@@ -55,44 +55,44 @@ const benchmarkStats = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-[#050505] py-20 md:py-28 border-b border-[#27272A]" id="why-choose-us">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-[#050505] py-14 sm:py-20 md:py-28 border-b border-[#27272A]" id="why-choose-us">
+      <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
+            <span className="text-[10px] xs:text-[11px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#D4AF37]">
               The Glosprint Standard
             </span>
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
           </div>
 
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+          <h2 className="mt-3 sm:mt-4 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             Why Choose <span className="font-normal text-[#D4AF37]">Glosprint?</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-xs xs:text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
             We unite German press engineering with bespoke European artisanal hand-finishing to deliver print work that demands respect.
           </p>
         </div>
 
         {/* 6 Key Pillars Grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {whyChoosePillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="group p-8 bg-[#141416] border border-[#27272A] rounded-2xl transition-all duration-300 hover:bg-[#0D0D10] hover:border-[#D4AF37] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.18)] space-y-4"
+              className="group p-5 sm:p-7 md:p-8 bg-[#141416] border border-[#27272A] rounded-2xl transition-all duration-300 hover:bg-[#0D0D10] hover:border-[#D4AF37] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.18)] space-y-3.5 sm:space-y-4"
             >
-              <div className="w-12 h-12 rounded-xl bg-[#050505] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] transition-colors group-hover:bg-[#D4AF37] group-hover:text-white shadow-2xs">
-                <pillar.icon className="w-6 h-6" strokeWidth={1.75} />
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#050505] border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] transition-colors group-hover:bg-[#D4AF37] group-hover:text-white shadow-2xs">
+                <pillar.icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.75} />
               </div>
 
-              <h3 className="text-xl font-serif font-medium text-white transition-colors group-hover:text-[#D4AF37]">
+              <h3 className="text-lg sm:text-xl font-serif font-medium text-white transition-colors group-hover:text-[#D4AF37]">
                 {pillar.title}
               </h3>
 
-              <p className="text-sm text-[#A1A1AA] leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-light">
                 {pillar.description}
               </p>
 
@@ -105,21 +105,24 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Benchmark Stats Strip */}
-        <div className="mt-16 pt-12 border-t border-[#27272A] grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div className="mt-12 sm:mt-16 pt-8 sm:pt-12 border-t border-[#27272A] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 text-center">
           {benchmarkStats.map((stat) => (
             <div key={stat.label} className="space-y-1">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-white font-serif tracking-tight">
+              <p className="text-2xl sm:text-4xl lg:text-5xl font-light text-white font-serif tracking-tight">
                 <span className="text-[#D4AF37] font-normal">{stat.value}</span>
               </p>
               <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
                 {stat.label}
               </p>
-              <p className="text-[11px] sm:text-xs text-[#A1A1AA]">
+              <p className="text-[10px] xs:text-[11px] sm:text-xs text-[#A1A1AA] font-light">
                 {stat.sublabel}
               </p>
             </div>
           ))}
         </div>
+
+      </div>
+    </section>
 
       </div>
     </section>
