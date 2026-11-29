@@ -78,11 +78,11 @@ export default function PortfolioPreview() {
             </div>
 
             <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-              Where Craftsmanship <span className="font-normal text-[#D4AF37]">Meets Vision.</span>
+              Dubai Print Portfolio: <span className="font-normal text-[#D4AF37]">Selected Client Works.</span>
             </h2>
 
             <p className="mt-3 text-sm sm:text-base text-[#A1A1AA] max-w-2xl leading-relaxed">
-              Explore real-world projects crafted in our Dubai facility — from colorful custom stickers and foiled business cards to luxury packaging.
+              Explore real-world commercial printing projects crafted in our Dubai facility — from colorful custom stickers and foiled business cards to luxury packaging.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default function PortfolioPreview() {
               <div className="relative aspect-4/3 w-full overflow-hidden bg-[#050505]">
                 <Image
                   src={project.image}
-                  alt={`GLOSPRINT Recent Work: ${project.title}`}
+                  alt={`${project.title} printed by GLOSPRINT Dubai — ${project.finishing}`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -147,8 +147,10 @@ export default function PortfolioPreview() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
-                  <span>Explore Case Study</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
+                  <Link href="/portfolio" className="inline-flex items-center justify-between w-full">
+                    <span>View {project.title} Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
+                  </Link>
                 </div>
               </div>
             </div>

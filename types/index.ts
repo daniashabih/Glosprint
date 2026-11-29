@@ -17,6 +17,11 @@ export interface Service {
   id: string;
   slug: string;
   name: string;
+  h1?: string;
+  heroImageAlt?: string;
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  targetKeywords?: string[];
   shortDescription: string;
   fullDescription: string;
   heroImage: string;

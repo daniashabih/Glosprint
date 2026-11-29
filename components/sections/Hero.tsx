@@ -34,13 +34,13 @@ export default function Hero() {
 
           {/* Main Heading */}
           <h1 className="mt-5 font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.8rem] 2xl:text-[4.4rem] font-bold tracking-tight leading-[1.08] text-white">
-            <span>Print Your Ideas.</span>
-            <span className="block gold-gradient-text mt-1 sm:mt-2">Make Them Unforgettable.</span>
+            <span>Premium Printing Press in Dubai.</span>
+            <span className="block gold-gradient-text mt-1 sm:mt-2">Crafted for Luxury &amp; Business.</span>
           </h1>
 
           {/* Description */}
           <p className="mt-5 sm:mt-6 text-sm sm:text-base lg:text-lg xl:text-xl font-normal leading-relaxed text-[#A1A1AA] max-w-xl">
-            From custom die-cut stickers to luxury gold-foiled business cards and bespoke packaging, we engineer world-class printing solutions that elevate your brand in Dubai and across the UAE.
+            From custom die-cut stickers to luxury gold-foiled business cards and bespoke packaging, we engineer world-class commercial printing solutions that elevate corporate brands and retail businesses across Dubai and the UAE.
           </p>
 
           {/* Dual Category Spotlight Badges */}
@@ -65,6 +65,8 @@ export default function Hero() {
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
             <Link
               href="/services"
+              data-cta-name="Explore Our Services"
+              data-analytics-location="hero_section"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D4AF37] px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold text-black shadow-[0_12px_28px_-10px_rgba(212,175,55,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3E5AB] hover:shadow-[0_16px_32px_-10px_rgba(212,175,55,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
             >
               <span>Explore Our Services</span>
@@ -73,6 +75,8 @@ export default function Hero() {
 
             <Link
               href="/request-a-quote"
+              data-cta-name="Request a Quote"
+              data-analytics-location="hero_section"
               className="group inline-flex items-center justify-center gap-3 rounded-full border border-[#27272A] bg-[#141416] px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-xs shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#1F1F23] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
             >
               <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#D4AF37] text-black transition-colors duration-300 group-hover:bg-[#F3E5AB]">

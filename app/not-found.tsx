@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { Home, Sparkles } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "404 — Page Not Found",
+  description: "The requested printing resource or page could not be located on GLOSPRINT.",
+  noIndex: true,
+});
 
 export default function NotFound() {
   return (

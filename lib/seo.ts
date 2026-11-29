@@ -1,95 +1,115 @@
-import { Metadata } from "next";
-import { companyInfo } from "@/data/company";
+import type { Metadata } from "next";
+import {
+  SEO_CONFIG,
+  SITE_URL,
+  getCanonicalUrl,
+  getAbsoluteAssetUrl,
+} from "@/config/seo";
 
-interface MetaOptions {
-  title: string;
-  description: string;
+export interface BuildMetadataOptions {
+  title?: string | { absolute: string };
+  description?: string;
   canonicalPath?: string;
-  keywords?: string[];
+  keywords?: string[] | readonly string[];
   image?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  noIndex?: boolean;
 }
 
-const defaultKeywords = [
-  "Printing Press Dubai",
-  "Printing Services Dubai",
-  "Sticker Printing Dubai",
-  "Business Card Printing Dubai",
-  "Flyer Printing Dubai",
-  "Brochure Printing Dubai",
-  "Packaging Printing Dubai",
-  "Label Printing Dubai",
-  "Printing Press in Dubai",
-  "Printing Services in Dubai",
-  "Best Printing Company in Dubai",
-  "Offset Printing Dubai",
-  "Digital Printing Dubai",
-  "Corporate Printing Dubai",
-  "Luxury Printing Press UAE",
-  "Gold Foil Printing Dubai",
-  "Custom Rigid Boxes Dubai",
-  "Die Cut Stickers Dubai",
-  "Commercial Printing Dubai",
-];
-
+/**
+ * Centralized Metadata Builder for Next.js App Router
+ *
+ * Ensures:
+ * - metadataBase is configured from the single production domain source
+ * - Canonical URLs are always absolute and normalized
+ * - Open Graph & Twitter cards are consistently formatted
+ * - Duplicate title and brand suffixes are eliminated
+ * - Search engine robots directives are strictly controlled
+ */
 export function buildMetadata({
   title,
-  description,
+  description = SEO_CONFIG.defaultDescription,
   canonicalPath = "",
   keywords = [],
-  image = "/logo/glosprint-logo-full.png",
+  image = SEO_CONFIG.defaultOgImage.url,
   type = "website",
   publishedTime,
-}: MetaOptions): Metadata {
-  const cleanPath = canonicalPath.trim();
-  const url =
-    cleanPath === "" || cleanPath === "/"
-      ? companyInfo.siteUrl
-      : `${companyInfo.siteUrl}${cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`}`;
-  const allKeywords = Array.from(new Set([...keywords, ...defaultKeywords]));
+  noIndex = false,
+}: BuildMetadataOptions = {}): Metadata {
+  const canonicalUrl = getCanonicalUrl(canonicalPath);
+  const imageUrl = getAbsoluteAssetUrl(image);
+
+  let resolvedTitle: Metadata["title"];
+  let ogTitle: string;
+
+  if (!title) {
+    resolvedTitle = { absolute: SEO_CONFIG.defaultTitle };
+    ogTitle = SEO_CONFIG.defaultTitle;
+  } else if (typeof title === "object" && "absolute" in title) {
+    resolvedTitle = title;
+    ogTitle = title.absolute;
+  } else {
+    // Strip trailing brand suffixes if already present to prevent duplicate template appending
+    const cleanedTitle = title
+      .replace(/\s*(\|\s*GLOSPRINT(\s+Dubai)?|—\s*GLOSPRINT(\s+Dubai)?)\s*$/i, "")
+      .trim();
+
+    if (canonicalPath === "" || canonicalPath === "/") {
+      resolvedTitle = { absolute: title };
+      ogTitle = title;
+    } else {
+      resolvedTitle = cleanedTitle;
+      ogTitle = `${cleanedTitle} | GLOSPRINT Dubai`;
+    }
+  }
+
+  const allKeywords = Array.from(
+    new Set([...keywords, ...SEO_CONFIG.keywords])
+  );
 
   return {
-    title,
+    metadataBase: new URL(SITE_URL),
+    title: resolvedTitle,
     description,
     keywords: allKeywords,
-    metadataBase: new URL(companyInfo.siteUrl),
     alternates: {
-      canonical: url,
+      canonical: canonicalUrl,
     },
     openGraph: {
-      title,
+      title: ogTitle,
       description,
-      url,
-      siteName: `${companyInfo.name} — ${companyInfo.tagline}`,
-      images: [
-        {
-          url: image.startsWith("http") ? image : `${companyInfo.siteUrl}${image}`,
-          width: 1200,
-          height: 630,
-          alt: `${companyInfo.name} Dubai — ${title}`,
-        },
-      ],
-      locale: "en_AE",
+      url: canonicalUrl,
+      siteName: `${SEO_CONFIG.siteName} Dubai`,
+      locale: SEO_CONFIG.locale,
       type,
       ...(publishedTime ? { publishedTime } : {}),
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${SEO_CONFIG.siteName} Dubai — ${ogTitle}`,
+        },
+      ],
     },
     twitter: {
-      card: "summary_large_image",
-      title,
+      card: SEO_CONFIG.twitter.card,
+      title: ogTitle,
       description,
-      images: [image.startsWith("http") ? image : `${companyInfo.siteUrl}${image}`],
+      site: SEO_CONFIG.twitter.site,
+      creator: SEO_CONFIG.twitter.creator,
+      images: [imageUrl],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: false,
+          googleBot: {
+            index: false,
+            follow: false,
+          },
+        }
+      : SEO_CONFIG.robots,
   };
 }

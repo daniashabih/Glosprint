@@ -14,7 +14,7 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
       <div className="relative aspect-16/10 overflow-hidden bg-[#0D0D10]">
         <Image
           src={item.image}
-          alt={`${item.title} — GLOSPRINT Dubai`}
+          alt={`${item.title} printed by GLOSPRINT Dubai — ${item.category}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"

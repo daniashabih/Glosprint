@@ -8,7 +8,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us | GLOSPRINT — Luxury Printing Press Dubai",
+  title: "About Us — Luxury Commercial Printing Press & Packaging Manufacturer",
   description:
     "Learn about GLOSPRINT's artisan heritage, German Heidelberg press technology, and commitment to luxury commercial printing across Dubai and the UAE.",
   canonicalPath: "/about",
@@ -86,7 +86,7 @@ export default function AboutPage() {
                   In a digital age saturated with ephemeral pixels and fleeting messages, the physical touch of an exquisitely crafted object holds unprecedented power. When a client slides open a velvet-lined rigid presentation box or holds an executive business card with mirror-foiled bevels, your brand transcends digital noise into tangible luxury.
                 </p>
                 <p>
-                  GLOSPRINT operates from an advanced production atelier in Al Quoz, Dubai. Here, multi-color German Heidelberg offset presses and Swiss digital cutting tables work alongside vintage letterpress platens and master bookbinders. This fusion of industrial scale and hand craftsmanship allows us to execute projects of any magnitude without sacrificing intimacy of detail.
+                  GLOSPRINT operates from an advanced production atelier in Al Quoz, Dubai. Here, multi-color German Heidelberg offset presses and Swiss digital cutting tables work alongside vintage letterpress platens and master bookbinders. Explore our <a href="/dubai-printing-press" className="text-[#D4AF37] underline hover:text-[#AA7C11]">Dubai commercial printing press services</a> to learn more about our local turnarounds and delivery logistics across the UAE.
                 </p>
                 <p>
                   From multinational banking corporations in the DIFC to bespoke perfumeries in the Dubai Mall and high-society nuptials, we are privileged to produce work that defines prestige across the United Arab Emirates.

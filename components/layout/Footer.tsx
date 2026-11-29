@@ -10,10 +10,12 @@ import {
 import Logo from "@/components/ui/Logo";
 import { companyInfo } from "@/data/company";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
+import CookieSettingsButton from "@/components/seo/CookieSettingsButton";
 
 const quickLinks = [
   { title: "Home", href: "/" },
   { title: "About Glosprint", href: "/about" },
+  { title: "Printing Press Dubai", href: "/dubai-printing-press" },
   { title: "Our Portfolio", href: "/portfolio" },
   { title: "Printing Capabilities", href: "/printing-capabilities" },
   { title: "Knowledge & Blog", href: "/blog" },
@@ -59,7 +61,11 @@ export default function Footer() {
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wider font-bold text-[#A1A1AA]">Direct Consultation</p>
-                <a href={`tel:${companyInfo.phone}`} className="text-sm font-medium text-white hover:text-[#D4AF37] transition-colors">
+                <a
+                  href={`tel:${companyInfo.phone}`}
+                  data-analytics-location="footer_highlight"
+                  className="text-sm font-medium text-white hover:text-[#D4AF37] transition-colors"
+                >
                   {companyInfo.phoneDisplay}
                 </a>
               </div>
@@ -75,6 +81,7 @@ export default function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-analytics-location="footer_highlight"
                   className="text-sm font-semibold text-[#D4AF37] hover:text-[#AA7C11] transition-colors flex items-center gap-1.5"
                 >
                   <span>Chat on WhatsApp</span>
@@ -223,7 +230,11 @@ export default function Footer() {
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <a href={`tel:${companyInfo.phone}`} className="text-white hover:text-[#D4AF37] font-medium transition-colors">
+                <a
+                  href={`tel:${companyInfo.phone}`}
+                  data-analytics-location="footer_contact_list"
+                  className="text-white hover:text-[#D4AF37] font-medium transition-colors"
+                >
                   {companyInfo.phoneDisplay}
                 </a>
               </div>
@@ -244,6 +255,8 @@ export default function Footer() {
             <div className="pt-4 border-t border-[#27272A]">
               <Link
                 href="/request-a-quote"
+                data-cta-name="Request a Quote"
+                data-analytics-location="footer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
               >
                 <span>Request a Quote</span>
@@ -259,9 +272,11 @@ export default function Footer() {
       <div className="border-t border-[#27272A] pt-6 pb-12 sm:pb-8 text-xs text-[#A1A1AA] bg-[#050505]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {currentYear} {companyInfo.legalName}. All rights reserved.</p>
-          <p className="text-center sm:text-right text-[#A1A1AA]">
-            Licensed commercial printing &amp; packaging manufacturer in Dubai, United Arab Emirates.
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 text-center sm:text-right text-[#A1A1AA]">
+            <span>Licensed commercial printing &amp; packaging manufacturer in Dubai, United Arab Emirates.</span>
+            <span className="text-[#27272A] hidden sm:inline">|</span>
+            <CookieSettingsButton />
+          </div>
         </div>
       </div>
     </footer>

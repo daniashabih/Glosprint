@@ -13,7 +13,7 @@ import {
 import { products, getProductBySlug } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
 import { createProductWhatsAppUrl } from "@/lib/whatsapp";
-import { createProductSchema, createBreadcrumbSchema } from "@/lib/structured-data";
+import { createProductSchema } from "@/lib/structured-data";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ProductGallery from "@/components/products/ProductGallery";
@@ -40,13 +40,16 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
 
   if (!product) {
-    return {
-      title: "Product Not Found | GLOSPRINT Dubai",
-    };
+    return buildMetadata({
+      title: "Product Not Found",
+      description: "The requested printing product could not be located on GLOSPRINT Dubai.",
+      canonicalPath: `/products/${slug}`,
+      noIndex: true,
+    });
   }
 
   return buildMetadata({
-    title: product.seoTitle || `${product.name} | GLOSPRINT Dubai`,
+    title: product.seoTitle || `${product.name} Printing`,
     description:
       product.seoDescription ||
       `${product.name} printing in Dubai. ${product.shortDescription} Available on premium stocks with fast turnaround.`,
@@ -80,16 +83,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   // Structured Data
   const productSchema = createProductSchema(product);
-  const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Products", url: "/products" },
-    { name: product.categoryName, url: `/products?category=${product.categoryId}` },
-    { name: product.name, url: `/products/${product.slug}` },
-  ]);
 
   return (
     <>
       <JsonLd data={productSchema} />
-      <JsonLd data={breadcrumbSchema} />
 
       {/* Breadcrumb Navigation Header */}
       <div className="bg-[#0D0D10] border-b border-[#27272A] py-6">

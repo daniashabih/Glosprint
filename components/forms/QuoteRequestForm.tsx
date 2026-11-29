@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { MessageSquare, Mail, CheckCircle2, ShieldCheck, Zap, Sparkles, AlertCircle } from "lucide-react";
 import { services } from "@/data/services";
 import { QuoteFormData, createQuoteWhatsAppUrl, createQuoteMailtoUrl } from "@/lib/whatsapp";
+import { trackQuoteSubmission } from "@/lib/analytics";
 
 interface FormErrors {
   fullName?: string;
@@ -67,6 +68,14 @@ export default function QuoteRequestForm() {
     e.preventDefault();
     if (!validate()) return;
 
+    // Track quotation conversion (Strictly NO PII)
+    trackQuoteSubmission({
+      service: formData.service,
+      quantity: formData.quantity,
+      urgency: formData.urgency,
+      method: "whatsapp",
+    });
+
     const url = createQuoteWhatsAppUrl(formData);
     setLastAction("whatsapp");
     window.open(url, "_blank");
@@ -75,6 +84,14 @@ export default function QuoteRequestForm() {
   const handleSubmitMailto = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+
+    // Track quotation conversion (Strictly NO PII)
+    trackQuoteSubmission({
+      service: formData.service,
+      quantity: formData.quantity,
+      urgency: formData.urgency,
+      method: "email",
+    });
 
     const url = createQuoteMailtoUrl(formData);
     setLastAction("email");

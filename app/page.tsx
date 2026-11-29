@@ -12,23 +12,33 @@ import FaqSection from "@/components/sections/FaqSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 import JsonLd from "@/components/seo/JsonLd";
 import { generalFaqs } from "@/data/home";
-import { createFAQSchema, createOrganizationSchema } from "@/lib/structured-data";
+import { createFAQSchema } from "@/lib/structured-data";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "GLOSPRINT — Premium Printing Press in Dubai | Luxury Printing Services",
+  title: "Printing Press Dubai | Luxury Printing Services | GLOSPRINT",
   description:
-    "Dubai's premier luxury printing press. Specializing in bespoke business card printing, custom sticker printing, luxury packaging, brochures, flyers, and corporate stationery with express delivery across Dubai and the UAE.",
+    "Dubai's premier printing press for luxury business cards, custom die-cut stickers, packaging boxes, brochures & corporate stationery. Fast UAE delivery. Get a quote.",
   canonicalPath: "/",
+  keywords: [
+    "Printing Press Dubai",
+    "Printing Services Dubai",
+    "Luxury Printing Press UAE",
+    "Custom Sticker Printing Dubai",
+    "Business Card Printing Dubai",
+    "Packaging Printing Dubai",
+    "Commercial Printing Dubai",
+    "Offset Printing Dubai",
+    "Digital Printing Dubai",
+    "Flyer and Brochure Printing Dubai",
+  ],
 });
 
 export default function Home() {
   const faqSchema = createFAQSchema(generalFaqs);
-  const organizationSchema = createOrganizationSchema();
 
   return (
     <>
-      {organizationSchema && <JsonLd data={organizationSchema} />}
       {faqSchema && <JsonLd data={faqSchema} />}
 
       {/* 3. Hero Section – Full-width edge-to-edge product photography & content */}

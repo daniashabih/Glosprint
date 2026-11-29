@@ -10,6 +10,7 @@ interface StickerItem {
   material: string;
   image: string;
   badge: string;
+  href: string;
   features: string[];
 }
 
@@ -22,6 +23,7 @@ const stickerItems: StickerItem[] = [
     material: "100μm Premium Cast Vinyl",
     image: "/stickers/1.jpg",
     badge: "Most Popular",
+    href: "/products/die-cut-stickers",
     features: ["Laser-precise contour cut", "Easy-peel paper backing", "Scratch-resistant lamination"],
   },
   {
@@ -32,6 +34,7 @@ const stickerItems: StickerItem[] = [
     material: "Weatherproof Polymer Vinyl",
     image: "/stickers/6.jpg",
     badge: "Heavy Duty",
+    href: "/products/waterproof-stickers",
     features: ["Dishwasher & outdoor proof", "UV-resistant fade protection", "Strong permanent adhesive"],
   },
   {
@@ -42,6 +45,7 @@ const stickerItems: StickerItem[] = [
     material: "Multi-Reflective Rainbow Foil",
     image: "/stickers/4.jpg",
     badge: "Trending Finish",
+    href: "/products/holographic-stickers",
     features: ["Prism light reflections", "Ultra-vibrant color contrast", "Waterproof protective coat"],
   },
   {
@@ -52,6 +56,7 @@ const stickerItems: StickerItem[] = [
     material: "Silk Matte or High-Gloss Vinyl",
     image: "/stickers/2.jpg",
     badge: "Brand Essential",
+    href: "/products/vinyl-stickers",
     features: ["Full CMYK color fidelity", "Kiss-cut sheet options", "Non-residue removal"],
   },
   {
@@ -62,6 +67,7 @@ const stickerItems: StickerItem[] = [
     material: "Textured Kraft & BOPP Film",
     image: "/stickers/3.jpg",
     badge: "Retail Packaging",
+    href: "/products/product-labels",
     features: ["Moisture & oil resistant", "Freezer-grade adhesives", "Eco-friendly kraft options"],
   },
   {
@@ -72,6 +78,7 @@ const stickerItems: StickerItem[] = [
     material: "Standard & Removable BOPP",
     image: "/stickers/5.jpg",
     badge: "Bulk Value",
+    href: "/products/roll-labels",
     features: ["Machine-dispenser compatible", "Custom core sizes (25/76mm)", "Up to 50,000+ per roll"],
   },
 ];
@@ -92,7 +99,7 @@ export default function StickerTypes() {
           </div>
 
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-            Stickers That Make Your Brand <span className="font-normal text-[#D4AF37]">Stick.</span>
+            Custom Sticker Printing Dubai: <span className="font-normal text-[#D4AF37]">Labels That Stick.</span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
@@ -105,14 +112,14 @@ export default function StickerTypes() {
           {stickerItems.map((item) => (
             <Link
               key={item.id}
-              href={`/products?category=stickers-labels&type=${item.id}`}
+              href={item.href}
               className="group flex flex-col rounded-2xl border border-[#27272A] bg-[#141416] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D4AF37] hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.18)]"
             >
               {/* Product Photography Container */}
               <div className="relative aspect-4/3 w-full overflow-hidden bg-[#0D0D10]">
                 <Image
                   src={item.image}
-                  alt={`Glosprint ${item.name} printing in Dubai`}
+                  alt={`Custom ${item.name} printing Dubai — ${item.tagline} on ${item.material}`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
@@ -133,7 +140,7 @@ export default function StickerTypes() {
                     {item.material}
                   </span>
                   <span className="flex items-center gap-1 font-semibold text-[#F3E5AB]">
-                    <span>Configure</span>
+                    <span>Configure {item.name}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -169,7 +176,7 @@ export default function StickerTypes() {
 
                 {/* Card Action Link */}
                 <div className="mt-6 pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
-                  <span>Explore Options & Pricing</span>
+                  <span>Explore {item.name} Options</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
                 </div>
               </div>

@@ -6,7 +6,7 @@ import HowItWorks from "@/components/sections/HowItWorks";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Request a Printing Quote | GLOSPRINT Dubai",
+  title: "Request a Custom Printing Quotation",
   description:
     "Request an instant custom quotation for luxury business cards, rigid boxes, packaging, brochures, corporate stationery, and large format printing in Dubai.",
   canonicalPath: "/request-a-quote",

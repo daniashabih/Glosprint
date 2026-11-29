@@ -35,6 +35,8 @@ export default function CtaBanner() {
             size="lg"
             icon={<ArrowRight className="w-4 h-4" />}
             className="w-full sm:w-auto"
+            data-cta-name="Request a Quote"
+            data-analytics-location="cta_banner"
           >
             Request a Quote
           </Button>
@@ -45,6 +47,8 @@ export default function CtaBanner() {
             size="lg"
             icon={<ArrowRight className="w-4 h-4" />}
             className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border-white/25"
+            data-cta-name="Contact Us"
+            data-analytics-location="cta_banner"
           >
             Contact Us
           </Button>
@@ -53,6 +57,7 @@ export default function CtaBanner() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-location="cta_banner"
             className="inline-flex items-center gap-2 px-6 py-4 text-xs sm:text-sm font-semibold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-[#F3E5AB] hover:text-white border border-[#D4AF37]/40 hover:border-[#F3E5AB] rounded-full transition-all duration-300"
           >
             <MessageSquare className="w-4 h-4 text-[#F3E5AB]" />

@@ -10,6 +10,7 @@ interface BusinessCardType {
   description: string;
   image: string;
   tag: string;
+  href: string;
   features: string[];
 }
 
@@ -22,6 +23,7 @@ const businessCardCards: BusinessCardType[] = [
     description: "Fingerprint-resistant velvet coating offering an ultra-smooth tactile touch that softens ambient light and deepens dark ink tones.",
     image: "/images/cards/luxury-matte.jpg",
     tag: "Executive Standard",
+    href: "/products/premium-matte-business-cards",
     features: ["Anti-scratch velvet barrier", "Deep saturated color tones", "Optional 3mm rounded corners"],
   },
   {
@@ -32,6 +34,7 @@ const businessCardCards: BusinessCardType[] = [
     description: "High-contrast dimensional gloss applied selectively over logos or typography, creating an irresistible tactile and visual contrast.",
     image: "/images/cards/spot-uv.jpg",
     tag: "High Contrast",
+    href: "/products/soft-touch-business-cards",
     features: ["50-micron raised 3D height", "Mirror gloss reflection", "Stunning over dark palettes"],
   },
   {
@@ -42,6 +45,7 @@ const businessCardCards: BusinessCardType[] = [
     description: "Crisp sculptural dimensional impression pressed deep into plush cotton paper fibers without ink, highlighting pure artisanal craftsmanship.",
     image: "/images/cards/embossed.jpg",
     tag: "Artisanal Letterpress",
+    href: "/products/embossed-business-cards",
     features: ["Deep sculptural deboss/emboss", "Heavy unbleached cotton fibers", "Authentic vintage press feel"],
   },
   {
@@ -52,6 +56,7 @@ const businessCardCards: BusinessCardType[] = [
     description: "Metallic foil heat-fused onto rich cardstock for an unmistakable, prestigious mirror reflection in Champagne Gold, Copper, or Rose Gold.",
     image: "/images/cards/foil-stamped.jpg",
     tag: "Prestige Metallic",
+    href: "/products/luxury-foil-business-cards",
     features: ["German foil die technology", "Razor-sharp serif registration", "Available in 12 metallic foils"],
   },
   {
@@ -62,6 +67,7 @@ const businessCardCards: BusinessCardType[] = [
     description: "Subtle elegance with generous negative space, refined typography, and ultra-clean machine die-cut edges that speak volumes.",
     image: "/images/cards/minimalist.jpg",
     tag: "Modern Swiss",
+    href: "/products/standard-business-cards",
     features: ["Subtle organic paper tooth", "Flawless monochrome contrast", "Contemporary executive aesthetic"],
   },
   {
@@ -72,6 +78,7 @@ const businessCardCards: BusinessCardType[] = [
     description: "Substantial multi-layer board with a visible colored or hand-gilded copper edge, combining luxury tactile linen paper with executive heft.",
     image: "/images/cards/textured-cotton.jpg",
     tag: "Luxury Triplex",
+    href: "/services/business-card-printing",
     features: ["Hand-gilded metallic edges", "Textured Italian linen finish", "Rigid 700 GSM sandwich core"],
   },
 ];
@@ -92,11 +99,11 @@ export default function BusinessCardsSection() {
           </div>
 
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-            First Impressions Start with a <span className="font-normal text-[#D4AF37]">Business Card.</span>
+            Luxury Business Card Printing in Dubai: <span className="font-normal text-[#D4AF37]">Prestige Cards.</span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-            Make every introduction memorable with professionally printed business cards designed to reflect your brand.
+            Make every executive introduction memorable with professionally printed luxury business cards tailored to your brand in Dubai and across the UAE.
           </p>
         </div>
 
@@ -105,14 +112,14 @@ export default function BusinessCardsSection() {
           {businessCardCards.map((card) => (
             <Link
               key={card.id}
-              href="/products/standard-business-cards"
+              href={card.href}
               className="group flex flex-col rounded-2xl border border-[#27272A] bg-[#141416] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D4AF37] hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.22)]"
             >
               {/* Product Photography Container */}
               <div className="relative aspect-4/3 w-full overflow-hidden bg-[#050505]">
                 <Image
                   src={card.image}
-                  alt={`Glosprint ${card.name} in Dubai`}
+                  alt={`Bespoke ${card.name} in Dubai — ${card.finishType} on ${card.paperStock}`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
@@ -133,7 +140,7 @@ export default function BusinessCardsSection() {
                     {card.paperStock}
                   </span>
                   <span className="flex items-center gap-1 font-semibold text-[#F3E5AB]">
-                    <span>Configure Card</span>
+                    <span>Configure {card.name}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -167,7 +174,7 @@ export default function BusinessCardsSection() {
 
                 {/* Card Action Link */}
                 <div className="mt-6 pt-4 border-t border-[#27272A]/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors">
-                  <span>Explore Paper Stocks & Finishes</span>
+                  <span>Explore {card.name} Finishes</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
                 </div>
               </div>

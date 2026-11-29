@@ -17,7 +17,10 @@ import JsonLd from "@/components/seo/JsonLd";
 import FaqAccordion from "@/components/ui/FaqAccordion";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { services } from "@/data/services";
-import { createServiceSchema, createFAQSchema } from "@/lib/structured-data";
+import {
+  createServiceSchema,
+  createFAQSchema,
+} from "@/lib/structured-data";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 import { buildMetadata } from "@/lib/seo";
 
@@ -36,22 +39,28 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const service = services.find((s) => s.slug === slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | GLOSPRINT Dubai",
-    };
+    return buildMetadata({
+      title: "Service Not Found",
+      description: "The requested printing service could not be located on GLOSPRINT Dubai.",
+      canonicalPath: `/services/${slug}`,
+      noIndex: true,
+    });
   }
 
   return buildMetadata({
-    title: service.seoTitle,
+    title: service.seoTitle || `${service.name} Printing Services`,
     description: service.seoDescription,
     canonicalPath: `/services/${service.slug}`,
-    keywords: [
-      service.name,
-      `${service.name} Dubai`,
-      `Best ${service.name} in UAE`,
-      "Luxury Printing Dubai",
-      "Commercial Printing Press Dubai",
-    ],
+    keywords: Array.from(
+      new Set([
+        service.name,
+        `${service.name} Dubai`,
+        `Best ${service.name} in UAE`,
+        "Luxury Printing Dubai",
+        "Commercial Printing Press Dubai",
+        ...(service.targetKeywords || []),
+      ])
+    ),
     image: service.heroImage,
   });
 }
@@ -97,7 +106,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white font-serif leading-tight">
-                {service.name}
+                {service.h1 || service.name}
               </h1>
 
               <p className="text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
@@ -144,7 +153,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <div className="relative aspect-[4/3] rounded-xs overflow-hidden border border-[#27272A] bg-[#141416] shadow-2xl">
                 <Image
                   src={service.heroImage}
-                  alt={`${service.name} — GLOSPRINT Dubai`}
+                  alt={service.heroImageAlt || `${service.name} — GLOSPRINT Dubai`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 45vw"
@@ -170,7 +179,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   Precision Execution & Luxury Finishes
                 </h2>
                 <div className="mt-4 text-[#A1A1AA] leading-relaxed font-light space-y-4 text-base">
-                  <p>{service.fullDescription}</p>
+                  {service.fullDescription.split("\n\n").map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
                 </div>
               </div>
 

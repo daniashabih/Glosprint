@@ -3,11 +3,13 @@
  * Premium Printing Press in Dubai, UAE
  */
 
+import { SITE_URL as CONFIG_SITE_URL } from "@/config/seo";
+
 export const BRAND_NAME = "GLOSPRINT";
 export const BRAND_LEGAL_NAME = "Glosprint Creative & Commercial Printing LLC";
 export const BRAND_TAGLINE = "Premium Printing & Creative Branding Solutions";
 export const BRAND_LOCATION = "Dubai, United Arab Emirates";
-export const SITE_URL = "https://www.glosprint.net";
+export const SITE_URL = CONFIG_SITE_URL;
 
 export const DUBAI_SEO_KEYWORDS = [
   "Printing Press Dubai",

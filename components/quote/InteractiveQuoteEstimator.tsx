@@ -20,6 +20,7 @@ import {
   createInteractiveQuoteWhatsAppUrl,
   createQuoteMailtoUrl,
 } from "@/lib/whatsapp";
+import { trackQuoteSubmission } from "@/lib/analytics";
 import {
   QuoteFormState,
   validateQuoteForm,
@@ -137,6 +138,16 @@ export default function InteractiveQuoteEstimator() {
       return;
     }
 
+    // Track quotation estimation submission (Strictly NO PII)
+    trackQuoteSubmission({
+      service: formState.product || activeProduct.name,
+      product: formState.product || activeProduct.name,
+      category: formState.category,
+      quantity: formState.quantity,
+      urgency: formState.deliveryDate ? `Required: ${formState.deliveryDate}` : "Standard",
+      method: "estimator_generated",
+    });
+
     setErrors({});
     setIsSubmitted(true);
   };
@@ -248,6 +259,15 @@ export default function InteractiveQuoteEstimator() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                trackQuoteSubmission({
+                  service: formState.product || activeProduct.name,
+                  product: formState.product || activeProduct.name,
+                  category: formState.category,
+                  quantity: formState.quantity,
+                  method: "whatsapp",
+                });
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#18181B] hover:bg-[#D4AF37] text-white px-6 py-3 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs"
             >
               <MessageSquare className="w-4 h-4" />
@@ -265,6 +285,15 @@ export default function InteractiveQuoteEstimator() {
 
             <a
               href={mailtoUrl}
+              onClick={() => {
+                trackQuoteSubmission({
+                  service: formState.product || activeProduct.name,
+                  product: formState.product || activeProduct.name,
+                  category: formState.category,
+                  quantity: formState.quantity,
+                  method: "email",
+                });
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#18181B] hover:bg-[#D4AF37] text-white px-5 py-3 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <span>Email Request</span>

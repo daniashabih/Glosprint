@@ -1,12 +1,13 @@
 import { companyInfo } from "@/data/company";
+import { SITE_URL, SEO_CONFIG } from "@/config/seo";
 
 export const siteConfig = {
   name: companyInfo.name,
   legalName: companyInfo.legalName,
   tagline: companyInfo.tagline,
   description: companyInfo.description,
-  url: companyInfo.siteUrl,
-  ogImage: `${companyInfo.siteUrl}/logo/glosprint-logo-full.png`,
+  url: SITE_URL,
+  ogImage: `${SITE_URL}${SEO_CONFIG.defaultOgImage.url}`,
   brandPillars: [
     "Premium Printing Solutions",
     "High-Quality Precision Printing",

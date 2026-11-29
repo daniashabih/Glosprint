@@ -6,7 +6,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Commercial & Luxury Printing Products Catalog | GLOSPRINT Dubai",
+  title: "Commercial & Luxury Printing Products Catalog",
   description:
     "Explore GLOSPRINT's comprehensive printing product catalog across business stationery, custom rigid packaging, marketing brochures, waterproof stickers, signage, and corporate gifts.",
   canonicalPath: "/products",

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { MessageSquare, ArrowUp } from "lucide-react";
 import { createWhatsAppChatUrl } from "@/lib/whatsapp";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function FloatingActions() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -46,6 +47,7 @@ export default function FloatingActions() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick("floating_button", "WhatsApp Quote")}
         aria-label="Chat directly on WhatsApp with GLOSPRINT Dubai"
         className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#18181B] text-white rounded-full shadow-lg hover:shadow-xl hover:bg-[#D4AF37] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
       >

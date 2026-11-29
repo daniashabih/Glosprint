@@ -103,7 +103,7 @@ export default function ServicesGrid() {
           </div>
 
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-            Commercial &amp; Luxury <span className="font-normal text-[#D4AF37]">Printing Solutions.</span>
+            Commercial &amp; Luxury <span className="font-normal text-[#D4AF37]">Printing Services in Dubai.</span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
@@ -122,7 +122,7 @@ export default function ServicesGrid() {
               <div className="relative aspect-4/3 w-full overflow-hidden bg-[#0D0D10]">
                 <Image
                   src={service.image}
-                  alt={`GLOSPRINT ${service.title} printing service`}
+                  alt={`GLOSPRINT ${service.title} printing services in Dubai — ${service.specs}`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -160,7 +160,7 @@ export default function ServicesGrid() {
                     href={service.href}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors"
                   >
-                    <span>Explore Service</span>
+                    <span>Explore {service.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
                   </Link>
                 </div>
@@ -175,7 +175,7 @@ export default function ServicesGrid() {
             href="/services"
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
           >
-            <span>View All Printing Capabilities</span>
+            <span>View All 15 Printing Services</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

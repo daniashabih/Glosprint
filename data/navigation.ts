@@ -17,6 +17,11 @@ export const headerNav: NavItem[] = [
         description: "Complete commercial, digital & offset printing solutions in Dubai",
       },
       {
+        title: "Dubai Printing Press Hub",
+        href: "/dubai-printing-press",
+        description: "Al Quoz facility, turnaround tiers & UAE service areas",
+      },
+      {
         title: "Custom Sticker & Label Printing",
         href: "/services/sticker-label-printing",
         description: "Die-cut stickers, waterproof vinyl labels & packaging seals",
@@ -125,9 +130,10 @@ export const footerLinks = {
   ],
   company: [
     { title: "About GLOSPRINT", href: "/about" },
+    { title: "Printing Press Dubai", href: "/dubai-printing-press" },
     { title: "Our Portfolio", href: "/portfolio" },
     { title: "Printing Knowledge & Blog", href: "/blog" },
     { title: "Contact Our Atelier", href: "/contact" },
-    { title: "Interactive Quote Estimator", href: "/request-quote" },
+    { title: "Interactive Quote Estimator", href: "/request-a-quote" },
   ],
 };

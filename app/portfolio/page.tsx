@@ -5,7 +5,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Portfolio & Print Gallery | GLOSPRINT Dubai",
+  title: "Portfolio & Print Gallery — Selected Commercial Works",
   description:
     "Explore GLOSPRINT's gallery of luxury packaging, foil-stamped business cards, executive stationery, coffee-table lookbooks, and 3D architectural signage in Dubai.",
   canonicalPath: "/portfolio",

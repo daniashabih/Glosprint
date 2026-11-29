@@ -146,6 +146,8 @@ export default function MobileNav() {
             <Link
               href="/request-a-quote"
               onClick={() => setIsOpen(false)}
+              data-cta-name="Request a Custom Quote"
+              data-analytics-location="mobile_nav_drawer"
               className="w-full inline-flex items-center justify-center px-5 py-3.5 text-xs font-bold uppercase tracking-wider bg-[#18181B] text-white hover:bg-[#D4AF37] transition-colors rounded-xs shadow-md"
             >
               Request a Custom Quote
@@ -156,6 +158,7 @@ export default function MobileNav() {
           <div className="pt-6 border-t border-[#27272A] space-y-3">
             <a
               href={`tel:${companyInfo.phone}`}
+              data-analytics-location="mobile_nav_drawer"
               className="flex items-center gap-3 text-xs text-[#A1A1AA] hover:text-[#D4AF37] transition-colors"
             >
               <Phone className="w-4 h-4 text-[#D4AF37]" />
@@ -165,6 +168,7 @@ export default function MobileNav() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-location="mobile_nav_drawer"
               className="flex items-center gap-3 text-xs text-[#D4AF37] font-medium hover:text-white transition-colors"
             >
               <MessageSquare className="w-4 h-4" />

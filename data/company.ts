@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/config/seo";
+
 export const companyInfo = {
   name: "GLOSPRINT",
   legalName: "Glosprint Creative & Commercial Printing LLC",
@@ -48,5 +50,5 @@ export const companyInfo = {
     linkedin: "https://linkedin.com/company/glosprint",
     facebook: "https://facebook.com/glosprint.ae",
   },
-  siteUrl: "https://www.glosprint.net",
+  siteUrl: SITE_URL,
 };

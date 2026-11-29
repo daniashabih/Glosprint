@@ -25,10 +25,14 @@ export default function Header() {
       <div className="hidden md:block bg-[#0D0D10] border-b border-[#27272A] py-2 text-xs text-[#A1A1AA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-1.5">
+            <Link
+              href="/dubai-printing-press"
+              className="flex items-center gap-1.5 text-[#A1A1AA] hover:text-[#D4AF37] transition-colors"
+              title="Glosprint Commercial Printing Press in Al Quoz, Dubai"
+            >
               <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>{companyInfo.address.neighborhood}, {companyInfo.address.city}, UAE</span>
-            </div>
+            </Link>
             <div className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Mon – Sat: 8:30 AM – 7:30 PM GST</span>
@@ -38,6 +42,7 @@ export default function Header() {
           <div className="flex items-center gap-5">
             <a
               href={`tel:${companyInfo.phone}`}
+              data-analytics-location="header_topbar"
               className="flex items-center gap-1.5 text-[#A1A1AA] hover:text-[#D4AF37] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -48,6 +53,7 @@ export default function Header() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-location="header_topbar"
               className="flex items-center gap-1.5 text-[#D4AF37] hover:text-white font-medium transition-colors"
             >
               <MessageSquare className="w-3.5 h-3.5" />
@@ -139,6 +145,8 @@ export default function Header() {
               href="/request-a-quote"
               variant="primary"
               size="sm"
+              data-cta-name="Request a Quote"
+              data-analytics-location="header_navbar"
               className="hidden sm:inline-flex tracking-wider text-xs uppercase whitespace-nowrap shadow-sm hover:shadow-md"
             >
               Request a Quote

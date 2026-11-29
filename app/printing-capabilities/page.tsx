@@ -14,7 +14,7 @@ import FinishesShowcase from "@/components/sections/FinishesShowcase";
 import HowItWorks from "@/components/sections/HowItWorks";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Commercial Printing Capabilities & Artisanal Finishes | GLOSPRINT Dubai",
+  title: "Commercial Printing Capabilities & Artisanal Luxury Finishes",
   description:
     "Explore GLOSPRINT's 15 industrial printing and luxury finishing capabilities in Dubai: Offset litho, digital express, large format UV, hot foil stamping, embossing, raised 3D spot UV, and custom binding.",
   canonicalPath: "/printing-capabilities",

@@ -27,13 +27,16 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return {
-      title: "Article Not Found | GLOSPRINT Dubai",
-    };
+    return buildMetadata({
+      title: "Article Not Found",
+      description: "The requested article could not be located on GLOSPRINT Dubai.",
+      canonicalPath: `/blog/${slug}`,
+      noIndex: true,
+    });
   }
 
   return buildMetadata({
-    title: `${post.title} | GLOSPRINT Journal`,
+    title: post.title,
     description: post.metaDescription || post.excerpt,
     canonicalPath: `/blog/${post.slug}`,
     keywords: post.tags,

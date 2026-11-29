@@ -92,7 +92,7 @@ export default function FeaturedProducts() {
           </div>
 
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-            Featured <span className="font-normal text-[#D4AF37]">Products</span> &amp; Bestsellers
+            Featured Commercial <span className="font-normal text-[#D4AF37]">Printing Products in Dubai.</span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
@@ -111,7 +111,7 @@ export default function FeaturedProducts() {
               <div className="relative aspect-4/3 w-full overflow-hidden bg-[#050505]">
                 <Image
                   src={product.image}
-                  alt={`GLOSPRINT ${product.name}`}
+                  alt={`GLOSPRINT ${product.name} — custom ${product.category} in Dubai`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
@@ -153,12 +153,12 @@ export default function FeaturedProducts() {
                     href={product.href}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors"
                   >
-                    <span>View Specifications</span>
+                    <span>Configure {product.name}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
                   </Link>
 
                   <Link
-                    href="/request-a-quote"
+                    href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
                     className="text-xs font-semibold text-[#D4AF37] hover:text-white transition-colors underline"
                   >
                     Quick Quote

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MessageSquare, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { services } from "@/data/services";
 import { ContactFormData, createContactWhatsAppUrl, createContactMailtoUrl } from "@/lib/whatsapp";
+import { trackContactSubmission } from "@/lib/analytics";
 
 interface FormErrors {
   fullName?: string;
@@ -60,6 +61,12 @@ export default function ContactForm() {
     e.preventDefault();
     if (!validate()) return;
 
+    // Track contact inquiry conversion (Strictly NO PII)
+    trackContactSubmission({
+      service: formData.service || "General Inquiry",
+      method: "whatsapp",
+    });
+
     const url = createContactWhatsAppUrl(formData);
     setSubmittedMethod("whatsapp");
     window.open(url, "_blank");
@@ -68,6 +75,12 @@ export default function ContactForm() {
   const handleSubmitMailto = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+
+    // Track contact inquiry conversion (Strictly NO PII)
+    trackContactSubmission({
+      service: formData.service || "General Inquiry",
+      method: "email",
+    });
 
     const url = createContactMailtoUrl(formData);
     setSubmittedMethod("email");

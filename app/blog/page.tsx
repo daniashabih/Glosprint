@@ -8,7 +8,7 @@ import { blogPosts } from "@/data/blog";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Blog & Printing Insights Dubai | GLOSPRINT",
+  title: "The GLOSPRINT Journal — Printing Insights & Packaging Guides",
   description:
     "Expert technical articles, luxury packaging trends, paper guides, and commercial print insights for marketing directors and founders in Dubai and the GCC.",
   canonicalPath: "/blog",

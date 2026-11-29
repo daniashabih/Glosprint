@@ -8,7 +8,7 @@ export default function FaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           overline="Clear Answers"
-          title="Frequently Asked Questions"
+          title="Printing Services Dubai: Frequently Asked Questions"
           description="Everything you need to know about our commercial and luxury printing services, delivery timelines, paper stocks, and proofing in Dubai."
         />
 
