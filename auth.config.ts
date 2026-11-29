@@ -30,6 +30,10 @@ export const authConfig = {
       // Always show the account chooser so a shared browser cannot silently
       // reuse whoever signed in last.
       authorization: { params: { prompt: "select_account" } },
+      // PKCE protects the code exchange; `state` binds the callback to the
+      // browser that started the flow. Both are required explicitly so a
+      // future library default cannot silently drop either.
+      checks: ["pkce", "state"],
     }),
   ],
   session: {
