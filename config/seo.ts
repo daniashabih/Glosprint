@@ -67,6 +67,8 @@ export const SEO_CONFIG = {
     "/api/",
     "/request-quote",
     "/capabilities",
+    "/admin",
+    "/admin/",
   ],
   keywords: [
     "Printing Press Dubai",

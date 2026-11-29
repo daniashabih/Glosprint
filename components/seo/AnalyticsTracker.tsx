@@ -24,6 +24,9 @@ export default function AnalyticsTracker() {
 
   // Track page views on route changes
   useEffect(() => {
+    // The private dashboard must never send analytics hits (no PII, no admin data).
+    if (pathname?.startsWith("/admin")) return;
+
     const fullPath = searchParams?.toString()
       ? `${pathname}?${searchParams.toString()}`
       : pathname;
@@ -39,6 +42,8 @@ export default function AnalyticsTracker() {
 
   // Global delegated click listener for telephone, WhatsApp, and CTA elements
   useEffect(() => {
+    if (pathname?.startsWith("/admin")) return;
+
     const handleGlobalClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement)?.closest("a, button");
       if (!target) return;
@@ -93,7 +98,7 @@ export default function AnalyticsTracker() {
     return () => {
       document.removeEventListener("click", handleGlobalClick, { capture: true });
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
