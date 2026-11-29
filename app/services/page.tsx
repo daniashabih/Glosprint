@@ -5,16 +5,18 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Commercial & Luxury Printing Services in Dubai",
+  title: "Printing Services Dubai | Commercial Print Press | GLOSPRINT",
   description:
-    "Explore GLOSPRINT's comprehensive printing services in Dubai: luxury business cards, rigid boxes, packaging, brochures, corporate stationery, signage, and offset printing.",
+    "Explore GLOSPRINT's 15 commercial & luxury printing services in Dubai: business cards, packaging boxes, brochures, flyers, banners & stationery. Get a quote.",
   canonicalPath: "/services",
   keywords: [
     "Printing Services in Dubai",
     "Commercial Printers Dubai",
     "Luxury Printing Dubai",
-    "Custom Packaging Dubai",
+    "Offset Printing Press Dubai",
+    "Digital Printing Services UAE",
     "Business Card Printing Dubai",
+    "Packaging Printing Dubai",
     "Brochure Printing Dubai",
   ],
 });
@@ -32,7 +34,7 @@ export default function ServicesPage() {
               Bespoke Print Solutions
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Our Printing Services
+              Commercial &amp; Luxury Printing Services in Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Explore our complete suite of 15 commercial, digital, packaging, and architectural print specialties engineered to elevate corporate and luxury brands in Dubai.

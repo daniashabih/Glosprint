@@ -85,30 +85,30 @@ const stickerItems: StickerItem[] = [
 
 export default function StickerTypes() {
   return (
-    <section className="bg-[#050505] py-20 md:py-28 border-b border-[#27272A]" id="sticker-section">
+    <section className="bg-[#050505] py-14 sm:py-20 md:py-28 border-b border-[#27272A]" id="sticker-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
+            <span className="text-[10px] xs:text-[11px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#D4AF37]">
               Custom Sticker Printing
             </span>
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
           </div>
 
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+          <h2 className="mt-3 sm:mt-4 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             Custom Sticker Printing Dubai: <span className="font-normal text-[#D4AF37]">Labels That Stick.</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-xs xs:text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
             From vibrant holographic retail stickers to weatherproof industrial vinyl labels, we produce high-impact stickers with razor-sharp die-cutting and durable finishes.
           </p>
         </div>
 
         {/* Large Product Photography Cards Grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {stickerItems.map((item) => (
             <Link
               key={item.id}

@@ -5,9 +5,9 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Portfolio & Print Gallery — Selected Commercial Works",
+  title: "Print Portfolio Dubai | Luxury Client Works | GLOSPRINT",
   description:
-    "Explore GLOSPRINT's gallery of luxury packaging, foil-stamped business cards, executive stationery, coffee-table lookbooks, and 3D architectural signage in Dubai.",
+    "Explore GLOSPRINT's portfolio of luxury packaging, hot foil business cards, corporate stationery, lookbooks & signage fabricated in Dubai. View our work.",
   canonicalPath: "/portfolio",
   keywords: [
     "Printing Portfolio Dubai",
@@ -15,6 +15,7 @@ export const metadata: Metadata = buildMetadata({
     "Foil Stamped Cards Gallery",
     "Commercial Print Samples Dubai",
     "Signage Projects UAE",
+    "Print Craftsmen Dubai",
   ],
 });
 
@@ -31,7 +32,7 @@ export default function PortfolioPage() {
               Artisan Portfolio
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Selected Works
+              Commercial &amp; Luxury Print Portfolio in Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Discover how our mastery of Heidelberg offset presses, bespoke Swiss cutting, and hand-applied luxury foils brings corporate and luxury brand identities to life.

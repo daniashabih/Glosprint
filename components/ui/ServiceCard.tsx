@@ -15,7 +15,7 @@ export default function ServiceCard({ service, priority = false }: ServiceCardPr
       <div className="relative aspect-[16/10] overflow-hidden bg-[#0D0D10]">
         <Image
           src={service.heroImage}
-          alt={`${service.name} Dubai — GLOSPRINT`}
+          alt={service.heroImageAlt || `${service.name} printing services in Dubai — GLOSPRINT`}
           fill
           priority={priority}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -80,7 +80,7 @@ export default function ServiceCard({ service, priority = false }: ServiceCardPr
             href={`/services/${service.slug}`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors"
           >
-            <span>Learn More</span>
+            <span>Explore {service.name}</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
 

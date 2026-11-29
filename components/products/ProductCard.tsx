@@ -18,7 +18,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       >
         <Image
           src={product.heroImage}
-          alt={product.name}
+          alt={`${product.name} — custom ${product.categoryName} printing in Dubai`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           priority={priority}
@@ -84,7 +84,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             href={`/products/${product.slug}`}
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#0D0D10] border border-[#27272A] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all rounded-xs"
           >
-            <span>Specs & Details</span>
+            <span>View Specifications</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link

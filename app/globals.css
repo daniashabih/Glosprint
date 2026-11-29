@@ -61,18 +61,97 @@ html {
   background-color: #000000;
   color: #FFFFFF;
   color-scheme: dark;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: #000000;
   color: #FFFFFF;
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  min-width: 320px;
+}
+
+/* Fluid Container Widths */
+.container-responsive {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 1280px) {
+  .container-responsive {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-responsive {
+    max-width: 1440px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container-responsive {
+    max-width: 1680px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .container-responsive {
+    max-width: 2000px;
+  }
+}
+
+/* Fluid Headings using CSS clamp */
+.fluid-h1 {
+  font-size: clamp(1.85rem, 4.5vw + 0.5rem, 3.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.fluid-h2 {
+  font-size: clamp(1.5rem, 3vw + 0.5rem, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.fluid-h3 {
+  font-size: clamp(1.25rem, 2vw + 0.5rem, 1.85rem);
+  line-height: 1.25;
+}
+
+/* Safe horizontal touch scrolling with hidden scrollbar for chips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent image and media distortion or overflow */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  max-width: 100%;
 }
 
 /* Custom dark scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -81,7 +160,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: #27272A;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -151,8 +230,41 @@ select option {
 
 @media (max-width: 639px) {
   .logo-container img {
-    height: 46px;
-    max-width: 180px;
+    height: 42px;
+    max-width: 170px;
+  }
+}
+
+@media (max-width: 375px) {
+  .logo-container img {
+    height: 36px;
+    max-width: 140px;
+  }
+}
+
+@media (max-width: 359px) {
+  .logo-container img {
+    height: 32px;
+    max-width: 125px;
+  }
+}
+
+/* Prevent auto-zoom on iOS Safari when focusing form inputs on mobile */
+@media (max-width: 639px) {
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Respect user preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -173,13 +285,23 @@ select option {
 
 .hero-inner {
   width: 100%;
-  min-height: 560px;
+  min-height: auto;
 }
 
 @media (min-width: 1024px) {
   .hero-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-inner {
+    max-width: 2000px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 640px;
   }
 }
 

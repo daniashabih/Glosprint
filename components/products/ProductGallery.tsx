@@ -23,7 +23,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
       <div className="relative aspect-4/3 sm:aspect-16/11 bg-[#0D0D10] border border-[#27272A] rounded-xs overflow-hidden shadow-xl">
         <Image
           src={currentImage}
-          alt={`${productName} view ${activeImageIndex + 1}`}
+          alt={`${productName} printing in Dubai — premium finish sample view ${activeImageIndex + 1} by GLOSPRINT`}
           fill
           priority
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -50,7 +50,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
             >
               <Image
                 src={img}
-                alt={`${productName} thumbnail ${idx + 1}`}
+                alt={`${productName} specification sample thumbnail ${idx + 1}`}
                 fill
                 sizes="80px"
                 className="object-cover object-center"

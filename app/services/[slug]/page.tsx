@@ -53,6 +53,8 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     canonicalPath: `/services/${service.slug}`,
     keywords: Array.from(
       new Set([
+        service.primaryKeyword || service.name,
+        ...(service.secondaryKeywords || []),
         service.name,
         `${service.name} Dubai`,
         `Best ${service.name} in UAE`,

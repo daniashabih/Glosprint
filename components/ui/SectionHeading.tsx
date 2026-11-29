@@ -33,12 +33,12 @@ export default function SectionHeading({
         </div>
       )}
 
-      <TitleTag className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight leading-tight font-serif text-white">
+      <TitleTag className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight leading-tight font-serif text-white">
         {title}
       </TitleTag>
 
       {description && (
-        <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-2xl font-light text-[#A1A1AA]">
+        <p className="mt-3 sm:mt-4 text-xs xs:text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-light text-[#A1A1AA]">
           {description}
         </p>
       )}

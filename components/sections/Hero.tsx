@@ -17,70 +17,70 @@ export default function Hero() {
       <div className="pointer-events-none absolute left-1/3 bottom-0 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
       {/* Hero Inner 2-column full-width grid matching exact specifications */}
-      <div className="hero-inner w-full min-h-[540px] lg:min-h-[600px] xl:min-h-[660px] grid grid-cols-1 lg:grid-cols-2 items-stretch">
+      <div className="hero-inner w-full max-w-[2000px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
         
         {/* LEFT COLUMN: Hero Content */}
-        <div className="flex flex-col justify-center px-5 sm:px-8 md:px-12 lg:pl-12 lg:pr-8 xl:pl-20 xl:pr-12 2xl:pl-28 py-8 sm:py-10 lg:py-12 z-10">
+        <div className="flex flex-col justify-center px-4 xs:px-6 sm:px-8 md:px-12 lg:pl-10 lg:pr-8 xl:pl-16 xl:pr-12 2xl:pl-24 py-8 sm:py-10 lg:py-12 z-10">
           
           {/* Eyebrow */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="inline-block border-b-2 border-[#D4AF37] pb-1">
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#D4AF37]">
+              <span className="text-[10px] xs:text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#D4AF37]">
                 PREMIUM PRINTING SOLUTIONS DUBAI
               </span>
             </div>
-            <Sparkles className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+            <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
           </div>
 
           {/* Main Heading */}
-          <h1 className="mt-5 font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.8rem] 2xl:text-[4.4rem] font-bold tracking-tight leading-[1.08] text-white">
+          <h1 className="mt-4 sm:mt-5 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.8rem] 2xl:text-[4.2rem] font-bold tracking-tight leading-[1.1] text-white">
             <span>Premium Printing Press in Dubai.</span>
             <span className="block gold-gradient-text mt-1 sm:mt-2">Crafted for Luxury &amp; Business.</span>
           </h1>
 
           {/* Description */}
-          <p className="mt-5 sm:mt-6 text-sm sm:text-base lg:text-lg xl:text-xl font-normal leading-relaxed text-[#A1A1AA] max-w-xl">
+          <p className="mt-4 sm:mt-6 text-xs xs:text-sm sm:text-base lg:text-lg xl:text-xl font-normal leading-relaxed text-[#A1A1AA] max-w-xl">
             From custom die-cut stickers to luxury gold-foiled business cards and bespoke packaging, we engineer world-class commercial printing solutions that elevate corporate brands and retail businesses across Dubai and the UAE.
           </p>
 
           {/* Dual Category Spotlight Badges */}
-          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
               href="#sticker-section"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#141416] hover:bg-[#1F1F23] border border-[#27272A] px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:border-[#D4AF37] shadow-sm"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#141416] hover:bg-[#1F1F23] border border-[#27272A] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white transition-all duration-200 hover:border-[#D4AF37] shadow-sm max-w-full"
             >
-              <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
-              <span>Custom Stickers: Die-Cut &bull; Waterproof &bull; Holographic</span>
+              <span className="h-2 w-2 rounded-full bg-[#D4AF37] shrink-0" />
+              <span className="truncate xs:whitespace-normal">Custom Stickers: Die-Cut &bull; Waterproof &bull; Holographic</span>
             </Link>
             <Link
               href="#business-cards-section"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#141416] hover:bg-[#1F1F23] border border-[#27272A] px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:border-[#D4AF37] shadow-sm"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#141416] hover:bg-[#1F1F23] border border-[#27272A] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white transition-all duration-200 hover:border-[#D4AF37] shadow-sm max-w-full"
             >
-              <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
-              <span>Business Cards: Gold Foil &bull; Spot UV &bull; Embossed</span>
+              <span className="h-2 w-2 rounded-full bg-[#D4AF37] shrink-0" />
+              <span className="truncate xs:whitespace-normal">Business Cards: Gold Foil &bull; Spot UV &bull; Embossed</span>
             </Link>
           </div>
 
           {/* Call-To-Action Buttons */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
+          <div className="mt-6 sm:mt-10 flex flex-col xs:flex-row items-stretch xs:items-center gap-3 sm:gap-5">
             <Link
               href="/services"
               data-cta-name="Explore Our Services"
               data-analytics-location="hero_section"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D4AF37] px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold text-black shadow-[0_12px_28px_-10px_rgba(212,175,55,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3E5AB] hover:shadow-[0_16px_32px_-10px_rgba(212,175,55,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D4AF37] min-h-[46px] sm:min-h-[50px] px-6 py-3 sm:px-8 sm:py-4 text-xs xs:text-sm sm:text-base font-bold text-black shadow-[0_12px_28px_-10px_rgba(212,175,55,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F3E5AB] hover:shadow-[0_16px_32px_-10px_rgba(212,175,55,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] w-full xs:w-auto text-center"
             >
               <span>Explore Our Services</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 shrink-0" />
             </Link>
 
             <Link
               href="/request-a-quote"
               data-cta-name="Request a Quote"
               data-analytics-location="hero_section"
-              className="group inline-flex items-center justify-center gap-3 rounded-full border border-[#27272A] bg-[#141416] px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-xs shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#1F1F23] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+              className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 rounded-full border border-[#27272A] bg-[#141416] min-h-[46px] sm:min-h-[50px] px-5 py-3 sm:px-7 sm:py-3.5 text-xs xs:text-sm sm:text-base font-semibold text-white backdrop-blur-xs shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#1F1F23] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] w-full xs:w-auto text-center"
             >
-              <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#D4AF37] text-black transition-colors duration-300 group-hover:bg-[#F3E5AB]">
-                <Play className="h-3 w-3 fill-current ml-0.5" />
+              <span className="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#D4AF37] text-black transition-colors duration-300 group-hover:bg-[#F3E5AB] shrink-0">
+                <Play className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-current ml-0.5" />
               </span>
               <span>Request a Quote</span>
             </Link>
@@ -111,7 +111,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT COLUMN: Product Photography Composition */}
-        <div className="relative w-full h-[440px] sm:h-[520px] md:h-[600px] lg:h-auto min-h-[440px] lg:min-h-full flex items-stretch overflow-hidden bg-[#0A0A0C]">
+        <div className="relative w-full h-[260px] xs:h-[320px] sm:h-[420px] md:h-[500px] lg:h-auto min-h-[260px] xs:min-h-[320px] lg:min-h-full flex items-stretch overflow-hidden bg-[#0A0A0C]">
           
           {/* Seamless gradient blend on the left edge into the pure black hero container */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-24 xl:w-36 bg-gradient-to-r from-[#000000] via-[#000000]/60 to-transparent z-10 hidden lg:block" />
@@ -157,11 +157,11 @@ export default function Hero() {
       </div>
 
       {/* Mobile Trust Pillars: 2x2 grid */}
-      <div className="sm:hidden px-4 py-4 bg-[#0A0A0C] border-t border-[#27272A] grid grid-cols-2 gap-3">
+      <div className="sm:hidden px-3 xs:px-4 py-3.5 bg-[#0A0A0C] border-t border-[#27272A] grid grid-cols-2 gap-2 xs:gap-3">
         {features.map((feature) => (
-          <div key={feature.label} className="flex items-center gap-2">
-            <feature.icon className="h-4 w-4 shrink-0 text-[#D4AF37]" strokeWidth={2} />
-            <span className="text-[11px] font-semibold text-white leading-tight">
+          <div key={feature.label} className="flex items-center gap-1.5 xs:gap-2">
+            <feature.icon className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" strokeWidth={2} />
+            <span className="text-[10px] xs:text-[11px] font-semibold text-white leading-tight">
               {feature.label}
             </span>
           </div>

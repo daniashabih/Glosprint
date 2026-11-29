@@ -29,7 +29,7 @@ export default function FinishesShowcase() {
             <div className="relative aspect-4/3 w-full bg-[#0D0D10] overflow-hidden">
               <Image
                 src={selectedFinish.image}
-                alt={selectedFinish.name}
+                alt={`Luxury print finish: ${selectedFinish.name} by GLOSPRINT Dubai — ${selectedFinish.visualEffect}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover object-center transition-all duration-500"

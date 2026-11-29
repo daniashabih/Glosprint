@@ -8,9 +8,9 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us — Luxury Commercial Printing Press & Packaging Manufacturer",
+  title: "About GLOSPRINT | Luxury Printing Press in Dubai",
   description:
-    "Learn about GLOSPRINT's artisan heritage, German Heidelberg press technology, and commitment to luxury commercial printing across Dubai and the UAE.",
+    "Discover GLOSPRINT's artisan heritage, German Heidelberg presses & commitment to luxury commercial printing in Al Quoz, Dubai. Serving UAE corporate brands.",
   canonicalPath: "/about",
   keywords: [
     "About GLOSPRINT Dubai",
@@ -18,6 +18,7 @@ export const metadata: Metadata = buildMetadata({
     "Commercial Printers Al Quoz",
     "Heidelberg Press Dubai",
     "Packaging Manufacturer Dubai",
+    "Printing Press in UAE",
   ],
 });
 
@@ -61,7 +62,7 @@ export default function AboutPage() {
               Our Heritage & Vision
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Premium Printing & Creative Branding.
+              Luxury Printing Press in Dubai: The GLOSPRINT Atelier
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Founded in Dubai, GLOSPRINT was conceived to bridge the divide between industrial manufacturing efficiency and bespoke haute-couture print craftsmanship.
@@ -107,7 +108,7 @@ export default function AboutPage() {
               <div className="relative aspect-[4/3] rounded-xs overflow-hidden border border-[#27272A] bg-[#141416] shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1000&q=80"
-                  alt="GLOSPRINT Dubai Printing Atelier & Luxury Craftsmen"
+                  alt="GLOSPRINT printing atelier and German Heidelberg press floor in Al Quoz, Dubai"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -187,7 +188,7 @@ export default function AboutPage() {
               <div className="relative aspect-square rounded-xs overflow-hidden border border-[#27272A] bg-[#141416] shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80"
-                  alt="Quality control and offset printing at GLOSPRINT Dubai"
+                  alt="Precision quality control and spectrophotometer color auditing at GLOSPRINT Dubai"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"

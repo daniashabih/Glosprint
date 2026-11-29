@@ -12,12 +12,12 @@ export default function Logo({
   size = "md",
   priority = false,
 }: LogoProps) {
-  // Size classes to preserve complete aspect ratio without any cropping
+  // Size classes to preserve complete aspect ratio without any cropping across all devices
   const sizeClasses = {
-    sm: "h-9 max-w-[140px]",
-    md: "h-12 max-w-[190px]",
-    lg: "h-16 max-w-[240px]",
-    xl: "h-20 max-w-[300px]",
+    sm: "h-8 max-w-[130px] sm:h-9 sm:max-w-[140px]",
+    md: "h-10 max-w-[155px] sm:h-12 sm:max-w-[190px]",
+    lg: "h-12 max-w-[180px] sm:h-16 sm:max-w-[240px]",
+    xl: "h-14 max-w-[210px] sm:h-20 sm:max-w-[300px]",
   }[size];
 
   return (

@@ -23,9 +23,9 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const sizeClasses = {
-    sm: "px-4 py-2 text-xs font-semibold uppercase tracking-wider",
-    md: "px-6 py-3 text-sm font-semibold uppercase tracking-wider",
-    lg: "px-8 py-4 text-sm md:text-base font-semibold uppercase tracking-wider",
+    sm: "px-3.5 py-2 text-xs font-semibold uppercase tracking-wider min-h-[38px]",
+    md: "px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider min-h-[44px]",
+    lg: "px-5 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm md:text-base font-semibold uppercase tracking-wider min-h-[48px]",
   };
 
   const variantClasses = {
@@ -42,7 +42,7 @@ export default function Button({
   };
 
   const baseClasses =
-    "inline-flex items-center justify-center gap-2 rounded-xs transition-all duration-300 cursor-pointer select-none text-center hover:-translate-y-0.5";
+    "inline-flex items-center justify-center gap-2 rounded-xs transition-all duration-300 cursor-pointer select-none text-center hover:-translate-y-0.5 max-w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]";
   const combinedClasses = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
 
   if (href) {

@@ -6,17 +6,19 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Commercial & Luxury Printing Products Catalog",
+  title: "Printing Products Catalog Dubai | 66 Items | GLOSPRINT",
   description:
-    "Explore GLOSPRINT's comprehensive printing product catalog across business stationery, custom rigid packaging, marketing brochures, waterproof stickers, signage, and corporate gifts.",
+    "Browse GLOSPRINT's full catalog of 66 commercial & luxury print products in Dubai: stickers, foil cards, rigid boxes, brochures & banners. Request a quote.",
   canonicalPath: "/products",
   keywords: [
-    "Printing Product Catalog Dubai",
+    "Printing Products Catalog Dubai",
     "Business Cards Dubai",
     "Packaging Boxes Dubai",
     "Custom Stickers Dubai",
     "Roll Up Banners Dubai",
     "Brochure Printing Dubai",
+    "Corporate Gifts Dubai",
+    "Commercial Printing UAE",
   ],
 });
 
@@ -33,7 +35,7 @@ export default function ProductsPage() {
               Complete Commercial Catalog
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Printing & Packaging Products
+              Commercial &amp; Luxury Printing Products in Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Explore our full spectrum of 66 industrial and bespoke print formats. Filter by category, paper stock, or luxury finishing, and request a tailored trade quotation.

@@ -8,15 +8,17 @@ import { blogPosts } from "@/data/blog";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "The GLOSPRINT Journal — Printing Insights & Packaging Guides",
+  title: "Printing Guides & Technical Blog Dubai | GLOSPRINT",
   description:
-    "Expert technical articles, luxury packaging trends, paper guides, and commercial print insights for marketing directors and founders in Dubai and the GCC.",
+    "Expert technical printing guides, luxury packaging insights & paper GSM tutorials from GLOSPRINT's master print engineers in Dubai. Read our journal.",
   canonicalPath: "/blog",
   keywords: [
     "Dubai Printing Blog",
     "Luxury Packaging Insights",
     "Offset vs Digital Printing Guide",
+    "Paper GSM Guide Dubai",
     "Print Craftsmanship UAE",
+    "Prepress Guidelines Dubai",
   ],
 });
 
@@ -33,7 +35,7 @@ export default function BlogListingPage() {
               Knowledge & Insights
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              The GLOSPRINT Journal
+              The GLOSPRINT Journal: Printing Guides &amp; Technical Insights in Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Explore in-depth technical guides, luxury embellishment tutorials, and strategic packaging analysis from our master print engineers in Dubai.

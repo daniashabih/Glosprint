@@ -14,9 +14,9 @@ import FinishesShowcase from "@/components/sections/FinishesShowcase";
 import HowItWorks from "@/components/sections/HowItWorks";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Commercial Printing Capabilities & Artisanal Luxury Finishes",
+  title: "Printing Capabilities & Finishes Dubai | GLOSPRINT",
   description:
-    "Explore GLOSPRINT's 15 industrial printing and luxury finishing capabilities in Dubai: Offset litho, digital express, large format UV, hot foil stamping, embossing, raised 3D spot UV, and custom binding.",
+    "Explore GLOSPRINT's 15 printing & luxury finishing capabilities in Dubai: offset, digital, large format UV, gold foil stamping, spot UV & embossing.",
   canonicalPath: "/printing-capabilities",
   keywords: [
     "Printing Capabilities Dubai",
@@ -26,6 +26,7 @@ export const metadata: Metadata = buildMetadata({
     "Embossing and Debossing Press",
     "Raised Spot UV Printing Dubai",
     "Large Format Printing Press",
+    "Commercial Printing Finishes UAE",
   ],
 });
 
@@ -44,7 +45,7 @@ export default function PrintingCapabilitiesPage() {
               Industrial & Artisanal Mastery
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-light text-white font-serif leading-tight">
-              Printing & Finishing Capabilities
+              Printing &amp; Luxury Finishing Capabilities in Dubai
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] font-light leading-relaxed">
               Explore our comprehensive repertoire of 15 advanced commercial printing technologies, tactile luxury embellishments, and structural bookbinding solutions crafted for world-class brand presentation.
@@ -93,7 +94,7 @@ export default function PrintingCapabilitiesPage() {
                     <div className="relative aspect-4/3 w-full bg-[#141416] border border-[#27272A] rounded-xs overflow-hidden shadow-xl group">
                       <Image
                         src={cap.featuredImage}
-                        alt={cap.name}
+                        alt={`GLOSPRINT Dubai printing capability: ${cap.name} — ${cap.category}`}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover object-center transition-transform duration-500 group-hover:scale-105"

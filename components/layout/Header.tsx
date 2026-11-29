@@ -9,6 +9,7 @@ import { createWhatsAppChatUrl } from "@/lib/whatsapp";
 import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import MobileNav from "@/components/layout/MobileNav";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 
 export default function Header() {
   const pathname = usePathname();
@@ -23,29 +24,30 @@ export default function Header() {
     <header className="sticky top-0 z-40 w-full bg-[#050505]/95 backdrop-blur-md border-b border-[#27272A]">
       {/* Top Announcement & Quick Contact Bar */}
       <div className="hidden md:block bg-[#0D0D10] border-b border-[#27272A] py-2 text-xs text-[#A1A1AA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-6">
+        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 lg:gap-6">
             <Link
               href="/dubai-printing-press"
-              className="flex items-center gap-1.5 text-[#A1A1AA] hover:text-[#D4AF37] transition-colors"
+              className="flex items-center gap-1.5 text-[#A1A1AA] hover:text-[#D4AF37] transition-colors shrink-0"
               title="Glosprint Commercial Printing Press in Al Quoz, Dubai"
             >
-              <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
               <span>{companyInfo.address.neighborhood}, {companyInfo.address.city}, UAE</span>
             </Link>
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <div className="hidden xl:flex items-center gap-1.5 shrink-0">
+              <Clock className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
               <span>Mon – Sat: 8:30 AM – 7:30 PM GST</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             <a
               href={`tel:${companyInfo.phone}`}
+              onClick={() => trackPhoneClick("header_topbar", companyInfo.phone)}
               data-analytics-location="header_topbar"
               className="flex items-center gap-1.5 text-[#A1A1AA] hover:text-[#D4AF37] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Phone className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
               <span>{companyInfo.phoneDisplay}</span>
             </a>
             <span className="text-[#27272A]">|</span>
@@ -53,10 +55,11 @@ export default function Header() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("header_topbar", "WhatsApp Direct")}
               data-analytics-location="header_topbar"
               className="flex items-center gap-1.5 text-[#D4AF37] hover:text-white font-medium transition-colors"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <MessageSquare className="w-3.5 h-3.5 shrink-0" />
               <span>WhatsApp Direct</span>
             </a>
           </div>
@@ -64,8 +67,8 @@ export default function Header() {
       </div>
 
       {/* Main Navbar */}
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 overflow-visible">
-        <div className="flex items-center justify-between gap-4 min-h-[76px] md:min-h-[88px] py-2.5 overflow-visible">
+      <div className="w-full max-w-7xl 2xl:max-w-[1536px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 overflow-visible">
+        <div className="flex items-center justify-between gap-2.5 sm:gap-4 min-h-[70px] sm:min-h-[76px] md:min-h-[84px] py-2 overflow-visible">
           {/* Logo Container */}
           <div className="logo-container shrink-0">
             <Logo priority />
@@ -73,7 +76,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-6 whitespace-nowrap"
+            className="hidden lg:flex items-center gap-2 xl:gap-4 2xl:gap-6 whitespace-nowrap"
             aria-label="Main Navigation"
           >
             {headerNav.map((item) => {
@@ -140,14 +143,14 @@ export default function Header() {
           </nav>
 
           {/* Action CTA & Mobile Nav */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
             <Button
               href="/request-a-quote"
               variant="primary"
               size="sm"
               data-cta-name="Request a Quote"
               data-analytics-location="header_navbar"
-              className="hidden sm:inline-flex tracking-wider text-xs uppercase whitespace-nowrap shadow-sm hover:shadow-md"
+              className="hidden sm:inline-flex tracking-wider text-[11px] xl:text-xs uppercase whitespace-nowrap shadow-sm hover:shadow-md px-3 py-2 xl:px-4 xl:py-2.5"
             >
               Request a Quote
             </Button>
