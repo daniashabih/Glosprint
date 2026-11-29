@@ -78,30 +78,30 @@ const featuredProductsList: FeaturedProductItem[] = [
 
 export default function FeaturedProducts() {
   return (
-    <section className="bg-[#0D0D10] py-20 md:py-28 border-b border-[#27272A]" id="featured-products">
+    <section className="bg-[#0D0D10] py-14 sm:py-20 md:py-28 border-b border-[#27272A]" id="featured-products">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4AF37]">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
+            <span className="text-[10px] xs:text-[11px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#D4AF37]">
               Flagship Print Collection
             </span>
-            <span className="h-px w-12 bg-[#D4AF37]/60 sm:w-16" />
+            <span className="h-px w-10 sm:w-16 bg-[#D4AF37]/60" />
           </div>
 
-          <h2 className="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+          <h2 className="mt-3 sm:mt-4 font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             Featured Commercial <span className="font-normal text-[#D4AF37]">Printing Products in Dubai.</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-xs xs:text-sm sm:text-base text-[#A1A1AA] leading-relaxed font-light">
             A curated showcase of our most requested corporate cards, custom sticker formats, retail labels, and branded identity collateral.
           </p>
         </div>
 
         {/* 6-Item Modern Product Showcase Grid */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {featuredProductsList.map((product) => (
             <div
               key={product.id}
@@ -132,34 +132,34 @@ export default function FeaturedProducts() {
               </div>
 
               {/* Product Info */}
-              <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between bg-[#141416]">
+              <div className="p-5 sm:p-6 lg:p-7 flex flex-col flex-1 justify-between bg-[#141416]">
                 <div>
-                  <span className="text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] xs:text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider block mb-1">
                     {product.category}
                   </span>
 
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-white transition-colors group-hover:text-[#D4AF37]">
+                  <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-medium text-white transition-colors group-hover:text-[#D4AF37]">
                     {product.name}
                   </h3>
 
-                  <p className="mt-3 text-sm text-[#A1A1AA] leading-relaxed font-light">
+                  <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-light">
                     {product.description}
                   </p>
                 </div>
 
                 {/* Card Action */}
-                <div className="mt-6 pt-4 border-t border-[#27272A]/60 flex items-center justify-between">
+                <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#27272A]/60 flex flex-wrap items-center justify-between gap-2">
                   <Link
                     href={product.href}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#D4AF37] transition-colors"
                   >
                     <span>Configure {product.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37]" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#D4AF37] shrink-0" />
                   </Link>
 
                   <Link
                     href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
-                    className="text-xs font-semibold text-[#D4AF37] hover:text-white transition-colors underline"
+                    className="text-xs font-semibold text-[#D4AF37] hover:text-white transition-colors underline py-1"
                   >
                     Quick Quote
                   </Link>
@@ -170,13 +170,13 @@ export default function FeaturedProducts() {
         </div>
 
         {/* View All Products CTA */}
-        <div className="mt-14 text-center">
+        <div className="mt-10 sm:mt-14 text-center">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] gap-2 px-8 py-3.5 sm:py-4 bg-[#18181B] hover:bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-center"
           >
             <span>Explore Complete 66-Product Catalog</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
 
